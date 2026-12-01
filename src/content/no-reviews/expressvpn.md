@@ -13,8 +13,8 @@ keyFacts:
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
   - stat: "Hovedkontor på De britiske Jomfruøyer; retningslinjene mot logging er uavhengig revidert"
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
-  - stat: "Egenutviklet Lightway-protokoll samt OpenVPN og IKEv2; maks 8 enheter samtidig"
-    source: "leverandørens offisielle spesifikasjoner, oktober 2026"
+  - stat: "Egenutviklet Lightway-protokoll samt OpenVPN og IKEv2; maks 10–14 enheter samtidig (etter abonnement)"
+    source: "leverandørens offisielle spesifikasjoner, november 2026"
 faqs:
   - question: "Er ExpressVPN verdt den høye prisen?"
     answer: "Det kommer an på hva du verdsetter. ExpressVPN er dyrest i testen med veiledende pris fra 69 kroner måneden, men du får til gjengjeld de enkleste appene i markedet, pålitelig strømming og dokumentert personvern. For den som vil at alt bare skal fungere uten knot, kan merprisen forsvares. Er pris viktigst, gir Surfshark mer for pengene."
@@ -43,7 +43,7 @@ La oss ta det minst hyggelige først: ExpressVPN er dyr. Den veiledende prisen e
 
 Som alltid er veiledende priser nettopp veiledende: kampanjer kommer og går, og den faktiske prisen ved kassen kan avvike. Sjekk leverandørens nettside for gjeldende pris. Alle abonnementer inkluderer **30 dagers pengene-tilbake-garanti**, så du kan prøve tjenesten i en måned og få full refusjon hvis du ikke synes den er verdt pengene.
 
-Abonnementet dekker **opptil 8 enheter samtidig**. Det holder for de fleste husholdninger, men er mer begrenset enn hos konkurrentene – særlig sammenlignet med Surfsharks ubegrensede antall.
+Abonnementet dekker **opptil 10–14 enheter samtidig**, avhengig av abonnement (Basic 10, Advanced 12, Express Pro 14). Det holder for de fleste husholdninger, men Basic er mer begrenset enn hos konkurrentene – særlig sammenlignet med Surfsharks ubegrensede antall.
 
 Er prisen verdt det? For den som først og fremst vil ha noe som fungerer uten knot – spesielt til strømming – mener vi svaret kan være ja. Men vi skal være ærlige: mye av det ExpressVPN gjør bra, får du billigere andre steder. Merprisen betaler du for enkelhet og strømmepålitelighet, ikke for rå funksjonsmengde.
 
@@ -83,7 +83,7 @@ MedieStreamer er en smart-DNS-tjeneste for enheter som ikke støtter VPN-apper d
 
 ### Ruter-app
 
-ExpressVPN skiller seg ut med en egen app for rutere. Installerer du VPN-en på ruteren, beskyttes alle enheter på hjemmenettverket automatisk – inkludert dem som ikke kan kjøre VPN-apper selv. Ruter-appen lar deg dessuten velge hvilke enheter som skal bruke VPN og hvilken serverplassering hver enhet skal ha, direkte fra et enkelt grensesnitt. For husholdninger med mange enheter er dette den mest elegante måten å dekke alt på, selv om grensen på 8 samtidige enheter fortsatt gjelder for enheter utenfor ruteren.
+ExpressVPN skiller seg ut med en egen app for rutere. Installerer du VPN-en på ruteren, beskyttes alle enheter på hjemmenettverket automatisk – inkludert dem som ikke kan kjøre VPN-apper selv. Ruter-appen lar deg dessuten velge hvilke enheter som skal bruke VPN og hvilken serverplassering hver enhet skal ha, direkte fra et enkelt grensesnitt. For husholdninger med mange enheter er dette den mest elegante måten å dekke alt på, selv om grensen på 10–14 samtidige enheter (etter abonnement) fortsatt gjelder for enheter utenfor ruteren.
 
 ### Delt tunnel og privat DNS
 

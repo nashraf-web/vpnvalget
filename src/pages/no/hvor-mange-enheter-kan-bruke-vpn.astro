@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/hvor-mange-enheter-kan-bruke-vpn/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Hvor mange enheter kan bruke VPN?', url }];
+const title = 'Hvor mange enheter kan bruke VPN samtidig? (2026)';
+const description = 'Hvor mange enheter kan bruke VPN samtidig på ett abonnement? Surfshark har ubegrenset, NordVPN og Proton 10, ExpressVPN 10–14 og Mullvad 5. Slik teller du enhetene dine – og slik dekker du hele huset.';
+const faqs = [
+  {
+    question: 'Hvor mange enheter kan jeg bruke med én VPN-konto?',
+    answer: 'Det kommer an på leverandøren. Surfshark har ubegrenset antall samtidige enheter på ett abonnement. NordVPN og Proton VPN tillater 10 enheter, ExpressVPN 10–14 avhengig av abonnement (Basic 10, Advanced 12, Express Pro 14), CyberGhost 7 og Mullvad 5. Grensen gjelder samtidige tilkoblinger – du kan som regel installere appen på flere enheter enn grensen, men bare det antallet kan være tilkoblet samtidig.',
+  },
+  {
+    question: 'Teller ruteren som én enhet?',
+    answer: 'Ja. Installerer du VPN-en på ruteren, teller hele ruteren som én enkelt tilkobling – uansett hvor mange mobiler, PC-er og TV-er som er koblet til den. Det er den enkleste måten å dekke et helt hus med en VPN som har lav enhetsgrense, for eksempel Mullvad med 5 enheter. Ulempen er at oppsettet er mer teknisk, og at du ikke kan bytte server like lett som i appen.',
+  },
+  {
+    question: 'Kan jeg dele VPN-abonnementet med familien?',
+    answer: 'Ja, innenfor husstanden – de fleste leverandører selger abonnementet som et familie- eller husholdningsabonnement i praksis. Med Surfsharks ubegrensede enheter kan hele familien dele én konto uten å telle. Husk at kontoen er knyttet til betalingsmåten din, så del den ikke med fremmede. Sjekk leverandørens vilkår hvis du vil dele utenfor husstanden – noen leverandører forbeholder seg retten til å begrense deling.',
+  },
+  {
+    question: 'Hva skjer hvis jeg kobler til flere enheter enn grensen?',
+    answer: 'Som regel nekter leverandøren den nye tilkoblingen og ber deg koble fra en annen enhet først. Noen leverandører kobler automatisk fra den eldste tilkoblingen. Du mister ikke abonnementet og får ingen ekstraregning – du får bare ikke koblet til flere enheter enn grensen tillater før du frigjør en plass. I appen kan du som regel se hvilke enheter som er tilkoblet, og koble fra dem du ikke bruker.',
+  },
+  {
+    question: 'Hvilken VPN har ubegrenset antall enheter?',
+    answer: 'Surfshark er den mest kjente VPN-en med ubegrenset antall samtidige enheter på ett abonnement – én konto dekker hele familien, uansett hvor mange mobiler, PC-er, nettbrett og TV-er dere har. Private Internet Access (PIA) har også ubegrenset, men er ikke blant leverandørene vi anbefaler først for Norge. Vår vurdering: for en stor familie er Surfshark (fra 19 kr/mnd) det billigste valget med ubegrenset antall enheter.',
+  },
+  {
+    question: 'Hvor mange enheter har ExpressVPN?',
+    answer: 'ExpressVPN har 10–14 enheter avhengig av abonnement: Basic 10 enheter, Advanced 12 og Express Pro 14. Tidligere var grensen 8 enheter på alle abonnementer, men leverandøren endret til tier-baserte grenser i 2026. Tallene er hentet fra leverandørens prisside, sjekket november 2026 – velger du Basic, er det 10 enheter som gjelder.',
+  },
+  {
+    question: 'Holder 5 enheter for en vanlig familie?',
+    answer: 'Som regel ikke, hvis alle skal være tilkoblet samtidig. En familie på fire har fort 8–10 enheter: to mobiler, to PC-er, et nettbrett, en TV og kanskje en spillkonsoll. Med 5 enheter (for eksempel Mullvad) må dere velge hvilke enheter som skal være beskyttet – eller sette VPN-en på ruteren, slik at hele huset teller som én enhet. For de fleste familier er 10 enheter eller ubegrenset et tryggere valg.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-01', dateModified: '2026-12-01', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema} ogImage="/og-default.webp">
+  <Breadcrumbs crumbs={crumbs} />
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Hvor mange enheter kan bruke VPN samtidig?</h1>
+
+    <figure class="my-6">
+      <img src="/og-default.webp" alt="Kvinnehender som bruker en VPN-app på smarttelefonen – hvor mange enheter kan bruke VPN samtidig på ett abonnement?" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+    </figure>
+
+    <DirectAnswer>
+      <p><strong>Det kommer an på leverandøren – fra 5 enheter til ubegrenset.</strong></p>
+      <p class="mt-2">Surfshark har ubegrenset antall samtidige enheter på ett abonnement. NordVPN og Proton VPN tillater 10 enheter, ExpressVPN 10–14 avhengig av abonnement, CyberGhost 7 og Mullvad 5. Grensen gjelder samtidige tilkoblinger: du kan som regel installere appen på flere enheter enn grensen, men bare det antallet kan være tilkoblet samtidig. For en vanlig familie er 10 enheter eller ubegrenset det tryggeste valget.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Antall enheter per VPN-leverandør (2026)</h2>
+      <p>Her er enhetsgrensene til de seks leverandørene vi anbefaler for Norge, med veiledende fra-priser. Tallene er leverandørenes egne publiserte grenser, sjekket november 2026:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Surfshark – ubegrenset</strong> (fra 19 kr/mnd) – vår vurdering: det beste valget for familier. Én konto dekker alle enhetene i huset, uten å telle. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark-anmeldelse</a>.</li>
+        <li><strong>NordVPN – 10 enheter</strong> (fra 39 kr/mnd) – vår vurdering: det tryggeste førstevalget totalt, og 10 enheter holder for de fleste familier. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN-anmeldelse</a>.</li>
+        <li><strong>Proton VPN – 10 enheter</strong> (fra 38 kr/mnd) – vår vurdering: det beste valget for personvern. Gratisversjonen dekker bare 1 enhet. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/proton/">Proton VPN-anmeldelse</a>.</li>
+        <li><strong>ExpressVPN – 10–14 enheter</strong> (fra 69 kr/mnd) – Basic 10, Advanced 12, Express Pro 14. Vår vurdering: dyrest, men enklest i bruk. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/expressvpn/">ExpressVPN-anmeldelse</a>.</li>
+        <li><strong>CyberGhost – 7 enheter</strong> (fra 16 kr/mnd) – vår vurdering: det billigste alternativet, men 7 enheter kan bli trangt for en stor familie. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/cyberghost/">CyberGhost-anmeldelse</a>.</li>
+        <li><strong>Mullvad – 5 enheter</strong> (fra 55 kr/mnd) – vår vurdering: best på anonymitet, men 5 enheter holder sjelden for en hel familie. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/mullvad/">Mullvad-anmeldelse</a>.</li>
+      </ul>
+      <p>Veiledende priser – sjekk leverandørens nettside for oppdaterte tilbud. Enhetsgrensene er hentet fra leverandørenes egne nettsider og uavhengige sammenligninger, sjekket november 2026. Les også <a class="text-brand-600 hover:underline" href="/no/hva-koster-vpn/">hva koster en VPN?</a> for hele prisoversikten.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva teller som «én enhet»?</h2>
+      <p>Enhetsgrensen gjelder <strong>samtidige tilkoblinger</strong> – altså hvor mange enheter som kan være koblet til VPN-serveren på samme tid. Det er tre ting mange misforstår:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Installert er ikke det samme som tilkoblet.</strong> Du kan som regel installere VPN-appen på så mange enheter du vil. Grensen slår først inn når du prøver å koble til flere enn tillatt samtidig. Har du 10 enheter, men bare bruker 4 om gangen, er det aldri noe problem.</li>
+        <li><strong>Alt som kobler til, teller.</strong> Mobil, PC, nettbrett, smart-TV, spillkonsoll og ruter – hver enhet som er tilkoblet VPN-en samtidig, bruker én plass. En nettleserutvidelse kan også telle som en tilkobling, avhengig av leverandør.</li>
+        <li><strong>En ruter teller som én enhet.</strong> Setter du VPN-en på ruteren, er hele ruteren én tilkobling – uansett hvor mange enheter som er koblet til ruteren. Det er trikset som gjør at selv en VPN med 5 enheter kan dekke et helt hus.</li>
+      </ul>
+      <p>Et praktisk eksempel: du har mobilen og PC-en tilkoblet hjemme, partneren har mobilen og nettbrettet, og barna har hver sin mobil. Det er 6 enheter samtidig – godt innenfor 10, men over Mullvads grense på 5. Legg til en smart-TV og en spillkonsoll, og du er på 8. Tell enhetene dine før du velger leverandør.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvor mange enheter trenger en vanlig familie?</h2>
+      <p>Det korte svaret: flere enn du tror. Tell sammen, så ser du hvor fort det blir mange:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Enslig:</strong> mobil + PC + nettbrett = 3 enheter. Alle leverandører holder – selv Mullvad med 5.</li>
+        <li><strong>Par uten barn:</strong> 2 mobiler + 2 PC-er + nettbrett + TV = 6 enheter. Mullvads 5 holder ikke; CyberGhosts 7 holder, men med liten margin.</li>
+        <li><strong>Familie på fire:</strong> 4 mobiler + 2 PC-er + nettbrett + TV + spillkonsoll = 9 enheter. Da trenger du 10 enheter eller ubegrenset.</li>
+        <li><strong>Stor familie eller delt bolig:</strong> 10+ enheter er fort realiteten. Da er ubegrenset (Surfshark) det eneste som ikke krever telling.</li>
+      </ul>
+      <p>Tommelfingerregelen vår: <strong>velg en grense som er minst 2–3 enheter høyere enn det du teller i dag.</strong> Nye enheter kommer – en ekstra mobil, en jobb-PC, en TV på hytta – og da er det kjedelig å måtte koble fra noe annet først. Er du usikker, er ubegrenset det tryggeste valget. Se også <a class="text-brand-600 hover:underline" href="/no/slik-velger-du-vpn/">slik velger du VPN i 2026</a> for hele sjekklisten.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva skjer når du bruker opp alle plassene?</h2>
+      <p>Du mister ikke abonnementet, og du får ingen ekstraregning. Det som skjer, er enkelt: den nye enheten får ikke koblet til. Som regel får du en feilmelding i appen om at enhetsgrensen er nådd, og blir bedt om å koble fra en annen enhet først. Noen leverandører kobler automatisk fra den eldste tilkoblingen i stedet.</p>
+      <p>Slik frigjør du en plass: åpne VPN-appen på en enhet du ikke bruker akkurat nå, og koble fra. De fleste leverandører lar deg også se og administrere tilkoblede enheter på kontoen din på nettsiden. Et tips: enheter du sjelden bruker – for eksempel TV-en på hytta eller den gamle mobilen – bør du koble fra når du er ferdig, så plassen er ledig når du trenger den.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Ruter-trikset: beskytt hele huset med én enhet</h2>
+      <p>Har du valgt en VPN med lav enhetsgrense, eller vil du beskytte enheter som ikke har egen VPN-app (for eksempel smart-TV eller spillkonsoll), er ruteren løsningen. Installerer du VPN-en på ruteren, går all trafikk i huset gjennom VPN-en – og ruteren teller som én enkelt tilkobling.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Fordeler:</strong> alle enheter i huset er beskyttet, også de uten VPN-app; du bruker bare én plass av enhetsgrensen din.</li>
+        <li><strong>Ulemper:</strong> oppsettet er mer teknisk enn en app; du kan ikke bytte server like lett (du må logge inn på ruteren); og alle enheter deler samme serverplassering.</li>
+        <li><strong>Hvem bør gjøre det:</strong> deg med mange enheter, deg med smart-TV eller spillkonsoll uten VPN-app, eller deg som har valgt Mullvad og trenger mer enn 5 enheter.</li>
+      </ul>
+      <p>Ikke alle rutere støtter VPN – sjekk at ruteren din kan kjøre WireGuard eller OpenVPN før du prøver. Se vår guide til <a class="text-brand-600 hover:underline" href="/no/vpn-pa-ruter/">VPN på ruter</a> for hele oppsettet, steg for steg.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Deling med familie og venner – hva er lov?</h2>
+      <p>Å dele VPN-abonnementet innenfor husstanden er normal bruk – det er nettopp derfor leverandørene selger abonnementer med 10 enheter eller ubegrenset. Med Surfsharks ubegrensede enheter kan hele familien dele én konto uten å telle plasser i det hele tatt.</p>
+      <p>Det er to grenser å være klar over. For det første er kontoen knyttet til betalingsmåten din – del den aldri med fremmede, og del den ikke med noen du ikke stoler på. For det andre forbeholder enkelte leverandører seg retten til å begrense deling utenfor husstanden i vilkårene sine. I praksis håndheves dette sjelden for familie, men les vilkårene hvis du vil dele med noen utenfor huset. Skal du beskytte deg på farten, er <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mobil/">VPN på mobil</a> den enkleste måten å få med hele familien.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Pris per enhet: slik regner du</h2>
+      <p>Enhetsgrensen endrer hva abonnementet faktisk koster per person. Regnet ut fra de veiledende fra-prisene på den lengste planen, hvis du bruker alle plassene:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Surfshark:</strong> fra 19 kr/mnd, ubegrenset – i en familie med 10 enheter blir det under 2 kr per enhet i måneden.</li>
+        <li><strong>CyberGhost:</strong> fra 16 kr/mnd delt på 7 enheter = ca. 2,30 kr per enhet i måneden.</li>
+        <li><strong>Proton VPN:</strong> fra 38 kr/mnd delt på 10 enheter = ca. 3,80 kr per enhet i måneden.</li>
+        <li><strong>NordVPN:</strong> fra 39 kr/mnd delt på 10 enheter = ca. 3,90 kr per enhet i måneden.</li>
+        <li><strong>ExpressVPN:</strong> fra 69 kr/mnd delt på 10 enheter (Basic) = ca. 6,90 kr per enhet i måneden.</li>
+        <li><strong>Mullvad:</strong> fra 55 kr/mnd delt på 5 enheter = ca. 11 kr per enhet i måneden.</li>
+      </ul>
+      <p>Dette er vår egen regning basert på veiledende fra-priser – ikke leverandørenes tall. Poenget er ikke at den billigste per enhet alltid er best, men at en «dyr» VPN kan være billig per person når hele familien deler. Og husk fornyelsesprisen: introduksjonsprisen er lav, men prisen stiger ved fornyelse. Les mer om det i <a class="text-brand-600 hover:underline" href="/no/hva-koster-vpn/">hva koster en VPN?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Gratis VPN og antall enheter</h2>
+      <p>Gratis VPN-er har som regel langt strengere grenser enn betalte. Proton VPN Free – den eneste gratisversjonen vi anbefaler – dekker bare <strong>1 enhet</strong>, uten mulighet til å velge serverland. Det holder til å teste tjenesten, men ikke til en familie. De fleste andre gratis VPN-er har tilsvarende grenser, i tillegg til datakvoter og lavere fart. Skal flere enheter være beskyttet, er et betalt abonnement med 30 dagers pengene-tilbake-garanti et bedre valg enn en gratisversjon. Les hele sammenligningen i <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN mot betalt VPN</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering: beste VPN for mange enheter</h2>
+      <p>Valget avhenger av hvor mange enheter du faktisk har – men for de fleste er svaret enkelt:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Familie eller delt bolig (6+ enheter): Surfshark (fra 19 kr/mnd).</strong> Vår vurdering: ubegrenset antall enheter til den laveste prisen – du slipper å telle, og én konto dekker hele huset. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark-anmeldelse</a>.</li>
+        <li><strong>Par eller liten familie (opptil 10 enheter): NordVPN (fra 39 kr/mnd).</strong> Vår vurdering: det tryggeste førstevalget totalt, med 10 enheter som holder for de fleste. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN-anmeldelse</a>.</li>
+        <li><strong>Enslig eller få enheter (opptil 5): Mullvad (fra 55 kr/mnd).</strong> Vår vurdering: best på anonymitet, og 5 enheter holder fint for én person. Les vår <a class="text-brand-600 hover:underline" href="/no/anmeldelser/mullvad/">Mullvad-anmeldelse</a>.</li>
+      </ul>
+      <p>Er du fortsatt usikker på hvor mange enheter du trenger, så tell dem – og legg til to. Alle leverandørene over har pengene-tilbake-garanti (30 dager, 45 for CyberGhost), så du kan teste om grensen holder for akkurat ditt hus uten risiko.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Skal hele familien beskyttes? Prøv Surfshark risikofritt.</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/surfshark/">Surfshark</a> – ubegrenset antall enheter og 30 dagers pengene-tilbake-garanti. Veiledende fra 19 kr/mnd.</p>
+        <CtaButton brand="surfshark" label="Prøv Surfshark" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Vil du heller ha vårt førstevalg totalt? <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN</a> fra 39 kr/mnd dekker 10 enheter.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>

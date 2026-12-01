@@ -127,7 +127,9 @@ export const vpns: VpnProvider[] = [
     bestFor: 'Best for strømming',
     priceNokFrom: 69,
     moneyBackDays: 30,
-    maxDevices: '8',
+    maxDevices: '10–14',
+    // NOTE 2026-12-01: tier-based since 2026 — Basic 10, Advanced 12, Express Pro 14
+    // (was 8 on all plans). Verified against provider pricing page Nov 2026.
     servers: '3 000+ (ifølge leverandøren)',
     countries: '105 land',
     protocols: ['Lightway', 'OpenVPN', 'IKEv2'],
