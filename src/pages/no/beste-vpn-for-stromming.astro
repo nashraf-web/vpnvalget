@@ -1,0 +1,197 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/beste-vpn-for-stromming/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Beste VPN for strømming', url }];
+const title = 'Beste VPN for strømming i Norge (2026) – Netflix, NRK og Max uten avbrudd';
+const description = 'Hvilken VPN er best for strømming i Norge? Vi rangerer VPN-ene som fungerer med Netflix, Disney+, Max og NRK i utlandet – og forklarer hvorfor noen VPN-er feiler på TV-en.';
+const faqs = [
+  {
+    question: 'Hvilken VPN er best for strømming i Norge?',
+    answer: 'NordVPN er vårt førstevalg for strømming: den er kjent for å fungere med Netflix, Disney+, Max og NRK i utlandet, har raske servere og apper for TV, mobil og PC. ExpressVPN er nest best – dyrere, men med den enkleste appen og smart-DNS for TV-er uten VPN-støtte. Surfshark er det billigste gode alternativet. Ingen VPN garanterer 100 % tilgang hele tiden, fordi strømmetjenestene aktivt blokkerer VPN-servere.',
+  },
+  {
+    question: 'Fungerer VPN med Netflix i Norge?',
+    answer: 'Ja, med en god VPN. Netflix blokkerer aktivt kjente VPN-servere, så gratis VPN-er og små leverandører fungerer så godt som aldri. De store leverandørene overvåker hvilke servere som er blokkert og setter opp nye fortløpende. Hvis du får feilmeldingen «Du ser ut til å bruke en VPN eller proxy» (M7111-5059), bytt server, tøm nettleserens cache og prøv igjen – eller spør leverandørens chat hvilken server som fungerer akkurat nå. Les den fulle guiden om beste VPN for Netflix i Norge.',
+  },
+  {
+    question: 'Kan jeg se NRK i utlandet med VPN?',
+    answer: 'Ja. Koble til en norsk VPN-server, så får du norsk IP-adresse og tilgang til NRK TV som om du var hjemme. Dette fungerer med alle VPN-ene vi anbefaler. Vær oppmerksom på at NRK selv fraråder VPN-bruk i sine hjelpesider, og at du må være logget inn med BankID eller MinID for enkelte sendinger. Innenfor EU/EØS gjelder dessuten portabilitetsreglene, slik at NRK ofte fungerer uten VPN på korte reiser. Les guiden om å se NRK i utlandet.',
+  },
+  {
+    question: 'Hvorfor får jeg feilmelding M7111-5059 på Netflix?',
+    answer: 'M7111-5059 betyr at Netflix har oppdaget at du bruker VPN eller proxy og blokkerer serveren du er koblet til. Løsningen er som regel å bytte til en annen server i samme land, tømme cookies og cache, eller bytte fra nettleser til app (eller omvendt). Hvis ingenting fungerer, spør VPN-leverandørens kundeservice hvilken server som for øyeblikket fungerer med Netflix – de gode leverandørene vet svaret umiddelbart.',
+  },
+  {
+    question: 'Fungerer gratis VPN til strømming?',
+    answer: 'Som regel nei. Gratis VPN-tjenester har få servere som strømmetjenestene blokkerer umiddelbart, hastigheten er for lav for HD, og datagrensene (ofte 2–10 GB i måneden) rekker ikke til en spillefilm. Unntaket er Proton VPN sitt gratisnivå, som har ubegrenset data og er uavhengig revidert – men det gir ikke tilgang til strømmetjenester, bare vanlig surfing. Les den ærlige sammenligningen gratis VPN vs betalt.',
+  },
+  {
+    question: 'Kan jeg bruke VPN på smart-TV og Apple TV?',
+    answer: 'Ja, på tre måter. Apple TV (tvOS 17 og nyere) og Fire TV Stick har egne VPN-apper du installerer direkte. Samsung- og LG-TV-er har som regel ikke VPN-apper – der bruker du smart-DNS fra leverandøren, eller deler VPN-tilkoblingen fra PC-en eller ruteren. Den mest robuste løsningen for hele huset er VPN på ruteren: da er alle TV-er, spillkonsoller og Chromecast beskyttet uten egne apper. Les guidene for Apple TV, Fire TV Stick og smart-TV.',
+  },
+  {
+    question: 'Blir bildet dårligere med VPN?',
+    answer: 'Litt, men ikke merkbart med en god VPN. En VPN koster normalt 5–15 prosent av hastigheten fordi trafikken krypteres og tar en omvei via serveren. Med en norsk fiberlinje på 100 Mbit/s eller mer merker du det sjelden på 4K-strømming. Blir bildet dårlig, er det som regel feil server: velg en server nær deg, bytt til WireGuard- eller NordLynx-protokollen, og unngå servere med høy belastning. Les hvorfor VPN-en kan være treg.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-05', dateModified: '2026-12-05' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-streaming.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-streaming.webp" alt="Person strømmer innhold på TV med VPN-app på smarttelefonen – beste VPN for strømming i Norge i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Beste VPN for strømming i Norge</h1>
+
+    <DirectAnswer>
+      <p><strong>Vårt førstevalg for strømming er NordVPN: kjent for å fungere med Netflix, Disney+, Max og NRK i utlandet, med raske servere og apper for TV, mobil og PC.</strong></p>
+      <p class="mt-2">ExpressVPN er nest best – dyrere, men med den enkleste appen og smart-DNS (MediaStreamer) for TV-er uten VPN-støtte. Surfshark er det billigste gode alternativet, fra 19 kr i måneden, og dekker ubegrenset antall enheter. Ingen VPN garanterer 100 % tilgang hele tiden: strømmetjenestene blokkerer aktivt VPN-servere, så den beste VPN-en er den som raskest setter opp nye servere når de gamle blir blokkert.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor strømming er den vanskeligste VPN-jobben</h2>
+      <p>Å surfe anonymt er enkelt for en VPN. Å strømme er det ikke – og grunnen er at strømmetjenestene kjemper aktivt mot VPN-bruk. Netflix, Disney+, Max og de andre har lisensavtaler som sier at innhold bare skal vises i bestemte land, og de investerer store ressurser i å oppdage og blokkere VPN-servere. Derfor fungerer ikke alle VPN-tjenester med strømming – og de som fungerer i dag, kan slutte å fungere i morgen hvis leverandøren ikke vedlikeholder serverne sine.</p>
+      <p>En god strømme-VPN må derfor klare fire ting samtidig:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Unngå blokkering:</strong> Leverandøren må overvåke hvilke servere som er blokkert og sette opp nye fortløpende. Dette er den viktigste egenskapen – og den gratis VPN-er mangler fullstendig.</li>
+        <li><strong>Hastighet:</strong> 4K-strømming krever stabilt 25 Mbit/s eller mer. En VPN koster normalt 5–15 prosent av hastigheten, så utgangspunktet må være godt. Moderne protokoller som WireGuard og NordLynx er raskest.</li>
+        <li><strong>Servere der innholdet er:</strong> Amerikansk Netflix krever amerikanske servere, NRK krever norske servere. Leverandøren må ha servere i mange land – og i Norge.</li>
+        <li><strong>Apper for TV-en:</strong> Strømming skjer på TV-en, ikke på PC-en. VPN-en må ha app for Apple TV, Fire TV Stick og Android TV – eller smart-DNS for TV-er uten VPN-støtte.</li>
+      </ul>
+      <p>En ærlig merknad: <strong>vi har ikke publisert egne strømmetester ennå.</strong> Rangeringen under bygger på leverandørenes dokumenterte egenskaper, uavhengige revisjoner, våre egne strømme-guider og leverandørenes rykte for å holde tritt med blokkeringene. Strømmestatus kan endre seg fra uke til uke – det vi beskriver, er hva tjenestene er kjent for å klare, ikke en garanti.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">De 5 beste VPN-ene for strømming (2026)</h2>
+      <p>Vi har vurdert strømmeevne, hastighet, servernettverk og TV-apper. Alle har 30 dagers pengene-tilbake-garanti (CyberGhost 45 dager), så du kan teste strømmingen selv i ro og mak.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">VPN</th>
+              <th class="p-3 font-bold text-ink">Vår vurdering</th>
+              <th class="p-3 font-bold text-ink">Veiledende pris fra</th>
+              <th class="p-3 font-bold text-ink">Best for strømming fordi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-3 font-semibold text-ink">NordVPN</td>
+              <td class="p-3">4,9 / 5 – vårt førstevalg</td>
+              <td class="p-3">39 kr/mnd</td>
+              <td class="p-3">Størst servernettverk (8 000+ ifølge leverandøren), rask NordLynx, apper for alle TV-plattformer</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-3 font-semibold text-ink">ExpressVPN</td>
+              <td class="p-3">4,6 / 5</td>
+              <td class="p-3">69 kr/mnd</td>
+              <td class="p-3">Enkleste appen, MediaStreamer smart-DNS for TV-er uten VPN-app</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-3 font-semibold text-ink">Surfshark</td>
+              <td class="p-3">4,7 / 5</td>
+              <td class="p-3">19 kr/mnd</td>
+              <td class="p-3">Billigst av de gode, ubegrenset antall enheter – hele familien strømmer på ett abonnement</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-3 font-semibold text-ink">Proton VPN</td>
+              <td class="p-3">4,5 / 5</td>
+              <td class="p-3">38 kr/mnd</td>
+              <td class="p-3">Sterkt personvern og god hastighet, men strømmeutvalget er noe smalere enn de tre over</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-3 font-semibold text-ink">CyberGhost</td>
+              <td class="p-3">4,3 / 5</td>
+              <td class="p-3">16 kr/mnd</td>
+              <td class="p-3">Billigst i kroner, med egne servere merket for strømming – men noe tregere enn NordVPN</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-500">Vurderingene er vår redaksjonelle mening («Vår vurdering»), ikke målte testresultater. Veiledende priser på de lengste abonnementene – sjekk leverandørens nettside for oppdaterte tilbud.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">NordVPN – vårt førstevalg for strømming</h3>
+      <p>NordVPN er vårt førstevalg fordi den kombinerer det som betyr mest for strømming: et enormt servernettverk (8 000+ servere i 165+ land ifølge leverandøren), den raske NordLynx-protokollen, og et rykte for å holde tritt med Netflix, Disney+ og Max sine blokkeringer ved å sette opp nye servere fortløpende. Appen finnes for Apple TV, Fire TV Stick, Android TV, iPhone, Android, Windows og Mac – og med 10 enheter på ett abonnement dekker du hele huset. Trusselbeskyttelsen blokkerer dessuten svindellenker og sporere. Ulempen er prisen: fra 39 kr i måneden er den dyrere enn Surfshark og CyberGhost. Les den fulle <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN-anmeldelsen</a>.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">ExpressVPN – enklest på TV-en</h3>
+      <p>ExpressVPN har rykte på seg for å ha den aller enkleste appen i bransjen, og det gjelder også på TV: en stor på-knapp, nesten ingen innstillinger, og MediaStreamer – en smart-DNS-tjeneste som lar deg strømme på Samsung- og LG-TV-er som ikke støtter VPN-apper i det hele tatt. Den er kjent for å fungere svært godt med Netflix og andre strømmetjenester. Ulempen er prisen: fra 69 kr i måneden på det lengste abonnementet er den klart dyreste på listen. Velg den hvis du vil ha minst mulig styr – eller hvis TV-en din ikke har VPN-app.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Surfshark – billigst for hele familien</h3>
+      <p>Surfshark sin store fordel er at ett abonnement dekker ubegrenset antall enheter: TV-en, telefonene, nettbrettene og PC-ene – alle strømmer samtidig uten ekstra kostnad. Veiledende fra 19 kr i måneden er den billigste av de tre beste, og den fungerer godt med Netflix og de store strømmetjenestene. Servernettverket er noe mindre enn NordVPN sitt (3 200+ servere ifølge leverandøren), men for ren strømming merker du sjelden forskjellen. Les den fulle <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark-anmeldelsen</a> eller sammenligningen <a class="text-brand-600 hover:underline" href="/no/sammenlign/nordvpn-vs-surfshark/">NordVPN vs Surfshark</a>.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Proton VPN og CyberGhost – gode, med forbehold</h3>
+      <p>Proton VPN (fra 38 kr/mnd) er vårt valg for personvern, og strømmehastigheten er god – men strømmeutvalget er noe smalere enn hos de tre over, og gratisnivået gir ikke tilgang til strømmetjenester. CyberGhost (fra 16 kr/mnd) er billigst i kroner og har egne servere merket for strømming, noe som gjør det enkelt å finne riktig server – men hastigheten er noe lavere, og angrefristen på 45 dager er bransjens lengste. Mullvad, vårt valg for anonymitet, er ikke et førstevalg for strømming: den mangler servere optimalisert for strømmetjenester og har ingen apper for TV-plattformer.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Strømmetjeneste for strømmetjeneste</h2>
+      <p>Hver tjeneste har sine egne regler – og sine egne feller. Her er hva du må vite om de tjenestene nordmenn spør mest om:</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Netflix – den vanskeligste å lure</h3>
+      <p>Netflix er den strømmetjenesten som kjemper hardest mot VPN. Den blokkerer kjente VPN-servere i bølger, og en server som fungerer i dag, kan være blokkert i morgen. De store leverandørene – NordVPN og ExpressVPN først – er de mest pålitelige fordi de overvåker blokkeringene og setter opp nye servere fortløpende. Vil du se amerikansk Netflix, kobler du deg til en amerikansk server; vil du se norsk Netflix i utlandet, kobler du deg til en norsk server. Merk at Netflix sitt abonnement med reklame ikke støtter VPN i det hele tatt. Les den fulle guiden om <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-netflix-norge/">beste VPN for Netflix i Norge</a> og <a class="text-brand-600 hover:underline" href="/no/bytt-netflix-region/">slik bytter du Netflix-region</a>.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Disney+ – amerikansk katalog fra Norge</h3>
+      <p>Amerikansk Disney+ har et langt større bibliotek enn den norske versjonen, og mange familier bruker VPN for å få tilgang til det. Koble til en amerikansk server før du åpner Disney+-appen, så får du den amerikanske katalogen. Disney+ blokkerer også VPN-servere, men mindre aggressivt enn Netflix. Les guiden <a class="text-brand-600 hover:underline" href="/no/se-amerikansk-disney-pluss/">se amerikansk Disney+ i Norge</a>.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Max (HBO) – stor katalog, samme metode</h3>
+      <p>Max, tidligere HBO Max, fungerer på samme måte: amerikansk server gir amerikansk katalog, med langt mer innhold enn den norske. Koble til før du åpner appen, og bytt server hvis du får feilmelding. Les guiden <a class="text-brand-600 hover:underline" href="/no/se-max-i-utlandet/">se Max i utlandet</a>.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">NRK og TV 2 Play i utlandet – norsk TV på ferie</h3>
+      <p>For nordmenn i utlandet er NRK og TV 2 Play viktigere enn Netflix: uten norsk IP-adresse stopper direktesendingene. Koble til en norsk server, så får du tilgang som om du var hjemme. Innenfor EU/EØS hjelper portabilitetsreglene ofte, slik at NRK fungerer uten VPN på korte reiser – utenfor EØS (USA, Storbritannia, Thailand) er VPN-en nødvendig. Les <a class="text-brand-600 hover:underline" href="/no/se-nrk-i-utlandet/">se NRK i utlandet</a>, <a class="text-brand-600 hover:underline" href="/no/se-tv2-play-i-utlandet/">se TV 2 Play i utlandet</a> og <a class="text-brand-600 hover:underline" href="/no/se-eliteserien-i-utlandet/">se Eliteserien i utlandet</a> hvis fotball er grunnen.</p>
+
+      <h3 class="text-xl font-extrabold text-ink pt-2">Hulu – bare i USA, men tilgjengelig med VPN</h3>
+      <p>Hulu finnes ikke offisielt i Norge i det hele tatt – tjenesten er kun tilgjengelig i USA. Med en VPN koblet til en amerikansk server får du likevel tilgang. Les guiden <a class="text-brand-600 hover:underline" href="/no/se-hulu-i-norge/">se Hulu i Norge</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik får du VPN til å fungere på TV-en</h2>
+      <p>Den vanligste feilen folk gjør, er å installere VPN-en på PC-en og forvente at TV-en blir beskyttet. Slik gjør du det riktig, avhengig av TV-en din:</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Apple TV (tvOS 17 og nyere):</strong> Last ned VPN-appen direkte fra App Store på TV-en. NordVPN, ExpressVPN og Surfshark har alle apper her. Les <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-apple-tv/">beste VPN for Apple TV</a>.</li>
+        <li><strong>Fire TV Stick:</strong> Installer VPN-appen fra Amazon Appstore. Enkleste løsningen for de fleste – les <a class="text-brand-600 hover:underline" href="/no/vpn-for-fire-tv-stick/">VPN for Fire TV Stick</a>.</li>
+        <li><strong>Samsung / LG smart-TV:</strong> Disse TV-ene har som regel ikke VPN-apper. Bruk leverandørens smart-DNS (ExpressVPN sin MediaStreamer er enklest), eller sett opp VPN på ruteren. Les <a class="text-brand-600 hover:underline" href="/no/vpn-pa-smart-tv/">VPN på smart-TV</a>.</li>
+        <li><strong>VPN på ruteren:</strong> Den mest robuste løsningen – alle enheter i huset, inkludert Chromecast og spillkonsoller, er beskyttet uten egne apper. Krever litt oppsett, men gjøres én gang. Les <a class="text-brand-600 hover:underline" href="/no/vpn-pa-ruter/">VPN på ruter</a>.</li>
+        <li><strong>Del fra PC eller mobil:</strong> Koble PC-en til VPN og del tilkoblingen til TV-en via mobilhotspot eller kabel. Fungerer, men krever at PC-en står på.</li>
+      </ol>
+      <p>Uansett metode: koble til VPN-serveren <em>før</em> du åpner strømme-appen. Åpner du Netflix først og VPN-en etterpå, har appen allerede låst seg til riktig region – eller feil region.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vanlige feil og fiks</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>«Du ser ut til å bruke VPN» (M7111-5059):</strong> Bytt server i samme land, tøm cookies og cache, eller bytt fra nettleser til app. Spør leverandørens chat hvilken server som fungerer akkurat nå.</li>
+        <li><strong>Feil katalog, ikke feilmelding:</strong> Du får norsk Netflix selv om du er koblet til USA. Tøm cache, logg ut og inn igjen, og sjekk at VPN-en faktisk er tilkoblet – noen apper kobler fra i bakgrunnen.</li>
+        <li><strong>Buffering og dårlig bilde:</strong> Bytt til en server nærmere deg, bytt protokoll til WireGuard eller NordLynx, og sjekk at du ikke er koblet til en overbelastet server. Les <a class="text-brand-600 hover:underline" href="/no/blir-internett-tregere-med-vpn/">blir internett tregere med VPN?</a></li>
+        <li><strong>Appen fungerer, nettleseren gjør det ikke (eller omvendt):</strong> Strømmetjenestenes deteksjon varierer mellom app og nettleser. Prøv motsatt plattform før du gir opp.</li>
+        <li><strong>Reklameabonnementet blokkerer VPN:</strong> Netflix sitt billigste abonnement med reklame støtter ikke VPN i det hele tatt. Oppgrader til standardabonnementet hvis du vil bruke VPN.</li>
+        <li><strong>Gratis VPN til strømming:</strong> Fungerer så godt som aldri – få servere, lav hastighet og datagrenser. Les <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN vs betalt</a>.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Er det lovlig å strømme med VPN i Norge?</h2>
+      <p>Ja – det er ikke noe generelt forbud mot VPN i Norge, og det er heller ikke ulovlig å bruke VPN for å se strømmetjenester. Men strømmetjenestenes vilkår forbyr som regel å omgå geoblokkering, og de kan blokkere kontoen eller serveren din hvis de oppdager det. I praksis skjer det sjelden med privatpersoner – det vanligste er at du får en feilmelding og må bytte server. Les den fulle gjennomgangen i <a class="text-brand-600 hover:underline" href="/no/er-vpn-lovlig-i-norge/">er VPN lovlig i Norge?</a> Les også <a class="text-brand-600 hover:underline" href="/no/slik-velger-du-vpn/">slik velger du VPN</a> hvis du vil sammenligne tjenestene før du bestemmer deg.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering</h2>
+      <p>Vår vurdering bygger på leverandørenes dokumenterte egenskaper, uavhengige revisjoner, våre egne strømme-guider og leverandørenes rykte for å holde tritt med blokkeringene – <strong>vi har ikke publisert egne strømmetester ennå</strong>, og vi merker tydelig når det endrer seg.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>NordVPN – førstevalg for strømming:</strong> Størst servernettverk, raskest protokoll og best rykte for å holde tritt med Netflix, Disney+ og Max sine blokkeringer. Fra 39 kr i måneden.</li>
+        <li><strong>ExpressVPN – enklest på TV-en:</strong> MediaStreamer smart-DNS redder TV-er uten VPN-app. Dyrest, men minst styr. Fra 69 kr i måneden.</li>
+        <li><strong>Surfshark – best for familien:</strong> Billigst av de gode og ubegrenset antall enheter – alle strømmer samtidig. Fra 19 kr i måneden.</li>
+      </ul>
+      <p>Uansett hvilken du velger: bruk pengene-tilbake-garantien til å teste akkurat de tjenestene du ser mest på, i løpet av de første 30 dagene. Strømmestatus endrer seg – det som fungerer i dag, er ikke garantert i morgen, og den eneste testen som teller, er din egen.</p>
+      <p class="text-sm text-slate-500">Veiledende priser – sjekk leverandørens nettside for oppdaterte tilbud.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Vårt førstevalg for strømming</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – fungerer med Netflix, Disney+, Max og NRK i utlandet. Veiledende fra 39 kr/mnd.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Vil du sammenligne? Les <a class="text-brand-600 hover:underline" href="/no/sammenlign/nordvpn-vs-surfshark/">NordVPN vs Surfshark</a> eller se <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a>.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
