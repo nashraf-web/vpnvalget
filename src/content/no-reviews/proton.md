@@ -1,13 +1,13 @@
 ---
 title: "Proton VPN anmeldelse 2026: best for personvern"
-description: "Proton VPN anmeldelse 2026: pris fra 38 kr/mnd, sveitsisk personvern, loggpolicy revidert 5 år på rad og gratisversjon. Ærlig redaksjonell vurdering: 4,5 av 5."
+description: "Proton VPN anmeldelse 2026: pris fra 34 kr/mnd, sveitsisk personvern, loggpolicy revidert 5 år på rad og gratisversjon. Ærlig redaksjonell vurdering: 4,5 av 5."
 vpn: "proton"
 datePublished: "2026-10-19"
 dateModified: "2026-10-19"
-directAnswer: "Proton VPN er tjenesten for den personvernbevisste: sveitsisk base, åpen kildekode, en loggpolicy som er revidert uavhengig fem år på rad, og funksjoner som Secure Core og Stealth-protokoll. Det er også den eneste seriøse VPN-en med en faktisk brukbar gratisversjon – ubegrenset datamengde og samme personvernpolitikk som den betalte. Veiledende pris fra 38 kroner måneden. Vår redaksjonelle vurdering er 4,5 av 5."
+directAnswer: "Proton VPN er tjenesten for den personvernbevisste: sveitsisk base, åpen kildekode, en loggpolicy som er revidert uavhengig fem år på rad, og funksjoner som Secure Core og Stealth-protokoll. Det er også den eneste seriøse VPN-en med en faktisk brukbar gratisversjon – ubegrenset datamengde og samme personvernpolitikk som den betalte. Veiledende pris fra 34 kroner måneden. Vår redaksjonelle vurdering er 4,5 av 5."
 entityDef: "Proton VPN er en VPN-tjeneste fra det sveitsiske selskapet Proton AG som krypterer internettrafikken din og lar deg koble til servere i over 110 land, ifølge leverandøren – med en gratisversjon uten datatak."
 keyFacts:
-  - stat: "Fra 38 kr/mnd (veiledende pris på toårsabonnement) med 30 dagers pengene-tilbake-garanti – pluss en gratisversjon uten datatak"
+  - stat: "Fra 34 kr/mnd (veiledende pris på toårsabonnement) med 30 dagers pengene-tilbake-garanti – pluss en gratisversjon uten datatak"
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
   - stat: "Over 8 600 servere i 110+ land, inkludert servere i Norge – ifølge leverandøren"
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
@@ -27,7 +27,7 @@ faqs:
   - question: "Kan jeg bruke Proton VPN i land med sensur?"
     answer: "Stealth-protokollen er designet for nettopp dette: den skjuler VPN-trafikken slik at den er vanskeligere å oppdage og blokkere på restriktive nettverk. Det gjør Proton VPN til et godt valg for reiser til land med internettsensur."
   - question: "Hva koster Proton VPN i 2026?"
-    answer: "Fra ca. 38 kr/mnd på toårsabonnementet for VPN Plus. Månedsabonnementet er dyrt (ca. 109 kr/mnd), og fornyelsesprisen stiger etter introduksjonsperioden. Proton Unlimited (VPN + Mail + Drive + Pass + Calendar) koster fra ca. 87 kr/mnd på to år. Priser kan endres – sjekk alltid leverandørens nettside."
+    answer: "Fra ca. 34 kr/mnd på toårsabonnementet for VPN Plus. Månedsabonnementet er dyrt (ca. 97 kr/mnd), og fornyelsesprisen stiger etter introduksjonsperioden. Proton Unlimited (VPN + Mail + Drive + Pass + Calendar) koster fra ca. 78 kr/mnd på to år. Priser kan endres – sjekk alltid leverandørens nettside."
 related:
   - "/no/anmeldelser/nordvpn/"
   - "/no/anmeldelser/mullvad/"
@@ -45,22 +45,22 @@ Proton VPN er tjenesten for den personvernbevisste. Sveitsisk base, åpen kildek
 [Se beste tilbud — 30 dagers garanti](/go/proton)
 *Annonse – affiliatelenke. Vi kan motta provisjon uten ekstra kostnad for deg.*
 
-## Pris: fra 38 kr/mnd på toårsabonnement
+## Pris: fra 34 kr/mnd på toårsabonnement
 
 | Abonnement | Veiledende pris | Angrefrist |
 |---|---|---|
 | Proton Free | 0 kr – for alltid | — |
-| VPN Plus, 2 år | fra ca. 38 kr/mnd | 30 dager |
-| VPN Plus, 1 år | ca. 49 kr/mnd | 30 dager |
-| VPN Plus, månedlig | ca. 109 kr/mnd | 30 dager |
-| Proton Unlimited (VPN + Mail + Drive + Pass + Calendar) | fra ca. 87 kr/mnd på 2 år | 30 dager |
+| VPN Plus, 2 år | fra ca. 34 kr/mnd | 30 dager |
+| VPN Plus, 1 år | ca. 39 kr/mnd | 30 dager |
+| VPN Plus, månedlig | ca. 97 kr/mnd | 30 dager |
+| Proton Unlimited (VPN + Mail + Drive + Pass + Calendar) | fra ca. 78 kr/mnd på 2 år | 30 dager |
 
-Veiledende priser per oktober 2026, omregnet til NOK – faktiske priser kan variere. Sjekk leverandørens nettside for oppdatert pris.
+Veiledende priser per desember 2026, omregnet til NOK – faktiske priser kan variere. Sjekk leverandørens nettside for oppdatert pris.
 
 Tre ting er verdt å vite om prisen:
 
-1. **Månedsabonnementet er dyrt.** Ca. 109 kr/mnd uten binding er blant bransjens høyeste – besparelsene ligger i toårsplanen.
-2. **Fornyelsesprisen stiger.** Etter de første to årene fornyes VPN Plus til ordinær årspris (ca. 92 kr/mnd omregnet). Sett en påminnelse før fornyelse.
+1. **Månedsabonnementet er dyrt.** Ca. 97 kr/mnd uten binding er blant bransjens høyeste – besparelsene ligger i toårsplanen.
+2. **Fornyelsesprisen stiger.** Etter de første to årene fornyes VPN Plus til ordinær årspris (ca. 68 kr/mnd omregnet). Sett en påminnelse før fornyelse.
 3. **Gratisversjonen er ekte.** Ingen datakvote, ingen annonser, ingen tidsbegrensning – finansiert av betalende kunder. Det finnes knapt en annen gratis VPN vi kan anbefale.
 
 ## Gratisplanen: den eneste gratis-VPN-en vi tør anbefale
@@ -125,7 +125,7 @@ Forbeholdet gjelder kundeservice: live-chat er kun for betalende kunder, og den 
 - 10 samtidige enheter på betalte planer
 
 **Ulemper**
-- Dyrt månedsabonnement (ca. 109 kr/mnd) – besparelsene krever toårsbinding
+- Dyrt månedsabonnement (ca. 97 kr/mnd) – besparelsene krever toårsbinding
 - Fornyelsesprisen stiger etter introduksjonsperioden
 - Gratisplanen lar deg ikke velge land, og har ingen strømming/torrenting
 - Live-chat kun for betalende kunder, ikke døgnåpen
@@ -135,7 +135,7 @@ Forbeholdet gjelder kundeservice: live-chat er kun for betalende kunder, og den 
 
 Proton VPN er det naturlige valget for den som setter personvern høyest: sveitsisk base, åpen kildekode og fem år med uavhengige revisjoner uten anmerkninger er en kombinasjon ingen konkurrent matcher fullt ut. Gratisversjonen alene gjør tjenesten verdt å prøve – den er den eneste gratis-VPN-en vi kan anbefale med god samvittighet.
 
-Er pris det viktigste, finnes billigere alternativer (se [Surfshark-anmeldelsen](/no/anmeldelser/surfshark/)). Men vil du ha dokumentert personvern med full funksjonalitet – strømming, 10 enheter og Secure Core – er VPN Plus på toårsplanen et av markedets beste kjøp fra ca. 38 kr/mnd.
+Er pris det viktigste, finnes billigere alternativer (se [Surfshark-anmeldelsen](/no/anmeldelser/surfshark/)). Men vil du ha dokumentert personvern med full funksjonalitet – strømming, 10 enheter og Secure Core – er VPN Plus på toårsplanen et av markedets beste kjøp fra ca. 34 kr/mnd.
 
 [Se beste tilbud — 30 dagers garanti](/go/proton)
 *Annonse – affiliatelenke. Vi kan motta provisjon uten ekstra kostnad for deg.*

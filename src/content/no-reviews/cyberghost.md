@@ -1,13 +1,13 @@
 ---
 title: "CyberGhost anmeldelse 2026: lengst angrefrist i bransjen"
-description: "CyberGhost anmeldelse 2026: pris fra 23 kr/mnd, 45 dagers garanti, 11 500+ servere og personvern revidert av Deloitte. Ærlig redaksjonell vurdering: 4,3 av 5."
+description: "CyberGhost anmeldelse 2026: pris fra 21 kr/mnd, 45 dagers garanti, 11 500+ servere og personvern revidert av Deloitte. Ærlig redaksjonell vurdering: 4,3 av 5."
 vpn: "cyberghost"
 datePublished: "2026-10-19"
 dateModified: "2026-10-19"
-directAnswer: "CyberGhost er VPN-en med markedets lengste angrefrist: 45 dagers pengene-tilbake-garanti på alle abonnementer over én måned. Med over 11 500 servere i 100 land, dedikerte servere for strømming og torrenting, og en loggpolicy revidert av Deloitte, er dette et trygt valg for den som vil prøve VPN uten risiko. Veiledende pris fra 23 kroner måneden. Vår redaksjonelle vurdering er 4,3 av 5."
+directAnswer: "CyberGhost er VPN-en med markedets lengste angrefrist: 45 dagers pengene-tilbake-garanti på alle abonnementer over én måned. Med over 11 500 servere i 100 land, dedikerte servere for strømming og torrenting, og en loggpolicy revidert av Deloitte, er dette et trygt valg for den som vil prøve VPN uten risiko. Veiledende pris fra 21 kroner måneden. Vår redaksjonelle vurdering er 4,3 av 5."
 entityDef: "CyberGhost er en VPN-tjeneste med hovedkontor i Romania som krypterer internettrafikken din og lar deg koble til over 11 500 servere i 100 land, ifølge leverandøren."
 keyFacts:
-  - stat: "Fra 23 kr/mnd (veiledende pris på lengste abonnement) med 45 dagers pengene-tilbake-garanti – lengst i bransjen"
+  - stat: "Fra 21 kr/mnd (veiledende pris på lengste abonnement) med 45 dagers pengene-tilbake-garanti – lengst i bransjen"
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
   - stat: "Over 11 500 servere i 100 land, inkludert servere i Norge – ifølge leverandøren"
     source: "leverandørens offisielle spesifikasjoner, oktober 2026"
@@ -19,7 +19,7 @@ faqs:
   - question: "Er CyberGhost bra for Norge?"
     answer: "Ja. Tjenesten har servere i Norge, fungerer med norske strømmetjenester via norsk IP, og 45 dagers angrefrist gjør det risikofritt å prøve. Med norsk server får du tilgang til NRK TV og TV 2 Play fra utlandet – nyttig på ferie og jobbreiser."
   - question: "Hva koster CyberGhost i 2026?"
-    answer: "Fra ca. 23 kr/mnd på 28-månedersabonnementet. Månedsabonnement koster mer og har kun 14 dagers angrefrist. Merk at fornyelsesprisen er høyere enn introduksjonsprisen – sett en påminnelse før fornyelse. Priser kan endres, så sjekk alltid leverandørens nettside."
+    answer: "Fra ca. 21 kr/mnd på 26-månedersabonnementet. Månedsabonnement koster mer og har kun 14 dagers angrefrist. Merk at fornyelsesprisen er høyere enn introduksjonsprisen – sett en påminnelse før fornyelse. Priser kan endres, så sjekk alltid leverandørens nettside."
   - question: "Er CyberGhost trygt?"
     answer: "Ja. Selskapet har strenge retningslinjer mot logging, revidert av Deloitte, holder til i Romania (utenfor 14 Eyes), og drifter RAM-baserte servere der ingenting kan lagres permanent. CyberGhost eies av Kape Technologies, som også eier ExpressVPN og Private Internet Access – revisjonene gjelder uavhengig av eierskap."
   - question: "Fungerer CyberGhost med Netflix?"
@@ -45,20 +45,20 @@ CyberGhost er VPN-en med markedets lengste angrefrist: 45 dagers pengene-tilbake
 [Se beste tilbud — 45 dagers garanti](/go/cyberghost)
 *Annonse – affiliatelenke. Vi kan motta provisjon uten ekstra kostnad for deg.*
 
-## Pris: fra 23 kr/mnd på langtidsabonnement
+## Pris: fra 21 kr/mnd på langtidsabonnement
 
 | Abonnement | Veiledende pris | Angrefrist |
 |---|---|---|
-| 28 måneder (2 år + 4 mnd gratis) | fra ca. 23 kr/mnd | 45 dager |
-| 6 måneder | ca. 75 kr/mnd | 45 dager |
-| 1 måned | ca. 140 kr/mnd | 14 dager |
+| 26 måneder (2 år + 2 mnd gratis) | fra ca. 21 kr/mnd | 45 dager |
+| 6 måneder | ca. 68 kr/mnd | 45 dager |
+| 1 måned | ca. 127 kr/mnd | 14 dager |
 
-Veiledende priser per november 2026, omregnet til NOK – faktiske priser kan variere. Sjekk leverandørens nettside for oppdatert pris.
+Veiledende priser per desember 2026, omregnet til NOK – faktiske priser kan variere. Sjekk leverandørens nettside for oppdatert pris.
 
 To ting er verdt å vite om prisen:
 
 1. **Angrefristen er bransjens lengste.** 45 dager på alle planer over én måned – uten vilkår om databruk eller antall servere du har prøvd. Det er 15 dager mer enn de fleste konkurrenter gir.
-2. **Fornyelsesprisen stiger.** Etter de første 28 månedene går prisen opp til ordinær årspris (rundt 60 kr/mnd). Sett en påminnelse før fornyelse, eller vurder å bytte plan da.
+2. **Fornyelsesprisen stiger.** Etter de første 26 månedene går prisen opp til ordinær årspris (ca. 46 kr/mnd). Sett en påminnelse før fornyelse, eller vurder å bytte plan da.
 
 CyberGhost tilbyr også en gratis prøveperiode uten kortregistrering: 24 timer på Windows/macOS, 3 dager på Android og 7 dager på iOS.
 
@@ -135,4 +135,4 @@ Det trekker ned at avanserte brukere får lite å boltre seg med, og at enhetsgr
 
 ---
 
-*Sist oppdatert: oktober 2026. Veiledende priser kan ha endret seg – sjekk alltid leverandørens nettside. Vi mottar aldri betaling for plassering i rangeringen.*
+*Sist oppdatert: desember 2026. Veiledende priser kan ha endret seg – sjekk alltid leverandørens nettside. Vi mottar aldri betaling for plassering i rangeringen.*
