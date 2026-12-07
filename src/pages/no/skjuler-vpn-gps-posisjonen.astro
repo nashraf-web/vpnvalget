@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/skjuler-vpn-gps-posisjonen/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Skjuler VPN GPS-posisjonen din?', url }];
+const title = 'Skjuler VPN GPS-posisjonen din? Det ærlige svaret (2026)';
+const description = 'Nei – en VPN skjuler IP-posisjonen din, men ikke GPS-posisjonen. Apper med posisjonstilgang ser fortsatt nøyaktig hvor du er. Slik fungerer det på iPhone og Android, og hva du faktisk kan gjøre.';
+const faqs = [
+  {
+    question: 'Skjuler en VPN GPS-posisjonen min?',
+    answer: 'Nei. En VPN krypterer internettrafikken din og skjuler IP-adressen din, men den påvirker ikke telefonens GPS-mottaker. GPS-posisjonen beregnes lokalt på enheten fra satellittsignaler, uten internett. Apper som har fått posisjonstilgang, leser GPS-posisjonen direkte fra telefonen – uavhengig av om VPN-en er på eller av.',
+  },
+  {
+    question: 'Hvorfor viser Google Maps fortsatt riktig posisjon når VPN-en er på?',
+    answer: 'Fordi Google Maps bruker telefonens GPS og posisjonstjenester, ikke IP-adressen din. VPN-en endrer bare hvilken IP-adresse nettsteder og tjenester ser på nettet. Posisjonen telefonen selv regner ut, forblir den samme – og det er den Maps, værappen og navigasjonen bruker.',
+  },
+  {
+    question: 'Skjuler VPN-en posisjonen min for apper som Snapchat og Life360?',
+    answer: 'Nei. Snapchat-kartet, Life360, Finn min iPhone og lignende tjenester leser posisjonen fra telefonens posisjonstjenester (GPS, Wi-Fi og mobilmaster). VPN-en endrer ikke disse dataene. Vil du at en app ikke skal vite hvor du er, må du trekke tilbake posisjonstilgangen i telefonens innstillinger.',
+  },
+  {
+    question: 'Hva skjuler en VPN da, når det gjelder posisjon?',
+    answer: 'En VPN skjuler den grove posisjonen som IP-adressen din røper. Nettsteder og tjenester som bare ser tilkoblingen din, får i stedet se VPN-serverens posisjon – for eksempel Oslo i stedet for Bergen, eller et annet land. Det er nok til å se innhold som er låst til et land, men det er ikke det samme som å skjule hvor telefonen fysisk befinner seg.',
+  },
+  {
+    question: 'Kan jeg få telefonen til å vise en annen GPS-posisjon?',
+    answer: 'På Android finnes det utviklerinnstillinger for falsk posisjon («mock location»), og det finnes apper som påstår å flytte GPS-posisjonen. På iPhone er det i praksis ikke mulig uten jailbreak. Vi anbefaler ikke GPS-forfalskning: Det bryter reglene til mange apper og tjenester, kan føre til utestengelse, og gjør navigasjon og nødtjenester upålitelige. Det er noe annet enn vanlig personvern.',
+  },
+  {
+    question: 'Ser Google hvor jeg er selv om VPN-en er på?',
+    answer: 'Delvis. Google ser en annen IP-adresse når VPN-en er på, men er du innlogget på en Google-konto, kan Google fortsatt bruke GPS-posisjonen din, tidligere søk og stedsloggen din. Vil du begrense det, må du skru av posisjonslogg i Google-kontoen og trekke tilbake posisjonstilgang for Google-apper – VPN-en alene holder ikke.',
+  },
+  {
+    question: 'Hvordan stopper jeg apper fra å se posisjonen min?',
+    answer: 'På iPhone: Innstillinger → Personvern og sikkerhet → Posisjonstjenester, og velg «Aldri» eller «Spør neste gang» per app. På Android: Innstillinger → Posisjon, og trekk tilbake tilgangen per app under «Apptillatelser». Husk at enkelte apper – som kart og bildeling – slutter å fungere skikkelig uten posisjonstilgang.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-07', dateModified: '2026-12-07', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Kvinnehender som bruker en VPN-app på smarttelefonen – skjuler VPN-en GPS-posisjonen din?" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Skjuler VPN GPS-posisjonen din?</h1>
+
+    <DirectAnswer>
+      <p><strong>Det korte svaret: Nei – ikke GPS-posisjonen.</strong></p>
+      <p class="mt-2">En VPN skjuler den grove posisjonen som IP-adressen din røper, slik at nettsteder ser VPN-serverens sted i stedet for ditt. Men telefonens GPS-posisjon beregnes lokalt på enheten, fra satellitter, og VPN-en rører den ikke. Har du gitt en app posisjonstilgang, vet den nøyaktig hvor du er – uansett hvilken VPN-server du er koblet til. Dette er en av de vanligste misforståelsene om VPN, og den er verdt å forstå skikkelig.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">To helt forskjellige typer posisjon</h2>
+      <p>Forvirringen oppstår fordi «posisjon» betyr to forskjellige ting på telefonen din – og VPN-en påvirker bare den ene:</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">1. IP-posisjonen – den VPN-en skjuler</h3>
+      <p>Hver internettforbindelse har en IP-adresse, og den er knyttet til et omtrentlig sted – som regel byen eller regionen der internettleverandøren din har utstyret sitt. Når du kobler til en VPN-server i for eksempel Oslo, ser nettsteder serverens IP-adresse i stedet for din egen, og tror du befinner deg i Oslo. Dette er den posisjonen som avgjør hvilket innhold du får se på strømmetjenester, og det er denne VPN-en endrer.</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">2. Enhetsposisjonen – den VPN-en ikke rører</h3>
+      <p>Telefonen din regner selv ut hvor den er, langt mer nøyaktig enn IP-adressen noen gang kan. Apple beskriver det slik: Posisjonstjenester bruker GPS, Bluetooth, publikumsbaserte Wi-Fi-hotspots og mobilmaster for å finne posisjonen din. Google sier det samme om Android. GPS-mottakeren i telefonen lytter til satellitter rundt 20 000 kilometer over jorden og beregner posisjonen lokalt – uten at internett er involvert i det hele tatt. Ingen VPN-tunnel kan stoppe satellittsignaler.</p>
+      <p>Resultatet er at du kan være «i London» på nettet, mens Google Maps samtidig viser deg på Karl Johans gate i Oslo. Begge deler er riktig – de måler bare to forskjellige ting.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvem ser hva når VPN-en er på?</h2>
+      <p>Dette er den praktiske oversikten – hvem som faktisk kan se posisjonen din, selv med VPN-en på:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Et nettsted du besøker:</strong> Ser bare VPN-serverens grove posisjon – med mindre du har gitt nettstedet posisjonstilgang i nettleseren.</li>
+        <li><strong>En app med posisjonstilgang:</strong> Ser din nøyaktige GPS-posisjon. Den spør telefonen, ikke nettet.</li>
+        <li><strong>Google når du er innlogget:</strong> Ser IP-posisjonen til VPN-serveren, men kan fortsatt bruke GPS, Wi-Fi-data og stedsloggen din fra kontoen.</li>
+        <li><strong>Snapchat-kartet, Life360 og Finn min iPhone:</strong> Bruker telefonens posisjonstjenester. VPN-en flytter ikke prikken på kartet.</li>
+        <li><strong>Mobiloperatøren din:</strong> Vet hvilke mobilmaster telefonen din er koblet til, og kan dermed anslå hvor du er – helt uavhengig av VPN.</li>
+        <li><strong>Politiet i en etterforskning:</strong> Kan be om data fra flere kilder – som vi forklarte i <a class="text-brand-600 hover:underline" href="/no/kan-politiet-spore-deg-med-vpn/">kan politiet spore deg med VPN?</a> – og GPS-data fra enheten er en av dem.</li>
+      </ul>
+      <p>Kort sagt: En VPN beskytter deg mot sporing på nettverksnivå. Den beskytter deg ikke mot sporing som skjer på selve enheten din. Som vi forklarte i <a class="text-brand-600 hover:underline" href="/no/gjor-vpn-deg-anonym/">gjør VPN deg anonym?</a>, er det forskjell på «vanskeligere å spore» og «usynlig».</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik fungerer det på iPhone</h2>
+      <p>På iPhone er posisjon og VPN fullstendig adskilte systemer. VPN-appen krypterer trafikken din, mens Posisjonstjenester – som Apple kaller det – fortsetter som før: Kart, Vær, Finn min iPhone og alle apper du har gitt tilgang, får posisjonen fra GPS og Wi-Fi, ikke fra IP-adressen.</p>
+      <p>Vil du sjekke hvem som har tilgang, går du til <strong>Innstillinger → Personvern og sikkerhet → Posisjonstjenester</strong>. Der kan du velge per app om den skal ha tilgang «Aldri», «Spør neste gang», «Når appen brukes» eller «Alltid». Apple krever at apper spør første gang de vil bruke posisjonen din – men mange trykker «Tillat» uten å tenke over det, og da hjelper ingen VPN.</p>
+      <p>Skruer du av Posisjonstjenester helt, kan ingen apper bruke telefonens posisjon. Men merk: Nødtjenester kan fortsatt få posisjonen din ved nødanrop, og enkelte apper slutter å fungere skikkelig uten posisjonstilgang.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik fungerer det på Android</h2>
+      <p>På Android er det samme prinsipp: VPN-en endrer IP-posisjonen, mens posisjonstjenesten fortsetter å bruke GPS, Wi-Fi og mobilmaster. Du styrer tilgangen under <strong>Innstillinger → Posisjon</strong>, og per app under «Apptillatelser». Google sier at når posisjon er skrudd av, kan ikke apper bruke posisjonstjenesten – men de kan fortsatt anslå et grovt område fra IP-adressen din, og det er den delen VPN-en endrer.</p>
+      <p>Android har i tillegg en utviklerinnstilling for «falsk posisjon» (mock location), som enkelte apper bruker til å late som om telefonen er et annet sted. På iPhone finnes ikke noe tilsvarende uten jailbreak. Vi anbefaler ikke å forfalske GPS-posisjonen: Det bryter reglene til mange apper og tjenester, kan føre til utestengelse fra for eksempel spill og bildeling, og gjør navigasjon og nødtjenester upålitelige. Det er noe annet enn vanlig personvern – og det er ikke det en VPN er laget for.</p>
+      <p>For mobiloppsett generelt, se <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mobil/">VPN på mobil: slik gjør du det (iPhone og Android)</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Når VPN-en faktisk hjelper med posisjon</h2>
+      <p>Selv om VPN-en ikke skjuler GPS-en, er IP-posisjonen langt fra uviktig:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Strømming:</strong> Netflix, Disney+ og NRK avgjør hvilket innhold du får se ut fra IP-adressen din. Med en VPN-server i riktig land får du tilgang til det lokale utvalget – se for eksempel <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-netflix-norge/">beste VPN for Netflix i Norge</a>.</li>
+        <li><strong>Priser og tilbud:</strong> Enkelte nettbutikker og tjenester viser ulike priser etter land, basert på IP-adressen.</li>
+        <li><strong>Internettleverandøren din:</strong> Leverandøren kan ikke lenger se hvilke nettsteder du besøker eller bygge profiler av surfingen din – den ser bare at du er koblet til en VPN-server. Les <a class="text-brand-600 hover:underline" href="/no/kan-internettleverandoren-se-vpn/">kan internettleverandøren se at du bruker VPN?</a> for detaljene.</li>
+        <li><strong>Offentlig Wi-Fi:</strong> På hotell, kafé og flyplass er trafikken din kryptert og uleselig for andre på nettverket – selv om GPS-en fortsatt rapporterer hvor du er.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik skjuler du faktisk posisjonen din</h2>
+      <p>Hvis målet er at færrest mulig skal vite hvor du er, er VPN-en bare ett av flere tiltak – og ikke det viktigste. Dette er den ærlige sjekklisten:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Trekk tilbake posisjonstilgang</strong> for apper som ikke trenger den. De fleste apper fungerer fint uten – det er bare kart, navigasjon og bildeling som virkelig trenger GPS.</li>
+        <li><strong>Skru av posisjonslogg</strong> i Google-kontoen din (og tilsvarende hos Apple) hvis du ikke vil at posisjonshistorikken din lagres.</li>
+        <li><strong>Logg ut av kontoer</strong> når du ikke bruker dem – innloggede tjenester kjenner deg igjen uansett IP-adresse.</li>
+        <li><strong>Fjern stedsdata fra bilder</strong> før du deler dem – bilder inneholder ofte GPS-koordinater i metadataene.</li>
+        <li><strong>Bruk VPN med kill switch</strong> slik at IP-adressen din aldri lekker ved brudd – les <a class="text-brand-600 hover:underline" href="/no/hva-er-kill-switch/">hva kill switch er</a>.</li>
+        <li><strong>Husk at VPN er lovlig i Norge</strong> – men det gjør deg ikke usynlig. Se <a class="text-brand-600 hover:underline" href="/no/er-vpn-lovlig-i-norge/">er VPN lovlig i Norge?</a> for hele bildet.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vanlige misforståelser – kort oppsummert</h2>
+      <p><strong>«VPN-en flytter meg på kartet.»</strong> Nei. Kart-apper bruker GPS, ikke IP. Prikken på kartet blir der du faktisk er.</p>
+      <p><strong>«Med VPN kan ingen se hvor jeg bor.»</strong> Nesten riktig for nettsteder – de ser serverens sted. Men apper med posisjonstilgang, mobiloperatøren og innloggede tjenester kan fortsatt vite det.</p>
+      <p><strong>«Værappen viser feil by med VPN på.»</strong> Nei – værappen bruker som regel GPS-posisjonen din, og viser riktig sted selv med VPN.</p>
+      <p><strong>«VPN er ubrukelig, siden den ikke skjuler GPS.»</strong> Nei. IP-posisjon, kryptering og beskyttelse på offentlig Wi-Fi er reelle fordeler – de dekker bare ikke GPS-sporet. En VPN er ett lag i personvernet ditt, ikke hele strategien.</p>
+
+      <ProsCons
+        pros={[
+          'Skjuler IP-posisjonen din – nettsteder ser VPN-serverens sted',
+          'Krypterer trafikken og beskytter deg på offentlig Wi-Fi',
+          'Nødvendig for å se innhold som er låst til et annet land',
+          'Bruk av VPN er lovlig i Norge',
+        ]}
+        cons={[
+          'Skjuler ikke GPS-posisjonen – apper med tilgang ser hvor du er',
+          'Mobiloperatøren ser fortsatt hvilke master du bruker',
+          'Innloggede tjenester kjenner deg igjen uansett IP-adresse',
+          'GPS-forfalskning bryter app-regler og anbefales ikke',
+        ]}
+      />
+
+      <Methodology tested={false} />
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Personvern som holder i hverdagen</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – vår høyest vurderte VPN (vår vurdering), med kill switch på alle plattformer, servere i Norge og uavhengig reviderte retningslinjer mot logging. Veiledende fra 29 kr/mnd.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Prisene er veiledende – sjekk leverandørens nettside for oppdaterte tilbud. Se også <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a> for full sammenligning.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
