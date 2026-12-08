@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/bruker-vpn-mye-batteri-pa-mobilen/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Bruker VPN mye batteri på mobilen?', url }];
+const title = 'Bruker VPN mye batteri på mobilen? Det ærlige svaret (2026)';
+const description = 'Ja, litt – men langt mindre enn de fleste tror. En moderne VPN med WireGuard koster typisk 1–3 % ekstra batteri i timen. Protokoll, nettverk og telefonens alder betyr mer enn selve VPN-en. Slik sjekker du det og sparer batteri.';
+const faqs = [
+  {
+    question: 'Bruker en VPN mye batteri på mobilen?',
+    answer: 'Nei, ikke mye med en moderne VPN. Publiserte tester viser at en VPN med WireGuard eller tilsvarende moderne protokoll typisk koster 1–3 % ekstra batteri i timen ved aktiv bruk, og nesten ingenting når telefonen ligger i ro. Med den eldre OpenVPN-protokollen – særlig over TCP – kan merkostnaden bli større, opp mot 5–8 % i timen. Merk at de fleste publiserte testene er gjort av VPN-leverandørene selv, så tallene bør leses som veiledende, ikke som nøytrale laboratoriemålinger.',
+  },
+  {
+    question: 'Hvilken VPN-protokoll bruker minst batteri?',
+    answer: 'WireGuard er den mest batterivennlige protokollen i testene som finnes: den er stille når telefonen ikke sender data, og bruker typisk 1–3 % ekstra batteri i timen. IKEv2 ligger litt høyere, rundt 2–5 %. OpenVPN UDP bruker mer (rundt 5–8 %), og OpenVPN TCP mest (8–12 %), fordi den sender hyppigere keepalive-pakker som vekker mobilradioen. NordVPNs NordLynx og Surfsharks WireGuard er begge bygget på WireGuard-teknologi.',
+  },
+  {
+    question: 'Hvorfor bruker VPN-en batteri selv når jeg ikke gjør noe?',
+    answer: 'Fordi VPN-tilkoblingen må holdes i live. Noen protokoller – særlig OpenVPN – sender jevnlige keepalive-pakker for å holde tunnelen åpen, og det vekker telefonens radio selv når du ikke bruker data. WireGuard er designet annerledes: den er helt stille når det ikke sendes data, og vekker derfor nesten ingenting i hvile. På Wi-Fi hjemme er merkostnaden i hvile målbar, men liten – i én test bare 0,25 prosentpoeng over fem timer.',
+  },
+  {
+    question: 'Hvordan sjekker jeg hvor mye batteri VPN-appen min bruker?',
+    answer: 'På iPhone: Innstillinger → Batteri, og se hvor mange prosent VPN-appen har brukt de siste 24 timene eller 10 dagene. På Android: Innstillinger → Batteri → Batteribruk, og finn VPN-appen i listen. Står VPN-appen høyt på listen selv om du knapt har brukt telefonen, kan det være protokollen (OpenVPN TCP) eller hyppige nettverksskift som er årsaken – prøv å bytte til WireGuard og nærmeste server.',
+  },
+  {
+    question: 'Bør jeg skru av VPN-en for å spare batteri?',
+    answer: 'Som regel ikke. Med en moderne protokoll og en server i nærheten er merkostnaden så liten at beskyttelsen på offentlig Wi-Fi og personvernet er verdt langt mer enn de 1–3 prosentpoengene i timen. Vil du likevel spare batteri, er det smartere å bruke automatisk tilkobling bare på ukjente nettverk (iOS har «On-Demand», mange Android-apper har tilsvarende) enn å skru VPN-en helt av og glemme å skru den på igjen.',
+  },
+  {
+    question: 'Bruker VPN mer batteri på mobildata enn på Wi-Fi?',
+    answer: 'Ja, noe mer. På mobildata må telefonen kryptere trafikken og samtidig holde mobilradioen i gang, og ved svakt signal jobber radioen hardere. I én test kostet fem timer i hvile på 4G rundt 2–3 prosentpoeng ekstra med VPN på, mot 0,25 på Wi-Fi. Forskjellen er størst når du beveger deg og telefonen stadig bytter mellom Wi-Fi og mobildata eller mellom mobilmaster – hvert skift krever en ny tilkobling.',
+  },
+  {
+    question: 'Sliter VPN-en mer på gamle telefoner?',
+    answer: 'Ja. Nyere telefoner (iPhone 12 og nyere, og de fleste Android-flaggskip fra 2021 og utover) har egen maskinvare for kryptering, så krypteringen koster nesten ingenting. Eldre telefoner uten slik maskinvare må bruke hovedprosessoren til å kryptere og dekryptere all trafikk, og da merkes batteriforbruket tydeligere. På en gammel telefon er det ekstra viktig å velge WireGuard fremfor OpenVPN.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-08', dateModified: '2026-12-08', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Kvinnehender som bruker en VPN-app på smarttelefonen – bruker VPN-en mye batteri på mobilen?" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Bruker VPN mye batteri på mobilen?</h1>
+
+    <DirectAnswer>
+      <p><strong>Det korte svaret: Ja, litt – men langt mindre enn de fleste tror.</strong></p>
+      <p class="mt-2">En moderne VPN med WireGuard koster typisk 1–3 % ekstra batteri i timen ved aktiv bruk, og nesten ingenting når telefonen ligger i ro. Det er omtrent som å ha skjermen på et lite hakk lysere. Med den eldre OpenVPN-protokollen kan merkostnaden bli større, og hyppige nettverksskift på reise koster mer enn selve krypteringen. Protokollen du velger – og hvor du befinner deg – betyr mer enn om VPN-en er på eller av.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor bruker en VPN batteri i det hele tatt?</h2>
+      <p>En VPN gjør tre ting som koster strøm, og det er verdt å vite hvilke – for det er bare én av dem du kan gjøre noe med:</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">1. Kryptering – minst kostnad på nye telefoner</h3>
+      <p>All trafikk krypteres før den sendes, og dekrypteres når svarene kommer tilbake. På nye telefoner skjer dette i egen maskinvare: iPhone 12 og nyere, og de fleste Android-flaggskip fra 2021 og utover, har dedikerte kretser for kryptering. Da koster krypteringen nesten ingenting. På eldre telefoner uten slik maskinvare må hovedprosessoren gjøre jobben, og da merkes det mer.</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">2. Keepalive-pakker – her er den store forskjellen</h3>
+      <p>VPN-tunnelen må holdes i live, og noen protokoller gjør det ved å sende jevnlige små pakker – såkalte keepalives – som vekker telefonens radio selv når du ikke bruker data. OpenVPN er den verste synderen: den er «pratsom» og holder radioen våken. WireGuard er designet motsatt: den er helt stille når det ikke sendes data, og lar telefonen sove. Det er hovedgrunnen til at protokollvalget betyr så mye for batteriet.</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">3. Gjentilkobling ved nettverksskift</h3>
+      <p>Hver gang telefonen bytter nettverk – fra Wi-Fi til mobildata, mellom mobilmaster, eller inn og ut av tunneler – må VPN-en koble seg til på nytt. På en vanlig dag hjemme skjer dette sjelden. På en pendlerreise med 10–15 nettverksskift kan det koste merkbart: i West Coast Labs-testen kostet en to timers pendlertur med mange skift 5,1 % ekstra batteri på Android og 6,8 % på iOS.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvor mye batteri bruker en VPN egentlig?</h2>
+      <p>Det finnes ingen nøytral, laboratorie-standardisert test av VPN-batteriforbruk. Det som finnes, er i hovedsak tester gjort av VPN-leverandørene selv – med ett unntak, en test fra teknologinettstedet GSMArena i 2024. Tallene under er derfor veiledende, ikke fasit, men de peker samme vei:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Strømming i én time (Wi-Fi og mobildata):</strong> Et uavhengig laboratorium (West Coast Labs, betalt av NordVPN) målte 1,6–1,9 % ekstra batteri på Android og 1,9–2,2 % på iOS med NordLynx-protokollen. Surfsharks egen test på iPhone 12 viste 1 prosentpoeng ekstra med WireGuard ved én time YouTube (9 % uten VPN, 10 % med).</li>
+        <li><strong>En hel dag med VPN-en alltid på:</strong> Samme laboratorium målte bare 1,4 % ekstra på Android og 1,8 % på iOS over et helt døgn med lav aktivitet. Med andre ord: alltid-på koster nesten ingenting når telefonen stort sett ligger i ro.</li>
+        <li><strong>Hvile på Wi-Fi:</strong> Fem timer i hvile på Wi-Fi kostet bare 0,25 prosentpoeng ekstra med NordLynx. På 4G i hvile var det 2–3 prosentpoeng over samme periode.</li>
+        <li><strong>Nettlesing til batteriet er tomt:</strong> GSMArenas test viste 1,1–17,6 % kortere kjøretid ved nettsurfing med VPN – det tilsvarer omtrent 0,1–2,1 prosentpoeng ekstra i timen, avhengig av telefon og nettverk.</li>
+      </ul>
+      <p>Sett sammen: For de aller fleste er merkostnaden 1–3 % i timen ved aktiv bruk og nesten null i hvile – så lenge protokollen er moderne. Det er skjermen, video og spill som spiser batteriet ditt, ikke VPN-en. Les også <a class="text-brand-600 hover:underline" href="/no/blir-internett-tregere-med-vpn/">blir internett tregere med VPN?</a> – fart og batteri henger ofte sammen.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Protokollen betyr mest for batteriet</h2>
+      <p>Dette er den enkeltfaktoren som betyr mest, og den er også den enkleste å endre. Tallene under er samlet fra flere publiserte tester (Surfshark, Windscribe og Security.org, alle 2026):</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>WireGuard – minst forbruk (1–3 % ekstra i timen):</strong> Liten og moderne kodebase, stille i hvile, lynrask gjentilkobling på under ett sekund. Standardvalget i de fleste gode VPN-apper i 2026, og den du bør bruke med mindre du har en spesiell grunn til noe annet.</li>
+        <li><strong>IKEv2 – litt mer (2–5 %):</strong> Rask å koble til igjen etter nettverksskift, og lenge det anbefalte valget på iPhone. I Surfsharks test kostet IKEv2 3 prosentpoeng ekstra på én time YouTube, mot 1 for WireGuard.</li>
+        <li><strong>OpenVPN UDP – mer (5–8 %):</strong> Eldre protokoll fra 2001, med langt mer kode og hyppigere keepalives. Fortsatt nyttig der WireGuard er blokkert, men dyrere i batteri.</li>
+        <li><strong>OpenVPN TCP – mest (8–12 %):</strong> Samme protokoll, men over TCP med ekstra feilkontroll. Bruk den bare når ingenting annet slipper gjennom – for eksempel på strengt filtrerte nettverk. Les <a class="text-brand-600 hover:underline" href="/no/wireguard-vs-openvpn/">WireGuard vs OpenVPN</a> for hele sammenligningen.</li>
+      </ul>
+      <p>I de fleste apper kan du bytte protokoll under innstillinger. NordVPN kaller sin WireGuard-variant NordLynx, og den var 31 % mer batterivennlig enn OpenVPN på Android og 24 % på iOS i West Coast Labs-testen. Surfshark, Proton VPN og CyberGhost tilbyr alle WireGuard direkte. Velger du feil protokoll, kan batteriforbruket ditt dobles – uten at du får noe igjen for det.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Når batteriet faktisk merkes</h2>
+      <p>De fleste merker aldri VPN-en på batteriet. Men det finnes situasjoner der forbruket hopper:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>På reise med mange nettverksskift:</strong> Tog, buss og bil – telefonen hopper mellom Wi-Fi og mobildata og mellom master. Hvert skift er en ny tilkobling, og OpenVPN bruker 5–15 sekunder per gang, WireGuard under ett sekund.</li>
+        <li><strong>Svakt signal:</strong> Ved dårlig dekning jobber mobilradioen hardere for å holde forbindelsen, med eller uten VPN. VPN-en legger kryptering oppå en allerede sliten radio.</li>
+        <li><strong>Fjern server:</strong> En server på andre siden av jorden betyr lengre vei, flere hopp og mer arbeid per datapakke. Velg nærmeste server – for nordmenn som regel Oslo – så sparer du både batteri og fart.</li>
+        <li><strong>Gammel telefon:</strong> Uten maskinvarekryptering gjør prosessoren all jobben, og batteriet merker det. Her er WireGuard ekstra viktig.</li>
+        <li><strong>Kill switch og alltid-på:</strong> Kill switch i seg selv koster nesten ingenting – den er bare en regel som blokkerer trafikk utenfor tunnelen. Les <a class="text-brand-600 hover:underline" href="/no/hva-er-kill-switch/">hva kill switch er</a>. Alltid-på koster litt i hvile med OpenVPN, nesten ingenting med WireGuard.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik sjekker du hvor mye VPN-appen din bruker</h2>
+      <p>Før du skylder på VPN-en, sjekk hva den faktisk bruker. Det tar under ett minutt:</p>
+      <p><strong>På iPhone:</strong> Gå til Innstillinger → Batteri. Der ser du hvor mange prosent hver app har brukt de siste 24 timene eller de siste 10 dagene. Finn VPN-appen din i listen. Bruker den 2–3 % av totalen på en vanlig dag, er alt normalt. Ligger den på 10 % eller mer uten at du har strømmet mye, er det verdt å bytte protokoll.</p>
+      <p><strong>På Android:</strong> Gå til Innstillinger → Batteri → Batteribruk. Samme prinsipp: finn VPN-appen i listen og se prosentandelen. På Samsung og Pixel kan du også se forbruk per time og om appen har holdt telefonen våken i bakgrunnen.</p>
+      <p><strong>Slik tester du selv:</strong> Lad telefonen til 100 %, bruk den en vanlig time med VPN på, og noter hvor mange prosent den falt. Gjenta dagen etter uten VPN, med samme bruk. Forskjellen er ditt personlige svar – og den er som regel mindre enn du frykter. For mobiloppsett generelt, se <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mobil/">VPN på mobil: slik gjør du det (iPhone og Android)</a>, og for iPhone spesielt <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-iphone/">beste VPN for iPhone i Norge</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">7 tips for å spare batteri med VPN på</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Bruk WireGuard (eller NordLynx/Lightway).</strong> Det er det største enkelttiltaket. Bytt protokoll i appens innstillinger og la den stå der.</li>
+        <li><strong>Velg nærmeste server.</strong> En server i Oslo i stedet for i USA sparer både batteri og fart – og du slipper unna de fleste geoblokkeringer du trenger i hverdagen. Les <a class="text-brand-600 hover:underline" href="/no/hvilken-vpn-server-bor-du-velge/">hvilken VPN-server du bør velge</a>.</li>
+        <li><strong>Unngå OpenVPN TCP.</strong> Bruk den bare når et nettverk blokkerer alt annet. Til vanlig bruk er den den dyreste protokollen i batteri.</li>
+        <li><strong>Bruk split tunneling til det som ikke trenger VPN.</strong> La for eksempel bankappen eller strømmetjenesten gå utenfor tunnelen, så slipper VPN-en å kryptere trafikk som ikke trenger det. Les <a class="text-brand-600 hover:underline" href="/no/hva-er-split-tunneling/">hva split tunneling er</a>.</li>
+        <li><strong>Koble til automatisk bare på ukjente nettverk.</strong> På iPhone finnes «On-Demand»-regler, og mange Android-apper har tilsvarende. Da er VPN-en på når du trenger den – på kafé, hotell og flyplass – og av hjemme på ditt eget Wi-Fi.</li>
+        <li><strong>Hold appen oppdatert.</strong> Leverandørene forbedrer batteribruken jevnlig, og gamle appversjoner kan ha feil som holder radioen våken unødig.</li>
+        <li><strong>Ikke skyld på VPN-en for fort.</strong> Skjermlysstyrke, video og dårlig dekning spiser langt mer batteri. Sjekk batteristatistikken før du skrur av beskyttelsen – ofte er det en annen app som er synderen.</li>
+      </ol>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bør VPN-en stå på hele tiden?</h2>
+      <p>Med en moderne protokoll er svaret ja for de fleste. Merkostnaden over et helt døgn med VPN-en alltid på ble målt til 1,4 % på Android og 1,8 % på iOS – mindre enn én prosent av batteriet per dag i praksis. Til gjengjeld er du beskyttet på alle nettverk du kobler deg til, uten å måtte tenke på det. Det er akkurat den avveiningen vi gikk gjennom i <a class="text-brand-600 hover:underline" href="/no/bor-vpn-en-sta-pa-hele-tiden/">bør VPN-en stå på hele tiden?</a>: batterikostnaden er liten, trygghetsgevinsten er stor.</p>
+      <p>Unntaket er hvis du har en gammel telefon, reiser mye med mange nettverksskift, eller sitter med 5 % batteri og ingen lader i nærheten. Da er det fornuftig å skru av VPN-en midlertidig – eller enda bedre, bytte til WireGuard og nærmeste server først. Batterisparemodus på telefonen hjelper også, men den begrenser ofte bakgrunnsdata og kan gjøre VPN-en ustabil, så bruk den med omtanke.</p>
+
+      <ProsCons
+        pros={[
+          'Med WireGuard koster VPN-en bare 1–3 % ekstra batteri i timen',
+          'Nesten ingen merkostnad i hvile – telefonen sover som vanlig',
+          'Protokoll og servervalg kan halvere forbruket',
+          'Batterikostnaden er liten mot beskyttelsen på offentlig Wi-Fi',
+        ]}
+        cons={[
+          'OpenVPN – særlig over TCP – kan koste 5–12 % ekstra i timen',
+          'Mange nettverksskift på reise øker forbruket merkbart',
+          'Eldre telefoner uten maskinvarekryptering merker det mer',
+          'De fleste publiserte testene er gjort av leverandørene selv',
+        ]}
+      />
+
+      <Methodology tested={false} />
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Batterivennlig VPN uten å tenke på det</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – vår høyest vurderte VPN (vår vurdering), med NordLynx-protokollen bygget på WireGuard, servere i Oslo og uavhengig reviderte retningslinjer mot logging. Veiledende fra 29 kr/mnd.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Prisene er veiledende – sjekk leverandørens nettside for oppdaterte tilbud. Se også <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a> for full sammenligning.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
