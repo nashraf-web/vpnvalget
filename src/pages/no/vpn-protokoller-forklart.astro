@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/vpn-protokoller-forklart/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'VPN-protokoller forklart', url }];
+const title = 'De 5 VPN-protokollene forklart på norsk (2026)';
+const description = 'WireGuard, OpenVPN, IKEv2, L2TP eller PPTP? Vi forklarer de 5 VPN-protokollene på norsk – fart, sikkerhet og hvilken du bør velge i 2026.';
+const faqs = [
+  {
+    question: 'Hvilken VPN-protokoll er best i 2026?',
+    answer: 'For de aller fleste er WireGuard – eller en variant bygget på WireGuard, som NordVPNs NordLynx – det beste valget i 2026. Den er moderne, rask, bruker lite batteri og er standardvalget i de fleste VPN-apper. La appen stå på «Automatisk» hvis du er usikker, så velger den som regel WireGuard for deg.',
+  },
+  {
+    question: 'Hva er forskjellen på WireGuard og OpenVPN?',
+    answer: 'WireGuard er nyere (versjon 1.0 kom i Linux-kjernen i mars 2020), har langt mindre kode – rundt 4 000 linjer – og er generelt raskere med lavere batteribruk. OpenVPN er eldre (2001), mer fleksibel og kan kjøre over TCP port 443, noe som gjør den vanskeligere å blokkere på hotell-, skole- og bedriftsnett. Les vår detaljerte sammenligning av WireGuard mot OpenVPN for hele bildet.',
+  },
+  {
+    question: 'Er PPTP fortsatt trygt å bruke?',
+    answer: 'Nei. PPTP er fra 1996, og innloggingen (MS-CHAPv2) ble vist å kunne knekkes allerede i 2012. Apple fjernet PPTP fra iPhone og Mac i 2016, og amerikanske NIST sier protokollen ikke skal brukes. Ser du PPTP i innstillingene, la den være – velg WireGuard, OpenVPN eller IKEv2 i stedet.',
+  },
+  {
+    question: 'Hvilken protokoll bruker minst batteri på mobilen?',
+    answer: 'WireGuard bruker som regel minst batteri, fordi den er lett og stille når forbindelsen er inaktiv – den sender ikke jevnlige «keepalive»-signaler slik eldre protokoller gjør. IKEv2 er også effektiv på mobil og holder forbindelsen når du bytter mellom WiFi og mobildata. OpenVPN over TCP er vanligvis det tyngste valget for batteriet.',
+  },
+  {
+    question: 'Hva gjør jeg hvis VPN-en blir blokkert på hotell eller skole?',
+    answer: 'Bytt protokoll. Først: slå på appens anti-blokkering (for eksempel Stealth hos Proton VPN eller obfuskerte servere). Har ikke appen det, prøv OpenVPN over TCP port 443 – det er samme port som vanlige HTTPS-nettsider bruker, så nettverket har vanskelig for å skille VPN-trafikken fra vanlig nettsurfing. WireGuard kjører bare over UDP og er lettere å blokkere.',
+  },
+  {
+    question: 'Hva er NordLynx, Lightway og Stealth?',
+    answer: 'Det er leverandørenes egne navn på protokoller eller moduser: NordLynx er NordVPNs variant bygget på WireGuard. Lightway er ExpressVPNs egen protokoll, laget for fart og rask gjenoppkobling. Stealth hos Proton VPN er en modus som forkler VPN-trafikken slik at den ligner vanlig HTTPS-trafikk, nyttig der VPN-er blokkeres. Felles for alle tre: de er bygget for å være raske og vanskelige å blokkere.',
+  },
+  {
+    question: 'Bør jeg endre protokoll manuelt, eller la appen velge?',
+    answer: 'La appen velge. «Automatisk» betyr i de fleste apper WireGuard eller leverandørens WireGuard-variant, som er riktig for daglig bruk, strømming og gaming. Bytt manuelt bare når du har en konkret grunn: VPN-en blokkeres av nettverket, forbindelsen faller ut når du bytter nett, eller enheten din ikke har noen VPN-app og trenger IKEv2.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-10', dateModified: '2026-12-10' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-vpn-fart.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-vpn-fart.webp" alt="Fiberoptiske kabler i et serverrack – de fem VPN-protokollene forklart på norsk i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">De 5 VPN-protokollene forklart på norsk</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: Bruk WireGuard (eller NordLynx/Lightway) til daglig – bytt til OpenVPN over TCP 443 hvis nettverket blokkerer VPN-en, og unngå PPTP helt.</strong></p>
+      <p class="mt-2">En VPN-protokoll er regelsettet enheten din og VPN-serveren følger for å bygge den krypterte tunnelen mellom dere. Protokollen avgjør hvor rask forbindelsen er, hvor mye batteri den bruker, hvor lett den er å blokkere – og hvor trygg den er. De fem navnene du møter i innstillingene er WireGuard, OpenVPN, IKEv2/IPsec, L2TP/IPsec og PPTP. To er moderne og trygge, én er nyttig på mobil, og to bør du la ligge. Her er hele forklaringen, uten sjargong.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">De 5 protokollene i én tabell</h2>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">Protokoll</th>
+              <th class="p-3 font-bold text-ink">Fra</th>
+              <th class="p-3 font-bold text-ink">Kjører over</th>
+              <th class="p-3 font-bold text-ink">Vår vurdering</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-3"><strong>WireGuard</strong></td><td class="p-3">2020 (v1.0)</td><td class="p-3">UDP</td><td class="p-3">Best til daglig bruk – rask, lett, moderne kryptering</td></tr>
+            <tr><td class="p-3"><strong>OpenVPN</strong></td><td class="p-3">2001</td><td class="p-3">UDP 1194 eller TCP 443</td><td class="p-3">Trygg og fleksibel – best når VPN blokkeres</td></tr>
+            <tr><td class="p-3"><strong>IKEv2/IPsec</strong></td><td class="p-3">2005</td><td class="p-3">UDP 500 og 4500</td><td class="p-3">Innebygd i mobil og PC – stabil ved nettbytte</td></tr>
+            <tr><td class="p-3"><strong>L2TP/IPsec</strong></td><td class="p-3">1999</td><td class="p-3">UDP 1701 inne i IPsec</td><td class="p-3">Utdatert og treg – bare til gammelt utstyr</td></tr>
+            <tr><td class="p-3"><strong>PPTP</strong></td><td class="p-3">1996</td><td class="p-3">TCP 1723 + GRE</td><td class="p-3">Knekt kryptering – aldri bruk den</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-500">Vurderingene er redaksjonelle («Vår vurdering»), bygget på protokollenes dokumenterte egenskaper og status hos Apple, Microsoft og NIST – ikke på egne målinger. Er du ny til VPN, start med <a class="text-brand-600 hover:underline" href="/no/hva-er-vpn/">hva er VPN?</a> før du dykker ned her.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">1. WireGuard – den moderne standarden</h2>
+      <p>WireGuard er den nyeste av de fem, og i 2026 er den standardvalget i de fleste VPN-apper. Versjon 1.0 ble en del av Linux-kjernen i mars 2020, og hele protokollen består av rundt 4 000 linjer kode – en brøkdel av OpenVPN. Mindre kode betyr færre steder feil og sikkerhetshull kan gjemme seg, og koden er realistisk å gjennomgå for uavhengige eksperter.</p>
+      <p>Krypteringen er moderne og fastlåst: ChaCha20-Poly1305 med Curve25519-nøkler. Det finnes ingen meny av krypteringsvalg å konfigurere feil – protokollen gjør ett valg, og det er et godt valg. I praksis betyr det rask oppkobling, høy hastighet, lav forsinkelse og lite batteribruk, fordi WireGuard er stille når forbindelsen er inaktiv i stedet for å sende jevnlige livstegn. Les mer om batteri i vår guide <a class="text-brand-600 hover:underline" href="/no/bruker-vpn-mye-batteri-pa-mobilen/">bruker VPN mye batteri på mobilen?</a></p>
+      <p>Den eneste reelle svakheten: WireGuard kjører bare over UDP. Enkelte hotell-, skole- og bedriftsnett blokkerer eller bremser UDP-trafikk, og da kan forbindelsen nekte å koble til. Løsningen er appens anti-blokkering eller å bytte til OpenVPN (se under). Flere leverandører bygger på WireGuard med egne navn – NordVPNs <strong>NordLynx</strong> er det mest kjente eksempelet. I vår detaljerte sammenligning <a class="text-brand-600 hover:underline" href="/no/wireguard-vs-openvpn/">WireGuard mot OpenVPN</a> går vi dypere i de to.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">2. OpenVPN – den fleksible veteranen</h2>
+      <p>OpenVPN kom i 2001, er åpen kildekode og har den lengste merittlisten av alle protokollene. Den bygger på TLS – samme teknologi som sikrer HTTPS-nettsider – og støtter sterk kryptering som AES-256-GCM. I årevis var OpenVPN standarden alle sammenlignet seg med, og den er fortsatt trygg når den er riktig satt opp.</p>
+      <p>OpenVPNs superkraft er fleksibilitet: Den kan kjøre over UDP (raskest, standardport 1194) eller over TCP – og da gjerne på port 443, den samme porten som all vanlig nettsurfing bruker. Et nettverk som blokkerer VPN-er, har derfor vanskelig for å skille OpenVPN-over-TCP-443 fra vanlig HTTPS-trafikk. Det gjør OpenVPN til førstevalget når VPN-en ikke kobler til på hotell, skole eller i land med sensur – se også guiden vår om <a class="text-brand-600 hover:underline" href="/no/fungerer-vpn-i-kina/">VPN i Kina</a>.</p>
+      <p>Prisen er fart og batteri: OpenVPN har langt mer kode, tyngre håndtrykk ved oppkobling og høyere prosessorbruk enn WireGuard. Trenden er tydelig – flere leverandører har fjernet OpenVPN fra hovedappene sine til fordel for WireGuard, mens andre beholder den som reservealternativ. Det er en fornuftig rolle: ikke førstevalget lenger, men den du bytter til når ingenting annet slipper gjennom.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Vårt førstevalg totalt</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – NordLynx (WireGuard) som standard, OpenVPN som reserve. Veiledende fra 29 kr/mnd, 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">3. IKEv2/IPsec – den innebygde mobilprotokollen</h2>
+      <p>IKEv2 kom i 2005 som nøkkelutvekslingen til IPsec-standarden, og den store fordelen er at den er <strong>innebygd</strong> i Windows, macOS, iOS og Android. Det betyr at du kan koble til en VPN uten å installere noen app – nyttig på enheter der du ikke kan eller vil installere programvare.</p>
+      <p>IKEv2 er også bygget for mobilbruk: Teknologien MOBIKE gjør at tunnelen overlever at telefonen bytter fra WiFi til mobildata og tilbake, uten at forbindelsen faller ut. Farten ligger mellom OpenVPN og WireGuard. Ulempene er at den kjører på faste porter (UDP 500 og 4500) som er enkle å blokkere, og at mange forbruker-VPN-er har fjernet den fra appene sine. I dag er IKEv2 mest relevant for bedriftsnett og manuelle oppsett – for vanlige brukere gjør WireGuard samme jobb bedre.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">4. L2TP/IPsec – utdatert, men ikke knekt</h2>
+      <p>L2TP er fra 1999 og har ingen kryptering i seg selv – den bygger bare tunnelen, og så må IPsec legges utenpå for å kryptere. Resultatet er dobbel innkapsling: dataene pakkes inn to ganger, noe som koster fart. Protokollen finnes fortsatt i menyene på Windows og eldre enheter, og det er egentlig eneste grunn til at du ser navnet.</p>
+      <p>L2TP/IPsec er ikke knekt på samme måte som PPTP, men den er treg, lett å blokkere og på vei ut: Microsoft har varslet at L2TP fases ut i fremtidige Windows Server-versjoner, og NIST anbefaler å migrere til IKEv2. Vår vurdering: Bruk den bare hvis en gammel enhet ikke støtter noe annet – aldri som førstevalg på telefon eller PC.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">5. PPTP – aldri bruk den</h2>
+      <p>PPTP ble laget av Microsoft i 1996, i en tid da «sikkerhet» på internett betydde noe helt annet. Innloggingen bygger på MS-CHAPv2, som i 2012 ble vist å kunne reduseres til et knekkbart enkeltproblem. Krypteringen (MPPE) regnes som brutt, og amerikanske NIST sier rett ut at PPTP ikke skal brukes og bør behandles som om den gir ingen konfidensialitet i det hele tatt.</p>
+      <p>Apple fjernet PPTP fra iPhone og Mac allerede i 2016. At den fortsatt finnes i enkelte Windows- og rutermenyer, er ren arv. Den er «rask» bare fordi den knapt beskytter noe. Ser du en VPN-tjeneste som fortsatt skryter av PPTP-støtte i 2026, sier det noe om hvor seriøst de tar sikkerheten din. Velg noe annet – se vår oversikt over <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva med NordLynx, Lightway og Stealth?</h2>
+      <p>I appene møter du også navn som ikke er blant de fem: <strong>NordLynx</strong> er NordVPNs WireGuard-variant, <strong>Lightway</strong> er ExpressVPNs egen protokoll laget for fart og rask gjenoppkobling, og <strong>Stealth</strong> hos Proton VPN er en modus som forkler VPN-trafikken som vanlig HTTPS. Felles for dem er at de er bygget for de to tingene som betyr mest i hverdagen: fart og å slippe gjennom nettverk som blokkerer VPN-er. De er ikke «ukjente protokoller» du bør være redd for – men husk at de er leverandørenes egne, så du må stole på leverandørens dokumentasjon og revisjoner.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik velger du riktig protokoll</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Daglig bruk, strømming og gaming:</strong> WireGuard / NordLynx / Lightway – eller la appen stå på «Automatisk».</li>
+        <li><strong>VPN-en kobler ikke til på hotell, skole eller jobb:</strong> Slå på anti-blokkering (Stealth/obfuskerte servere), eller bytt til OpenVPN over TCP 443.</li>
+        <li><strong>Ingen app på enheten:</strong> IKEv2/IPsec er innebygd i Windows, macOS, iOS og Android.</li>
+        <li><strong>VPN på ruteren:</strong> WireGuard hvis ruteren støtter det, ellers OpenVPN-konfigurasjonsfil fra leverandøren. Se guiden vår om <a class="text-brand-600 hover:underline" href="/no/vpn-pa-ruter/">VPN på ruter</a>.</li>
+        <li><strong>L2TP eller PPTP i menyen:</strong> La dem ligge. PPTP er knekt, L2TP er utdatert.</li>
+      </ul>
+      <p>Og husk: Protokollen er bare én del av bildet. Den avgjør ikke om leverandøren lagrer logger, hvor serverne står eller hvor rask linjen din er. Merker du at nettet blir tregt, er protokollbytte bare ett av flere grep – les <a class="text-brand-600 hover:underline" href="/no/blir-internett-tregere-med-vpn/">blir internett tregere med VPN?</a> for hele feilsøkingen.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Budsjettvalget med WireGuard</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/surfshark/">Surfshark</a> – WireGuard og OpenVPN i appen, ubegrenset antall enheter. Veiledende fra 20 kr/mnd, 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="surfshark" label="Prøv Surfshark" sub="30 dager risikofritt" />
+      </div>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
