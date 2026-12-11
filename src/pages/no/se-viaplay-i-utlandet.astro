@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/se-viaplay-i-utlandet/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Se Viaplay i utlandet', url }];
+const title = 'Se Viaplay i utlandet med VPN (2026) – slik gjør du det';
+const description = 'Viaplay i utlandet: i EU/EØS følger abonnementet med, utenfor EØS stopper det. Slik ser du Premier League og vintersport på reise – og hva Viaplay selv sier om VPN.';
+const faqs = [
+  {
+    question: 'Fungerer Viaplay i utlandet?',
+    answer: 'Det kommer an på hvor du er. I EU og EØS skal det norske Viaplay-abonnementet ditt fungere midlertidig på reise, med samme innhold som hjemme – det er lovfestet i EUs portabilitetsforordning (2017/1128), som også gjelder i Norge gjennom EØS-avtalen. Utenfor EØS – for eksempel i Storbritannia, USA, Sveits eller Thailand – stopper tjenesten, fordi Viaplays rettigheter er begrenset per land.',
+  },
+  {
+    question: 'Trenger jeg VPN for å se Viaplay i Spania eller Hellas?',
+    answer: 'Nei. Spania og Hellas er EU-land, så portabilitetsreglene gir deg tilgang til det norske abonnementet ditt uten VPN, så lenge oppholdet er midlertidig og Viaplay kan bekrefte at du bor i Norge. En VPN kan til og med skape problemer her, fordi Viaplay offisielt sier at tjenesten ikke fungerer via VPN.',
+  },
+  {
+    question: 'Hva sier Viaplay selv om VPN?',
+    answer: 'Viaplay er tydelige i hjelpesenteret sitt: «Viaplay does not work via VPN or other services that change your connection location», og det samme står i de generelle vilkårene. Det betyr at en norsk VPN-server ikke er en garantert løsning – kjente VPN-IP-adresser kan være blokkert, og du bruker tjenesten på eget ansvar i forhold til vilkårene. Vi har ikke testet dette selv, og lover derfor ingenting.',
+  },
+  {
+    question: 'Kan jeg se Premier League på Viaplay fra utlandet?',
+    answer: 'I EU/EØS: ja, midlertidig, via portabilitetsreglene – forutsatt at du har et abonnement med Premier League (Premium/Total eller Premium Pluss/Total Pluss). Utenfor EØS er kampene sperret, fordi Viaplay bare har rettigheter for Norge. Husk at de billigere pakkene (Basis og Standard/Medium) ikke inneholder Premier League i det hele tatt.',
+  },
+  {
+    question: 'Er Eliteserien på Viaplay?',
+    answer: 'Nei. Eliteserien sendes av TV 2, ikke Viaplay. Viaplays store fotballrettighet i Norge er Premier League – alle 380 kampene med norsk kommentering – pluss blant annet Europa League og Conference League. Skal du se Eliteserien i utlandet, er det TV 2 Play du trenger; se vår egen guide om det.',
+  },
+  {
+    question: 'Hvorfor får jeg feilmeldingen «tjenesten er ikke tilgjengelig i din region»?',
+    answer: 'Det er Viaplays standardmelding når IP-adressen din ser ut til å være utenfor området abonnementet gjelder for. Er du i EU/EØS og likevel får den, kan IP-adressen være feilregistrert geografisk, eller du sitter på et hotell-, skole- eller bedriftsnett. Viaplay anbefaler da å kontakte internettleverandøren eller nettverksadministratoren. Bruker du VPN, er det sannsynligvis VPN-IP-en som er gjenkjent og blokkert – prøv en annen norsk server, eller slå VPN-en av hvis du er i EØS.',
+  },
+  {
+    question: 'Hvilken VPN bør jeg velge hvis jeg reiser utenfor EØS?',
+    answer: 'Vår vurdering: Velg en VPN med servere i Norge (Oslo), WireGuard eller tilsvarende rask protokoll for direktesendt sport, og apper til enhetene du faktisk bruker. NordVPN er vårt førstevalg totalt, Surfshark er budsjettvalget med ubegrenset antall enheter. Ingen av dem kan garantere at Viaplay slipper deg inn – Viaplay blokkerer aktivt kjente VPN-adresser – så bruk pengene-tilbake-garantien som sikkerhetsnett og test før du er avhengig av det på kampdag.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-11', dateModified: '2026-12-11' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-streaming.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-streaming.webp" alt="Person strømmer direktesendt sport på TV med VPN-app på smarttelefonen – slik ser du Viaplay i utlandet i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Se Viaplay i utlandet med VPN</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: I EU/EØS trenger du ingen VPN – det norske Viaplay-abonnementet følger deg midlertidig på reise. Utenfor EØS (Storbritannia, USA, Thailand, Sveits) er Viaplay sperret, og en VPN med norsk server er den vanlige omveien – men Viaplay sier offisielt at tjenesten ikke fungerer via VPN, så ingen kan garantere at det virker.</strong></p>
+      <p class="mt-2">Viaplay er tjenesten med Premier League, Formel 1 og vintersport i Norge, så det er gjerne på ferie eller jobbreise at sperren treffer: «Tjenesten er ikke tilgjengelig i din region». Her forklarer vi nøyaktig hvor grensen går, hva du har krav på i Europa, og hvordan du går frem utenfor EØS – ærlig, inkludert det Viaplay selv sier om VPN.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvor fungerer Viaplay – og hvor stopper det?</h2>
+      <p>Viaplays rettigheter er kjøpt land for land. Det norske abonnementet ditt gjelder for Norge, og Premier League-avtalen gir Viaplay rett til å vise kampene <em>i Norge</em> – ikke til nordmenn hvor som helst i verden. Derfor sjekker tjenesten IP-adressen din, og derfor stopper den ved grensen. Det samme prinsippet gjelder de andre norske tjenestene, som vi forklarer i guidene om <a class="text-brand-600 hover:underline" href="/no/se-nrk-i-utlandet/">NRK i utlandet</a> og <a class="text-brand-600 hover:underline" href="/no/se-tv2-play-i-utlandet/">TV 2 Play i utlandet</a>.</p>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">Hvor du er</th>
+              <th class="p-3 font-bold text-ink">Viaplay med norsk abonnement</th>
+              <th class="p-3 font-bold text-ink">VPN?</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-3"><strong>Norge</strong></td><td class="p-3">Alt innhold, som vanlig</td><td class="p-3">Ikke nødvendig</td></tr>
+            <tr><td class="p-3"><strong>EU/EØS</strong> (Spania, Hellas, Sverige, Danmark …)</td><td class="p-3">Samme innhold som hjemme ved midlertidig opphold – lovfestet portabilitet</td><td class="p-3">Ikke nødvendig – kan gi feil</td></tr>
+            <tr><td class="p-3"><strong>Utenfor EØS</strong> (Storbritannia, USA, Sveits, Thailand …)</td><td class="p-3">Sperret – «ikke tilgjengelig i din region»</td><td class="p-3">Norsk server er omveien, uten garanti</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Legg merke til Storbritannia og Sveits: Begge er populære reisemål for nordmenn, men ingen av dem er i EØS, så portabilitetsreglene gjelder ikke der. En helgetur til London for å se Premier League på den norske Viaplay-kontoen er altså akkurat den situasjonen der sperren slår inn.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">I EU/EØS: abonnementet følger deg – helt lovlig</h2>
+      <p>EUs portabilitetsforordning (EU) 2017/1128 sier at betalte strømmetjenester skal la abonnenter som midlertidig oppholder seg i et annet EU/EØS-land, få tilgang til det samme innholdet som hjemme, uten ekstra kostnad. Norge er med gjennom EØS-avtalen. I praksis betyr det at du kan se Premier League, Formel 1 og vintersport fra hotellrommet i Spania eller hytta i Sverige med det vanlige norske abonnementet – ingen VPN, ingen triks.</p>
+      <p>To forbehold: Oppholdet skal være <em>midlertidig</em> – flytter du permanent, er det ikke portabilitet lenger – og Viaplay har rett til å bekrefte at du faktisk bor i Norge, for eksempel via betalingsopplysningene på kontoen. Får du likevel regionfeil i EØS, er den vanligste årsaken at IP-adressen er registrert i feil land, eller at du sitter på et hotell- eller bedriftsnett. Da hjelper det sjelden med VPN – Viaplay anbefaler å ta det med internettleverandøren eller nettverket du er på.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Utenfor EØS: slik går du frem med VPN</h2>
+      <p>Er du utenfor EØS, er en VPN med server i Norge den metoden folk bruker: VPN-en gir deg en norsk IP-adresse, slik at Viaplay ser en forbindelse fra Norge. Slik gjør du det, steg for steg:</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Installer VPN-en før du drar.</strong> I enkelte land er VPN-nettsider og appbutikker begrenset, og det er uansett bedre å teste hjemme enn på kampdag. Se også guiden vår om <a class="text-brand-600 hover:underline" href="/no/vpn-for-reise/">VPN for reise</a>.</li>
+        <li><strong>Velg en server i Norge</strong> (vanligvis Oslo) i VPN-appen, og koble til <em>før</em> du åpner Viaplay. Hvordan norsk IP fungerer, forklarer vi i <a class="text-brand-600 hover:underline" href="/no/norsk-ip-adresse-med-vpn/">slik får du norsk IP-adresse med VPN</a>.</li>
+        <li><strong>Logg inn på Viaplay</strong> med den vanlige norske kontoen din, i app eller nettleser.</li>
+        <li><strong>Virker det ikke, bytt norsk server</strong> og prøv igjen. Viaplay blokkerer kjente VPN-IP-adresser, så én server kan være sperret mens en annen slipper gjennom. Tøm også nettleserens informasjonskapsler, eller prøv appen i stedet for nettleseren.</li>
+        <li><strong>Bruk rask protokoll:</strong> WireGuard (eller NordLynx/Lightway) gir minst forsinkelse på direktesendt sport. Er nettet tregt, se <a class="text-brand-600 hover:underline" href="/no/blir-internett-tregere-med-vpn/">blir internett tregere med VPN?</a></li>
+      </ol>
+      <p><strong>Ærlighetsavsnittet:</strong> Viaplay skriver i hjelpesenteret sitt at tjenesten «does not work via VPN or other services that change your connection location», og det står også i vilkårene. Det betyr at metoden over kan slutte å virke når som helst, at enkelte servere er blokkert, og at du i ytterste konsekvens bruker tjenesten i strid med vilkårene. Vi har ikke testet Viaplay med VPN selv – <em>testedByUs</em> er fortsatt usann hos oss til vi har ekte, daterte tester – så vi lover ingenting. Det vi kan si, er at dette er den vanlige fremgangsmåten, og at pengene-tilbake-garantien på VPN-en er sikkerhetsnettet ditt hvis det ikke fungerer der du er.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Vårt førstevalg totalt</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – servere i Oslo ifølge leverandøren, NordLynx for direktesport. Veiledende fra 29 kr/mnd, 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva får du egentlig på Viaplay Norge?</h2>
+      <p>Det er verdt å sjekke at abonnementet ditt faktisk inneholder det du vil se før du reiser. Viaplay Norge er først og fremst sportstjenesten med <strong>alle 380 Premier League-kampene</strong> med norsk kommentering, i tillegg til blant annet Europa League, Conference League, Formel 1, vintersport (langrenn, alpint, hopp og kombinert – med unntak av renn i Norge, Østerrike og Sveits, som deles med TV 2 og NRK) og UFC, pluss filmer og serier. <strong>Eliteserien er ikke på Viaplay</strong> – den har TV 2, se <a class="text-brand-600 hover:underline" href="/no/se-eliteserien-i-utlandet/">se Eliteserien i utlandet</a>.</p>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">Pakke (veiledende)</th>
+              <th class="p-3 font-bold text-ink">Pris/mnd</th>
+              <th class="p-3 font-bold text-ink">Premier League?</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-3">Film &amp; Serier (med reklame / uten)</td><td class="p-3">109 / 169 kr</td><td class="p-3">Nei</td></tr>
+            <tr><td class="p-3">Medium / Standard (sport, film og serier)</td><td class="p-3">399 kr</td><td class="p-3">Nei – men blant annet Formel 1 og vintersport</td></tr>
+            <tr><td class="p-3">Premium / Total (all sport)</td><td class="p-3">799 kr, uten binding</td><td class="p-3">Ja – alle kampene</td></tr>
+            <tr><td class="p-3">Premium Pluss / Total Pluss</td><td class="p-3">729 kr med binding, deretter 849 kr</td><td class="p-3">Ja – pluss utvalgt fotball fra TV 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-500">Prisene er veiledende, hentet fra Viaplays norske sider høsten 2026 (kontrollert oktober–november 2026). Pakkenavn og priser endres jevnlig – sjekk alltid gjeldende pris hos Viaplay før du bestiller. Den vanligste feilen er å tro at Medium/Standard holder til Premier League. Det gjør den ikke.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvilken VPN passer til Viaplay på reise?</h2>
+      <p>Vår vurdering – redaksjonell, ikke basert på egne målinger – er at tre ting betyr noe her: servere i Norge å bytte mellom når én blir blokkert, en rask protokoll (WireGuard eller tilsvarende) så direktesporten ikke hakker, og apper til enhetene du reiser med. <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN</a> er vårt førstevalg totalt med det største servernettverket. <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark</a> er budsjettvalget fra veiledende 20 kr/mnd med ubegrenset antall enheter – praktisk når hele familien skal se på hver sin skjerm. <a class="text-brand-600 hover:underline" href="/no/anmeldelser/expressvpn/">ExpressVPN</a> er det enkleste valget for nybegynnere. Alle tre oppgir servere i Norge. Mer om valget i <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-fotball/">beste VPN for fotball</a> og <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-stromming/">beste VPN for strømming</a>.</p>
+      <p>Skal du se på TV-en på hotellrommet, er det enkleste ofte å strømme fra mobil eller PC med HDMI-kabel, eller bruke en <a class="text-brand-600 hover:underline" href="/no/vpn-for-fire-tv-stick/">Fire TV Stick med VPN-app</a> som du har satt opp hjemme. Hotell-TV-er lar deg sjelden installere apper, og hotell-WiFi er uansett et nett du bør være forsiktig på – se <a class="text-brand-600 hover:underline" href="/no/er-hotell-wifi-trygt/">er hotell-WiFi trygt?</a></p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Budsjettvalget for hele familien</p>
+        <p class="text-sm text-slate-600 mb-4">Installer før avreise og test hjemmefra. <a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/surfshark/">Surfshark</a> dekker ubegrenset antall enheter, veiledende fra 20 kr/mnd, 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="surfshark" label="Prøv Surfshark" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Oppsummert</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>EU/EØS:</strong> Norsk Viaplay fungerer midlertidig uten VPN – det er en lovfestet rettighet.</li>
+        <li><strong>Utenfor EØS:</strong> Sperret. Norsk VPN-server er omveien, men Viaplay sier offisielt at VPN ikke fungerer, så regn med at enkelte servere er blokkert.</li>
+        <li><strong>Premier League</strong> krever Premium/Total eller Pluss-pakken – Medium/Standard holder ikke.</li>
+        <li><strong>Eliteserien</strong> er på TV 2 Play, ikke Viaplay.</li>
+        <li><strong>Installer og test VPN-en før du drar</strong>, og bruk pengene-tilbake-garantien som sikkerhetsnett.</li>
+      </ul>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
