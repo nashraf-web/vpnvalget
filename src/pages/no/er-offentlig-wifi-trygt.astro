@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/er-offentlig-wifi-trygt/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Er offentlig WiFi trygt?', url }];
+const title = 'Er offentlig WiFi trygt? Det ærlige svaret (2026)';
+const description = 'Offentlig WiFi på kafé, flyplass og bibliotek er tryggere enn før takket være HTTPS – men ikke risikofritt. Slik ser du forskjellen på et trygt og et falskt nettverk, og når du bør bruke VPN eller mobildata i stedet.';
+const faqs = [
+  {
+    question: 'Er offentlig WiFi trygt å bruke?',
+    answer: 'For vanlig surfing er offentlig WiFi i dag tryggere enn mange tror, fordi de fleste nettsteder og apper bruker HTTPS-kryptering. Det amerikanske forbrukertilsynet FTC sier at offentlig WiFi vanligvis er trygt nettopp av den grunn. Men «vanligvis trygt» er ikke det samme som risikofritt: nettverket kan være falskt, operatøren kan se hvilke tjenester du kobler til, og eldre apper eller sider uten kryptering kan fortsatt lekke. Bruk VPN eller mobildata til bank, jobb og andre sensitive ting.',
+  },
+  {
+    question: 'Kan noen se hva jeg gjør på kafé-WiFi?',
+    answer: 'De kan som regel ikke lese innholdet i HTTPS-krypterte sider – altså ikke passordet eller meldingen du sender til en side med hengelås i adressefeltet. Men nettverksoperatøren og i noen tilfeller andre på samme nettverk kan se at enheten din er tilkoblet, hvilke servere eller tjenester den snakker med, og hvor mye data som går. Trafikk som ikke er kryptert, kan leses direkte. En VPN krypterer hele forbindelsen fra enheten din til VPN-serveren, slik at det lokale nettverket bare ser kryptert trafikk til én adresse.',
+  },
+  {
+    question: 'Er det trygt å bruke nettbank på offentlig WiFi?',
+    answer: 'Nettbanken bruker sterk kryptering, så selve bankøkten er godt beskyttet også på offentlig WiFi. Likevel anbefaler vi mobildata eller VPN til nettbank og BankID: ikke fordi krypteringen er svak, men fordi du da slipper falske nettverk, påloggingsider som etterligner banken, og unødvendig eksponering. Les mer i guiden vår om VPN og nettbank.',
+  },
+  {
+    question: 'Hva er et «evil twin»-nettverk?',
+    answer: 'Et evil twin er et falskt WiFi-nettverk som etterligner et ekte, for eksempel «Kafe_Gjest» i stedet for kaféens «Kafe-Gjest». Telefonen din kan koble seg til det automatisk hvis navnet ligner på et nettverk du har brukt før. Den som driver det falske nettverket, kan se ukryptert trafikk, vise falske påloggingsider og prøve å lure deg til å laste ned noe. Derfor bør du alltid bekrefte det nøyaktige nettverksnavnet med personalet og slå av automatisk tilkobling til åpne nettverk.',
+  },
+  {
+    question: 'Hjelper det at WiFi-nettverket har passord?',
+    answer: 'Litt, men mindre enn mange tror. Et passord som alle gjester får – på kvitteringen eller på veggen – er i praksis offentlig. Det holder tilfeldige forbipasserende ute, men alle som har passordet er på samme nettverk som deg. Det viktigste er om nettverket bruker moderne kryptering (WPA2 eller WPA3) og om enhetene er isolert fra hverandre. Et åpent nettverk uten passord gir ingen kryptering på selve WiFi-forbindelsen, så da er HTTPS og VPN enda viktigere.',
+  },
+  {
+    question: 'Bør jeg bruke VPN eller mobildata på offentlig WiFi?',
+    answer: 'Mobildata er som regel det enkleste og tryggeste valget til sensitive ting, fordi du helt unngår det lokale nettverket. VPN er det beste valget når du vil bruke det offentlige nettverket – for eksempel til store nedlastinger, jobbing på kafé eller på reise i utlandet der mobildata er dyrt. Mange bruker begge deler: mobildata til bank og BankID, VPN på offentlig WiFi til alt annet.',
+  },
+  {
+    question: 'Hva bør jeg gjøre før jeg kobler meg til et offentlig nettverk?',
+    answer: 'Bekreft det nøyaktige nettverksnavnet med personalet, slå av automatisk tilkobling og fildeling, og sørg for at enheten og nettleseren er oppdatert. Skru på VPN-en før du åpner e-post, bank eller jobbverktøy – men merk at du ofte må fullføre nettverkets påloggingsside først, og deretter starte VPN-en. Etterpå bør du «glemme» nettverket, slik at telefonen ikke kobler seg til et likt navn senere uten at du merker det.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-12', dateModified: '2026-12-12', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Kvinnehender som bruker en VPN-app på smarttelefonen – er offentlig WiFi på kafé og flyplass trygt?" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Er offentlig WiFi trygt?</h1>
+
+    <DirectAnswer>
+      <p><strong>Det korte svaret: Offentlig WiFi er tryggere enn før – men ikke trygt nok til alt.</strong></p>
+      <p class="mt-2">Takket være HTTPS-kryptering kan andre på kafé- eller flyplassnettverket som regel ikke lese passordene og meldingene dine. Det er derfor det amerikanske forbrukertilsynet FTC i dag sier at offentlig WiFi vanligvis er trygt til vanlig bruk. Risikoen som gjenstår, er falske nettverk, operatører som ser hvilke tjenester du bruker, og trafikk som ikke er kryptert. Til nettbank, jobb og sensitive innlogginger bør du bruke mobildata eller en VPN. Til nyheter, kart og vanlig surfing holder det å velge riktig nettverk og se etter hengelåsen.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor offentlig WiFi er tryggere enn før</h2>
+      <p>For ti–femten år siden var advarselen enkel og riktig: på et åpent nettverk kunne hvem som helst på samme WiFi lese mye av trafikken din, inkludert innlogginger til sider som ikke krypterte. Slik er det ikke lenger for de fleste tjenester. Banker, e-post, sosiale medier og de aller fleste nettsteder bruker i dag <strong>HTTPS</strong> – kryptering mellom nettleseren din og tjenesten, vist med hengelås i adressefeltet. Innholdet i den forbindelsen kan ikke leses av andre på nettverket, selv om nettverket er helt åpent.</p>
+      <p>Det betyr ikke at offentlig WiFi er blitt ufarlig. Det betyr at den gamle skremselen – «alle på kaféen kan lese e-posten din» – som regel er feil i 2026. Den ærlige vurderingen er mer nyansert: vanlig surfing på ekte, krypterte sider er ganske trygt. Det som fortsatt kan gå galt, handler om <em>hvilket</em> nettverk du kobler deg til, <em>hva</em> operatøren kan se om vanene dine, og de få tjenestene som fortsatt ikke krypterer skikkelig. Er du usikker på om du i det hele tatt trenger ekstra beskyttelse, les <a class="text-brand-600 hover:underline" href="/no/trenger-jeg-vpn/">trenger jeg VPN?</a> først.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva andre på nettverket faktisk kan se</h2>
+      <p>Det hjelper å skille mellom innhold og metadata – altså <em>hva</em> du sender, og <em>hvor</em> du sender det:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Innhold på HTTPS-sider:</strong> Kan som regel ikke leses. Passord, meldinger og kortopplysninger du skriver på en side med hengelås, er kryptert hele veien til tjenesten.</li>
+        <li><strong>Hvilke tjenester du bruker:</strong> Nettverksoperatøren kan ofte se hvilke servere enheten din kobler seg til, og dermed gjette hvilke apper og nettsteder du bruker, når, og hvor mye data som går. Det er personvernrelevant, selv om innholdet er skjult.</li>
+        <li><strong>Ukryptert trafikk:</strong> Gamle nettsider, enkelte apper og dårlig konfigurerte tjenester kan fortsatt sende data uten kryptering. Den trafikken kan leses og i verste fall endres av noen på samme nettverk.</li>
+        <li><strong>Enheten din:</strong> Hvis fildeling er på, eller enheten er utdatert, kan andre på nettverket prøve å nå den direkte. Det er en grunn til å holde telefon og PC oppdatert og fildeling avslått på offentlige nettverk.</li>
+      </ul>
+      <p>En VPN endrer dette bildet: hele forbindelsen fra enheten din til VPN-serveren krypteres, så det lokale nettverket bare ser kryptert trafikk til én adresse. Operatøren ser ikke hvilke tjenester du bruker, og ukryptert trafikk blir også pakket inn i tunnelen. Til gjengjeld flytter du tilliten til VPN-leverandøren – derfor betyr det noe hvem du velger. Les <a class="text-brand-600 hover:underline" href="/no/hva-betyr-no-logs/">hva «no logs» betyr</a> før du velger.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">De tre reelle risikoene på offentlig WiFi</h2>
+
+      <h3 class="text-xl font-bold text-ink pt-2">1. Falske nettverk («evil twin»)</h3>
+      <p>Den mest praktiske risikoen er ikke avlytting, men etterligning. Noen setter opp et nettverk med et navn som ligner på kaféens, flyplassens eller hotellets – og telefoner som har automatisk tilkobling på, kan koble seg til uten at du merker det. Den som driver det falske nettverket, kan vise falske påloggingsider («logg inn med e-post for å få nett»), prøve å få deg til å installere noe, og se all ukryptert trafikk. HTTPS beskytter fortsatt innholdet på ekte sider, men en falsk påloggingsside trenger ingen avlytting – den ber deg bare om å skrive inn opplysningene selv.</p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">2. Nysgjerrige operatører og andre gjester</h3>
+      <p>Selv et ekte nettverk har en operatør som kan logge hvilke enheter som var tilkoblet, når, og hvilke tjenester de brukte. På et hotell eller en flyplass er det sjelden ondsinnet, men det er likevel informasjon om deg som du gir fra deg gratis. Andre gjester på samme nettverk er en mindre, men reell risiko hvis nettverket ikke isolerer enhetene fra hverandre – da kan en teknisk kyndig person prøve å nå enheten din direkte. Dette er samme problemstilling som på hotell, som vi har gått gjennom i <a class="text-brand-600 hover:underline" href="/no/er-hotell-wifi-trygt/">er hotell-WiFi trygt?</a></p>
+
+      <h3 class="text-xl font-bold text-ink pt-2">3. Påloggingssiden (captive portal)</h3>
+      <p>De fleste offentlige nettverk viser en påloggingsside før du får nett – den siden der du godtar vilkår eller skriver inn romnummer. Den siden er i seg selv et svakt punkt: den trener oss til å skrive inn opplysninger på en side som dukker opp av seg selv, og den kan etterlignes av et falskt nettverk. En god regel er å aldri skrive inn passord du bruker andre steder, kortopplysninger eller BankID på en slik side. Skal nettverket ha betaling, betal via en kjent tjeneste du åpner selv – ikke via en side som popper opp.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Passord på nettverket hjelper mindre enn du tror</h2>
+      <p>Mange tror at et WiFi-passord gjør nettverket privat. På en kafé er passordet skrevet på veggen eller kvitteringen, og alle gjester har det. Da holder det bare tilfeldige forbipasserende ute – de andre gjestene er fortsatt på samme nettverk som deg. Det som faktisk betyr noe, er om nettverket bruker moderne kryptering (WPA2 eller WPA3) og om enhetene er isolert fra hverandre, slik at gjester ikke kan nå hverandres telefoner og PC-er.</p>
+      <p>Et helt åpent nettverk uten passord har ingen kryptering på selve WiFi-forbindelsen. Da hviler alt på HTTPS og appene dine. Det er fortsatt greit til vanlig surfing, men det er nettverkstypen der en VPN gir mest ekstra verdi – og der du absolutt bør bekrefte nettverksnavnet med personalet før du kobler deg til.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Når bør du bruke VPN, mobildata – eller ingenting ekstra?</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Vanlig surfing, nyheter, kart, musikk:</strong> Offentlig WiFi er som regel greit, så lenge du er på det ekte nettverket og sidene har hengelås. Du trenger ikke VPN til alt.</li>
+        <li><strong>E-post, sosiale medier og shopping:</strong> HTTPS beskytter innholdet, men VPN er et fornuftig ekstra lag, særlig på åpne nettverk uten passord og på reise. Se <a class="text-brand-600 hover:underline" href="/no/vpn-for-reise/">VPN for reise</a>.</li>
+        <li><strong>Nettbank, BankID, Vipps og jobb:</strong> Bruk mobildata hvis du kan – det er enklest og unngår det lokale nettverket helt. Må du bruke WiFi, bruk VPN. Les <a class="text-brand-600 hover:underline" href="/no/vpn-og-nettbank/">VPN og nettbank</a> og <a class="text-brand-600 hover:underline" href="/no/vpn-og-bankid/">VPN og BankID</a>.</li>
+        <li><strong>Store nedlastinger og strømming:</strong> Her er offentlig WiFi ofte hele poenget. Bruk VPN hvis du vil skjule hva du gjør for operatøren, og velg en server i nærheten for fartens skyld.</li>
+      </ul>
+      <p>Den amerikanske sikkerhetsmyndigheten NSA gir strengere råd enn FTC – de anbefaler å unngå offentlig WiFi til arbeid og bruke VPN hvis du må – men de rådene er skrevet for folk som håndterer sensitivt forsvarsarbeid. For vanlige brukere ligger sannheten mellom de to: ikke panikk, men heller ikke naivitet.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik bruker du offentlig WiFi trygt: 8 enkle regler</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Bekreft nettverksnavnet med personalet.</strong> Spør om det nøyaktige navnet i stedet for å velge det som ligner mest. Det er det enkleste forsvaret mot falske nettverk.</li>
+        <li><strong>Slå av automatisk tilkobling</strong> til åpne nettverk, og «glem» nettverk du ikke bruker lenger. Da kobler ikke telefonen seg til et likt navn på et annet sted uten at du vet det.</li>
+        <li><strong>Se etter hengelåsen.</strong> Bruk bare sider og apper med HTTPS til innlogging og betaling. Mange nettlesere kan settes til å alltid bruke HTTPS.</li>
+        <li><strong>Skru på VPN-en før sensitive ting</strong> – men fullfør nettverkets påloggingsside først, ellers kommer du ofte ikke på nett i det hele tatt. En <a class="text-brand-600 hover:underline" href="/no/hva-er-kill-switch/">kill switch</a> hindrer at trafikken lekker hvis VPN-en faller ut.</li>
+        <li><strong>Bruk mobildata til bank og BankID.</strong> Det tar ti sekunder å slå av WiFi, og du slipper hele problemstillingen.</li>
+        <li><strong>Hold enheten oppdatert</strong> og slå av fildeling på offentlige nettverk. Oppdateringer tetter hull som andre på nettverket ellers kan prøve å bruke.</li>
+        <li><strong>Bruk unike passord og tofaktorautentisering.</strong> Det beskytter kontoene dine uansett nettverk – også hvis noe skulle lekke.</li>
+        <li><strong>Logg ut og glem nettverket etterpå.</strong> Særlig på flyplasser og hoteller du ikke skal tilbake til.</li>
+      </ol>
+      <p>Vil du slippe å tenke på dette hver gang, kan mange VPN-apper koble seg til automatisk på ukjente nettverk. Det er en av grunnene til at vi i <a class="text-brand-600 hover:underline" href="/no/bor-vpn-en-sta-pa-hele-tiden/">bør VPN-en stå på hele tiden?</a> lander på at automatisk tilkobling på offentlig WiFi er et godt kompromiss for de fleste.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva en VPN ikke gjør på offentlig WiFi</h2>
+      <p>En VPN krypterer forbindelsen din og skjuler hvilke tjenester du bruker for det lokale nettverket. Den gjør deg ikke anonym, den stopper ikke phishing, og den gjør ikke en falsk nettside ekte. Skriver du passordet ditt på en etterligning av bankens side, hjelper det ikke at forbindelsen dit var kryptert. VPN-en flytter også tilliten: i stedet for kaféens operatør er det VPN-leverandøren som i prinsippet kan se hvilke tjenester du kobler til. Derfor bør du velge en leverandør med dokumenterte retningslinjer mot logging – og være skeptisk til gratis VPN-er som lever av dataene dine. Les <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN vs betalt</a> før du installerer noe gratis.</p>
+
+      <ProsCons
+        pros={[
+          'HTTPS gjør vanlig surfing på offentlig WiFi ganske trygt i 2026',
+          'Mobildata fjerner hele risikoen til bank og BankID',
+          'VPN skjuler hvilke tjenester du bruker for nettverksoperatøren',
+          'Enkle vaner – bekreft navn, glem nettverk – stopper de fleste triks',
+        ]}
+        cons={[
+          'Falske «evil twin»-nettverk kan etterligne kafé og flyplass',
+          'Operatøren kan se hvilke tjenester du bruker uten VPN',
+          'Ukryptert trafikk fra gamle apper og sider kan leses',
+          'VPN stopper ikke phishing eller falske nettsider',
+        ]}
+      />
+
+      <Methodology tested={false} />
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Tryggere på kafé, flyplass og hotell</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – vår høyest vurderte VPN (vår vurdering), med automatisk tilkobling på ukjente nettverk, kill switch og uavhengig reviderte retningslinjer mot logging. Veiledende fra 29 kr/mnd.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Prisene er veiledende – sjekk leverandørens nettside for oppdaterte tilbud. Se også <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a> for full sammenligning.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
