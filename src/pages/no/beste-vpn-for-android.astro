@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/beste-vpn-for-android/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Beste VPN for Android', url }];
+const title = 'Beste VPN for Android i Norge (2026) – kill switch, split tunneling og batteri';
+const description = 'Beste VPN for Android i Norge (2026): NordVPN er best totalt, Surfshark best for hele familien, Proton VPN best gratis. Android har ekte system-kill switch og split tunneling per app – her er innstillingene du må skru på.';
+const faqs = [
+  {
+    question: 'Hvilken VPN er best for Android i 2026?',
+    answer: 'Vår vurdering: NordVPN er best totalt på Android – rask NordLynx-protokoll, systemdekkende kill switch og split tunneling per app, slik at BankID og Vipps kan gå utenom VPN-en mens resten er beskyttet. Surfshark er best for hele husholdningen, med ubegrenset antall enheter og den mest fleksible split tunneling-løsningen (Bypasser). Proton VPN er best gratis: ingen datagrense, åpen kildekode og Norge blant gratislandene. ExpressVPN er enklest å bruke, og Mullvad er best hvis du vil registrere deg uten e-postadresse.',
+  },
+  {
+    question: 'Har Android kill switch på VPN?',
+    answer: 'Ja – og på Android er den ekte. Under Innstillinger > Nettverk og internett > VPN > tannhjulet ved VPN-appen finner du to brytere: «Alltid på VPN» (Always-on VPN), som starter VPN-en automatisk ved omstart og kobler til igjen hvis den faller ut, og «Blokker tilkoblinger uten VPN» (Block connections without VPN), som er Androids innebygde system-kill switch: faller tunnelen ut, får ingen apper nett før VPN-en er oppe igjen. På Samsung finner du det under Innstillinger > Tilkoblinger > Flere tilkoblingsinnstillinger > VPN. Dette er en reell fordel Android har over iPhone, der Apple ikke tillater en tilsvarende systembryter.',
+  },
+  {
+    question: 'Hva er split tunneling på Android, og hvorfor trenger jeg det?',
+    answer: 'Split tunneling lar deg velge hvilke apper som skal gå gjennom VPN-en og hvilke som skal gå utenom. På Android fungerer det per app – det får du ikke på iPhone. Det er nyttig i Norge fordi BankID, Vipps og enkelte nettbank-apper kan bli mistenksomme når innloggingen kommer fra en delt VPN-IP eller et annet land. Løsningen er å la bank-appene gå utenom VPN-en, mens nettleser, strømmetjenester og alt annet går gjennom tunnelen. NordVPN, Surfshark (Bypasser), Proton VPN og Mullvad støtter alle split tunneling per app på Android. Les mer i guiden vår om hva split tunneling er.',
+  },
+  {
+    question: 'Hvorfor kobler VPN-en seg fra hele tiden på Samsung eller Xiaomi?',
+    answer: 'Den vanligste årsaken er batterioptimalisering: Samsung, Xiaomi, Huawei og OnePlus dreper bakgrunnsapper aggressivt for å spare strøm, og VPN-appen blir et offer. Fiks det slik: Gå til Innstillinger > Apper > VPN-appen din > Batteri, og sett den til «Ubegrenset» (Unrestricted). På Xiaomi bør du i tillegg skru på Autostart for appen. Skru også på «Alltid på VPN» og «Blokker tilkoblinger uten VPN» i Androids VPN-innstillinger, slik at systemet selv starter tunnelen igjen hvis den faller ut. Bruk WireGuard eller NordLynx som protokoll – den kobler raskest til igjen når telefonen bytter mellom WiFi og mobilnett.',
+  },
+  {
+    question: 'Kan jeg bruke gratis VPN på Android?',
+    answer: 'Ja, men vær forsiktig: Google Play er full av gratis VPN-apper som lever av annonser, selger bruksdata eller i verste fall inneholder skadelig programvare. Den eneste gratisversjonen vi anbefaler, er Proton VPN Free – uten datagrense, uten annonser, med åpen kildekode og revidert no-logs-policy, og med Norge blant gratislandene. Den gjelder for én enhet, og serveren velges for deg. Unngå ukjente gratisapper med mange tillatelser og dårlige personvernerklæringer – les sammenligningen vår av gratis VPN vs betalt VPN og listen over gratis VPN-er du bør unngå før du installerer noe.',
+  },
+  {
+    question: 'Skjuler VPN-en GPS-posisjonen min på Android?',
+    answer: 'Nei, i utgangspunktet ikke. En VPN endrer IP-adressen din, men apper som bruker telefonens GPS og posisjonstjenester, ser fortsatt hvor du faktisk er. Surfshark har en egen Android-funksjon som overstyrer GPS-posisjonen slik at den samsvarer med VPN-serveren, men den krever at du skrur på utvikleralternativer og velger appen som falsk posisjonsapp – noe ikke alle bør gjøre. For de fleste er det enklere å skru av posisjonstilgang for apper som ikke trenger den, under Innstillinger > Posisjon > Apptillatelser.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-14', dateModified: '2026-12-14', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Kvinnehender som bruker en VPN-app på smarttelefonen – beste VPN for Android i Norge i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Beste VPN for Android i Norge (2026) – kill switch, split tunneling og batteri</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: NordVPN er best totalt på Android – med ekte system-kill switch, split tunneling per app og rask NordLynx-protokoll.</strong></p>
+      <p class="mt-2">Surfshark er best for hele familien (ubegrenset enheter), og Proton VPN er best gratis, uten datagrense. Android gir VPN-apper mer makt enn iPhone gjør: en innebygd kill switch på systemnivå, split tunneling per app slik at BankID kan gå utenom, og mulighet til å installere apper utenfor Google Play. Men den makten må skrus på – standardinnstillingene på Samsung og Xiaomi dreper ofte VPN-en i bakgrunnen for å spare batteri. Denne guiden viser hvilken VPN du bør velge, og de tre innstillingene som gjør at den faktisk beskytter deg. Vurderingene er redaksjonelle («vår vurdering») og bygger på leverandørenes dokumentasjon og uavhengige revisjoner – ikke på egne målinger hos oss. Prisene er veiledende fra-priser, sjekket 14. desember 2026.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <p>Har du Android-telefon, har du en fordel iPhone-brukere ikke har: Android lar VPN-en din bli en del av selve systemet. Du kan tvinge all trafikk gjennom tunnelen, blokkere nettet helt hvis VPN-en faller ut, og bestemme app for app hva som skal beskyttes. Problemet er at nesten ingen skrur disse innstillingene på – og at mange telefonprodusenter aktivt motarbeider dem med aggressiv batterisparing. Resultatet er den vanligste Android-klagen: «VPN-en kobler seg fra hele tiden, og jeg merker det ikke før etterpå.» Denne guiden løser begge deler: først hvilken VPN som er best på Android i Norge, deretter oppsettet som gjør den pålitelig. Har du aldri brukt VPN på mobil før, start med <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mobil/">VPN på mobil: slik setter du opp VPN på iPhone og Android</a>. Har du iPhone i stedet, les <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-iphone/">beste VPN for iPhone i Norge</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Beste VPN for Android – sammenlignet</h2>
+      <p>Tabellen sammenligner de fem leverandørene vi vurderer høyest, på det som faktisk betyr noe på Android: kill switch, split tunneling per app, gratisversjon og pris. Alle fem har apper i Google Play og støtter Android TV. Prisene er veiledende fra-priser i norske kroner i desember 2026, omregnet med kurs 9,75 NOK per USD – se <a class="text-brand-600 hover:underline" href="/no/black-friday-vpn-2026/">Black Friday VPN 2026</a> for full prisoversikt med fornyelsespriser, og husk at kampanjeprisen aldri er prisen du fornyer til.</p>
+
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">VPN</th>
+              <th class="p-3 font-bold text-ink">Kill switch på Android</th>
+              <th class="p-3 font-bold text-ink">Split tunneling</th>
+              <th class="p-3 font-bold text-ink">Gratisversjon</th>
+              <th class="p-3 font-bold text-ink">Enheter</th>
+              <th class="p-3 font-bold text-ink">Fra / mnd</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-semibold text-ink">NordVPN</td>
+              <td class="p-3">Ja – systemdekkende</td>
+              <td class="p-3">Per app</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">10</td>
+              <td class="p-3">ca. 29 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Surfshark</td>
+              <td class="p-3">Ja – i appen</td>
+              <td class="p-3">Bypasser (app + nettsted)</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">Ubegrenset</td>
+              <td class="p-3">ca. 20 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Proton VPN</td>
+              <td class="p-3">Via Androids Always-on</td>
+              <td class="p-3">Per app + nettsted</td>
+              <td class="p-3">Ja – uten datagrense</td>
+              <td class="p-3">10 (1 gratis)</td>
+              <td class="p-3">ca. 34 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">ExpressVPN</td>
+              <td class="p-3">Ja – i appen</td>
+              <td class="p-3">Per app</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">10–14</td>
+              <td class="p-3">ca. 29 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Mullvad</td>
+              <td class="p-3">Ja – i appen</td>
+              <td class="p-3">Per app</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">5</td>
+              <td class="p-3">Fast ca. 58 kr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-500">Funksjonene er hentet fra leverandørenes egen dokumentasjon, sjekket i desember 2026. Mullvads pris er fast 5 euro i måneden (ca. 58 kr), ikke en kampanjepris. Vurderingene våre er redaksjonelle («vår vurdering»), ikke målte testresultater fra oss.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Androids hemmelige våpen: ekte kill switch på systemnivå</h2>
+      <p>Dette er den viktigste forskjellen mellom Android og iPhone – og den de fleste sammenligninger hopper over. På iPhone finnes det ingen systembryter som blokkerer all trafikk utenfor VPN-en; Apple tillater det ikke. På Android finnes den, innebygd i selve operativsystemet. Under Innstillinger &gt; Nettverk og internett &gt; VPN finner du to brytere ved VPN-appen din:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Alltid på VPN (Always-on VPN):</strong> Android starter VPN-en automatisk når telefonen slås på, og kobler den til igjen hvis den faller ut – for eksempel når du bytter fra hjemme-WiFi til mobilnett på bussen.</li>
+        <li><strong>Blokker tilkoblinger uten VPN (Block connections without VPN):</strong> Androids innebygde kill switch. Er tunnelen nede, får ingen apper tilgang til nettet i det hele tatt. Det gjelder selv om VPN-appen krasjer – beskyttelsen ligger i systemet, ikke i appen.</li>
+      </ul>
+      <p>De to bryterne må brukes sammen: «Alltid på» alene beskytter deg ikke i sekundene mellom et fall og ny tilkobling – da går trafikken ubeskyttet ut. På Samsung heter veien Innstillinger &gt; Tilkoblinger &gt; Flere tilkoblingsinnstillinger &gt; VPN. En praktisk ulempe: med blokkeringen på kan ikke innloggingssiden på hotell- eller flyplass-WiFi (captive portal) lastes. Skru blokkeringen av et øyeblikk, logg inn på nettverket, og skru den på igjen. Les den fulle forklaringen i <a class="text-brand-600 hover:underline" href="/no/hva-er-kill-switch/">hva er kill switch?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Split tunneling: la BankID gå utenom, beskytt resten</h2>
+      <p>Den andre Android-fordelen er <a class="text-brand-600 hover:underline" href="/no/hva-er-split-tunneling/">split tunneling</a> per app. I Norge er dette mer enn en bekvemmelighet: BankID, Vipps og nettbank-apper kan reagere på innlogginger fra delte VPN-IP-adresser eller fra utlandet, og i verste fall låse deg ute. Med split tunneling velger du at bank-appene går utenom VPN-en – de ser din vanlige norske tilkobling – mens nettleser, strømmetjenester, e-post og alt annet går gjennom tunnelen. Slik får du personvern der det teller, uten å krangle med banken. Les mer om <a class="text-brand-600 hover:underline" href="/no/vpn-og-bankid/">VPN og BankID</a> og <a class="text-brand-600 hover:underline" href="/no/vpn-og-vipps/">VPN og Vipps</a>. Surfsharks Bypasser er den mest fleksible varianten: den kan både sende valgte apper utenom og – motsatt – bare sende valgte apper gjennom VPN-en.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">NordVPN – best totalt på Android</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN</a> er vår høyest vurderte VPN (4,9 / 5), og Android-appen er den mest komplette av de fem: NordLynx-protokollen (bygget på WireGuard) kobler raskt til igjen ved nettverksskifter og er skånsom mot batteriet, kill switch er systemdekkende, split tunneling fungerer per app – også på Android TV – og Threat Protection blokkerer kjente skadelige domener og sporere. Automatisk tilkobling på ukjente WiFi-nett gjør at du slipper å huske å skru den på på kafé og flyplass. Appen krever en relativt ny Android-versjon fra Google Play; har du en eldre telefon, tilbyr NordVPN en offisiell nedlasting utenfor Play-butikken. Desemberpris: Basic fra ca. 29 kr per måned i kampanje (pris sjekket 14. desember 2026). Les <a class="text-brand-600 hover:underline" href="/no/nordvpn-pris/">NordVPN-pris i kroner</a>.</p>
+      <div class="my-4"><CtaButton brand="nordvpn" label="Sjekk NordVPN for Android" sub="Best totalt · kill switch + split tunneling · fra ca. 29 kr/mnd" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Surfshark – best for hele familien</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark</a> er valget hvis husholdningen har mange Android-telefoner, nettbrett og en Android TV: ett abonnement dekker ubegrenset antall enheter. På Android får du funksjoner iPhone-appen mangler – Bypasser split tunneling for både apper og nettsteder, og en GPS-overstyring som kan få posisjonen til å samsvare med VPN-serveren (krever utvikleralternativer). Kill switch ligger i appen, og CleanWeb blokkerer annonser og sporere. Vår vurdering 4,7 / 5. Desemberpris: Starter fra ca. 20 kr per måned – billigst per enhet i denne sammenligningen. Les <a class="text-brand-600 hover:underline" href="/no/surfshark-pris/">Surfshark-pris i kroner</a>.</p>
+      <div class="my-4"><CtaButton brand="surfshark" label="Sjekk Surfshark for Android" sub="Ubegrenset enheter · Bypasser · fra ca. 20 kr/mnd" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Proton VPN – best gratis, best på personvern</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/proton/">Proton VPN</a> er den eneste av de fem med en gratisversjon verdt å installere: ingen datagrense, ingen annonser, åpen kildekode og en no-logs-policy som er uavhengig revidert for femte år på rad (Securitum, juni 2026) – og Norge er blant gratislandene. På Android bruker Proton systemets egne Always-on-innstillinger som kill switch, så du må en tur innom Android-innstillingene for å skru den på. Et ekstra pluss for personvernbevisste: appen finnes også på F-Droid og som APK direkte fra Proton, for telefoner uten Google-tjenester. Selskapet bygger nå infrastruktur i Norge – les <a class="text-brand-600 hover:underline" href="/no/proton-flytter-til-norge/">Proton flytter til Norge</a>. Vår vurdering 4,5 / 5. Desemberpris: Plus fra ca. 34 kr per måned, gratisversjonen koster ingenting.</p>
+      <div class="my-4"><CtaButton brand="protonvpn" label="Sjekk Proton VPN for Android" sub="Gratis uten datagrense · åpen kildekode · fra ca. 34 kr/mnd" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">ExpressVPN og Mullvad – enklest, og mest anonym</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/expressvpn/">ExpressVPN</a> (vår vurdering 4,6 / 5) har den enkleste Android-appen: én stor koble-til-knapp, Lightway-protokoll som er rask til å koble til igjen, kill switch og split tunneling per app. Velg den hvis du vil ha minst mulig å stille inn. Desemberpris: Basic fra ca. 29 kr per måned i kampanje. <a class="text-brand-600 hover:underline" href="/no/anmeldelser/mullvad/">Mullvad</a> (vår vurdering 4,4 / 5) er for den som vil ha minst mulig spor: ingen e-postadresse ved registrering – du får et kontonummer – fast pris på 5 euro i måneden (ca. 58 kr) uten kampanje og fornyelsesfelle, WireGuard som standard og kill switch i appen. Den fungerer også godt på telefoner uten Google-tjenester.</p>
+      <div class="my-4"><CtaButton brand="expressvpn" label="Sjekk ExpressVPN for Android" sub="Enkleste app · fra ca. 29 kr/mnd" variant="secondary" /></div>
+      <div class="my-4"><CtaButton brand="mullvad" label="Besøk Mullvad" sub="Fast 5 €/mnd · ingen e-post nødvendig" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik setter du opp VPN på Android – riktig, på fem minutter</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Installer den offisielle appen fra Google Play</strong> – søk opp leverandøren (NordVPN, Surfshark, Proton VPN, ExpressVPN eller Mullvad) og sjekk at utgiveren er selskapet selv. Unngå ukjente «gratis VPN»-apper – se <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-er-du-bor-unnga/">gratis VPN-er du bør unngå</a>.</li>
+        <li><strong>Logg inn og koble til én gang manuelt</strong> – godkjenn VPN-tillatelsen Android ber om, og bekreft at tunnelen fungerer før du låser den fast.</li>
+        <li><strong>Skru på Androids to systembrytere</strong> – Innstillinger &gt; Nettverk og internett &gt; VPN &gt; tannhjulet ved appen: skru på «Alltid på VPN» og «Blokker tilkoblinger uten VPN». På Samsung: Innstillinger &gt; Tilkoblinger &gt; Flere tilkoblingsinnstillinger &gt; VPN.</li>
+        <li><strong>Unntak VPN-appen fra batterioptimalisering</strong> – Innstillinger &gt; Apper &gt; VPN-appen &gt; Batteri &gt; Ubegrenset. På Xiaomi: skru også på Autostart. Uten dette dreper telefonen VPN-en i bakgrunnen.</li>
+        <li><strong>Sett opp split tunneling</strong> – la BankID, Vipps og nettbank gå utenom VPN-en, og la alt annet gå gjennom. Du finner det i VPN-appens innstillinger.</li>
+        <li><strong>Velg protokoll og nærmeste server</strong> – WireGuard eller NordLynx/Lightway gir best fart og minst batteriforbruk. En server i Oslo eller nærmeste land er raskest; skal du se norsk TV fra utlandet, velg norsk server – se <a class="text-brand-600 hover:underline" href="/no/norsk-ip-adresse-med-vpn/">slik får du norsk IP-adresse med VPN</a>.</li>
+        <li><strong>Sjekk Privat DNS</strong> – har du satt en egen Privat DNS-adresse i Android, kan DNS-forespørsler gå utenom tunnelen. Sett den til Automatisk eller Av mens VPN-en er på, og la VPN-appen håndtere DNS.</li>
+      </ol>
+      <p>Vil du ha hele oppsettet steg for steg, les <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mobil/">VPN på mobil</a>. Lurer du på batteriforbruket, les <a class="text-brand-600 hover:underline" href="/no/bruker-vpn-mye-batteri-pa-mobilen/">bruker VPN mye batteri på mobilen?</a> – med WireGuard og nærmeste server merker de fleste knapt forskjell.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvilken Android-VPN bør du velge?</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Vil du ha den beste totalpakken?</strong> NordVPN – system-kill switch, split tunneling per app, rask NordLynx. Vår vurdering: best totalt.</li>
+        <li><strong>Har hele familien Android?</strong> Surfshark – ubegrenset enheter, mest fleksible Bypasser. Vår vurdering: best for familien.</li>
+        <li><strong>Vil du starte gratis?</strong> Proton VPN Free – ingen datagrense, Norge som gratisland. Vår vurdering: best gratis.</li>
+        <li><strong>Vil du ha det enklest mulig?</strong> ExpressVPN – én knapp, lite å stille inn. Vår vurdering: enklest å bruke.</li>
+        <li><strong>Vil du registrere deg uten e-post?</strong> Mullvad – kontonummer i stedet for e-post, fast pris. Vår vurdering: best for anonymitet.</li>
+      </ul>
+      <p>Usikker uavhengig av telefon? Bruk sjekklisten i <a class="text-brand-600 hover:underline" href="/no/slik-velger-du-vpn/">slik velger du VPN i 2026</a>, eller start med <a class="text-brand-600 hover:underline" href="/no/vpn-for-nybegynnere/">VPN for nybegynnere</a>. Full sammenligning av alle leverandørene finner du på <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a>.</p>
+
+      <ProsCons
+        pros={[
+          'Android har ekte kill switch på systemnivå – «Blokker tilkoblinger uten VPN» virker selv om appen krasjer',
+          'Split tunneling per app lar BankID og Vipps gå utenom, mens resten er beskyttet – umulig på iPhone',
+          'NordVPN er mest komplett på Android: NordLynx, system-kill switch og split tunneling også på Android TV',
+          'Proton VPN Free er gratis uten datagrense, med Norge blant gratislandene og åpen kildekode',
+          'Surfshark dekker ubegrenset enheter – billigst per Android-telefon for hele familien',
+        ]}
+        cons={[
+          'Standardinnstillingene beskytter deg ikke – Always-on og blokkering må skrus på manuelt i Android-innstillingene',
+          'Samsung, Xiaomi og andre dreper VPN-apper i bakgrunnen hvis du ikke unntar dem fra batterioptimalisering',
+          'Google Play er full av gratis VPN-apper som selger data eller viser annonser – velg bare kjente leverandører',
+          'Med blokkering på lastes ikke innloggingssiden på hotell-WiFi – du må skru den av et øyeblikk for å logge inn',
+          'En VPN skjuler IP-adressen, men ikke GPS-posisjonen – apper med posisjonstilgang ser fortsatt hvor du er',
+        ]}
+      />
+
+      <Methodology tested={false} />
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering: NordVPN først – men innstillingene avgjør</h2>
+      <p>Dette er redaksjonelle vurderinger basert på leverandørenes egen dokumentasjon og uavhengige personvernrevisjoner – ikke målte laboratorietester fra oss. Skal du ha én VPN på Android, er NordVPN svaret: den bruker Androids muligheter best, med system-kill switch, split tunneling per app og en protokoll som tåler nettverksskifter uten å tømme batteriet. Er dere mange i husholdningen, er Surfshark det ærligere valget på pris per enhet. Og vil du prøve før du betaler, er Proton VPN Free den eneste gratisversjonen vi kan anbefale med god samvittighet. Men det viktigste poenget i denne guiden er ikke merket – det er oppsettet: skru på «Alltid på VPN» og «Blokker tilkoblinger uten VPN», unntak appen fra batterioptimalisering, og la BankID gå utenom med split tunneling. Da har du en beskyttelse iPhone-brukere rett og slett ikke kan få.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>NordVPN</strong> – mest komplett på Android, system-kill switch og split tunneling. Vår vurdering: best totalt. Veiledende fra ca. 29 kr/mnd i desember.</li>
+        <li><strong>Surfshark</strong> – ubegrenset enheter og mest fleksible Bypasser. Vår vurdering: best for familien. Veiledende fra ca. 20 kr/mnd i desember.</li>
+        <li><strong>Proton VPN</strong> – best gratis, uten datagrense. Vår vurdering: best for den personvernbevisste. Gratis, eller Plus fra ca. 34 kr/mnd i desember.</li>
+      </ul>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Få den beste VPN-en for Android til desemberpris – og husk å skru av automatisk fornyelse.</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – vår høyest vurderte VPN, nå fra ca. 29 kr per måned i kampanje (pris sjekket 14. desember 2026). Fornyes til en høyere årspris – skru av automatisk fornyelse med en gang, og kjøp på nytt når kampanjen går ut.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN på Android" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Prisene er veiledende fra-priser – sjekk leverandørens nettside for oppdaterte tilbud og fornyelsespris. Vil du starte gratis? Proton VPN Free har ingen datagrense. Se også <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a> for full sammenligning.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
