@@ -1,0 +1,220 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/beste-vpn-for-windows/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Beste VPN for Windows', url }];
+const title = 'Beste VPN for Windows i Norge (2026) – kill switch, split tunneling og innebygd VPN';
+const description = 'Beste VPN for Windows i Norge (2026): NordVPN er best totalt med to kill switcher, Surfshark best for hele huset, Proton VPN best gratis. Slik setter du opp VPN på Windows 11 – og hvorfor den innebygde VPN-klienten ikke holder.';
+const faqs = [
+  {
+    question: 'Hvilken VPN er best for Windows i 2026?',
+    answer: 'Vår vurdering: NordVPN er best totalt på Windows – den eneste av de fem med to kill switcher (én som kutter hele nettet hvis VPN-en faller ut, og én som lukker valgte programmer som torrentklienten), split tunneling per app og rask NordLynx-protokoll. Surfshark er best for hele huset, med ubegrenset antall enheter og Bypasser split tunneling for både apper og nettsteder. Proton VPN er best gratis: ingen datagrense, åpen kildekode og en avansert kill switch som blokkerer all trafikk med mindre VPN-en er på. ExpressVPN er enklest å bruke, og Mullvad er best hvis du vil registrere deg uten e-postadresse.',
+  },
+  {
+    question: 'Har Windows innebygd VPN?',
+    answer: 'Ja. Windows 11 (og Windows 10) har en innebygd VPN-klient under Innstillinger > Nettverk og internett > VPN. Den støtter IKEv2, L2TP/IPsec, SSTP og PPTP – men ikke WireGuard, som er den raskeste moderne protokollen. Den innebygde klienten er laget for å koble til jobbnettverket ditt, ikke for personvern: du trenger fortsatt en VPN-leverandør med servere, og du får ingen kill switch, ingen split tunneling per app og ingen serverliste å velge fra. For de fleste er leverandørens egen Windows-app det riktige valget – den innebygde klienten er et alternativ for avanserte brukere med egne serveroppsett. Unngå PPTP: protokollen regnes som usikker og bør aldri brukes.',
+  },
+  {
+    question: 'Fungerer VPN fortsatt på Windows 10?',
+    answer: 'Ja, de store leverandørene støtter fortsatt Windows 10 – NordVPN, Surfshark og Proton VPN har alle Windows 10/11-apper, også med egne ARM64-versjoner for Snapdragon-PC-er. Men vær oppmerksom: Microsoft avsluttet ordinær støtte for Windows 10 i oktober 2025, så selve operativsystemet får ikke lenger sikkerhetsoppdateringer som før. En VPN beskytter nettverkstrafikken din, men den kan ikke tette hull i et operativsystem som ikke oppdateres. Bruker du fortsatt Windows 10, bør du oppgradere til Windows 11 eller vurdere Microsofts utvidede sikkerhetsoppdateringer (ESU) – og la VPN-en være et tillegg, ikke en erstatning.',
+  },
+  {
+    question: 'Hva er split tunneling på Windows, og hvorfor trenger jeg det?',
+    answer: 'Split tunneling lar deg velge hvilke programmer som skal gå gjennom VPN-en og hvilke som skal gå utenom. På Windows fungerer det per program – det får du ikke på iPhone. Det er nyttig i Norge fordi nettbanken og enkelte norske tjenester kan bli mistenksomme når innloggingen kommer fra en delt VPN-IP, mens spill og videomøter ofte fungerer bedre uten det ekstra leddet. Løsningen er å la nettleser og strømmetjenester gå gjennom tunnelen, mens bank og spill går utenom. NordVPN, Surfshark (Bypasser), Proton VPN og ExpressVPN støtter alle split tunneling på Windows. Les mer i guiden vår om hva split tunneling er.',
+  },
+  {
+    question: 'Kan jeg bruke gratis VPN på Windows?',
+    answer: 'Ja, men vær forsiktig: Microsoft Store og nettet er fulle av gratis VPN-programmer som lever av annonser, selger bruksdata eller i verste fall inneholder skadelig programvare. Den eneste gratisversjonen vi anbefaler, er Proton VPN Free – uten datagrense, uten annonser, med åpen kildekode og revidert no-logs-policy, og med Norge blant gratislandene. Den gjelder for én enhet, og serveren velges for deg. Last alltid ned VPN-programmer fra leverandørens offisielle nettside, aldri fra tilfeldige nedlastingssider – falske installasjonsfiler er en kjent svindelmetode. Les sammenligningen vår av gratis VPN vs betalt VPN og listen over gratis VPN-er du bør unngå før du installerer noe.',
+  },
+  {
+    question: 'Gjør VPN-en Windows-PC-en tregere?',
+    answer: 'Litt, men med riktig oppsett merker de fleste det knapt. Kryptering og omveien via VPN-serveren koster typisk noen få prosent av hastigheten på en moderne PC – WireGuard-baserte protokoller som NordLynx er de raskeste. Velg en server i Oslo eller nærmeste land for lavest forsinkelse, og bruk split tunneling til å la spill og videomøter gå utenom hvis ping er viktig. Blir det merkbart tregt, er det som regel servervalget eller protokollen (OpenVPN er tregere enn WireGuard) som er problemet – les guiden vår om hvorfor internett blir tregere med VPN.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-15', dateModified: '2026-12-15', image: `${site.url}/og-guide.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-guide.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-guide.webp" alt="Hvit trådløs ruter med antenner – beste VPN for Windows i Norge i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Beste VPN for Windows i Norge (2026) – kill switch, split tunneling og innebygd VPN</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: NordVPN er best totalt på Windows – den eneste med to kill switcher, split tunneling per program og rask NordLynx-protokoll.</strong></p>
+      <p class="mt-2">Surfshark er best for hele huset (ubegrenset enheter), og Proton VPN er best gratis, uten datagrense. Windows har en innebygd VPN-klient, men den er laget for jobbnettverk – den støtter ikke WireGuard, har ingen kill switch og gir deg ingen servere å velge mellom. For personvern, strømming og trygg bruk på offentlig WiFi trenger du leverandørens egen Windows-app. Denne guiden viser hvilken VPN du bør velge til PC-en, og innstillingene som gjør at den faktisk beskytter deg. Vurderingene er redaksjonelle («vår vurdering») og bygger på leverandørenes dokumentasjon og uavhengige revisjoner – ikke på egne målinger hos oss. Prisene er veiledende fra-priser, sjekket 15. desember 2026.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <p>PC-en er der de fleste av oss gjør det som betyr mest: nettbank, jobb, e-post, strømming og nedlasting. Samtidig er Windows den plattformen der VPN-leverandørene legger inn flest funksjoner – kill switcher, split tunneling per program, automatisk tilkobling på ukjente nettverk. Problemet er at funksjonene må skrus på, og at mange fortsatt lurer på om den innebygde VPN-klienten i Windows er nok. (Kort svar: nei – mer om det under.) Denne guiden løser begge deler: først hvilken VPN som er best på Windows i Norge, deretter oppsettet som gjør den pålitelig. Har du Mac i stedet, les <a class="text-brand-600 hover:underline" href="/no/vpn-pa-mac/">VPN på Mac</a>. Er du helt ny, start med <a class="text-brand-600 hover:underline" href="/no/vpn-for-nybegynnere/">VPN for nybegynnere</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Beste VPN for Windows – sammenlignet</h2>
+      <p>Tabellen sammenligner de fem leverandørene vi vurderer høyest, på det som faktisk betyr noe på Windows: kill switch, split tunneling, gratisversjon og pris. Alle fem har offisielle Windows 10/11-apper. Prisene er veiledende fra-priser i norske kroner i desember 2026 – se <a class="text-brand-600 hover:underline" href="/no/black-friday-vpn-2026/">Black Friday VPN 2026</a> for full prisoversikt med fornyelsespriser, og husk at kampanjeprisen aldri er prisen du fornyer til.</p>
+
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-3 font-bold text-ink">VPN</th>
+              <th class="p-3 font-bold text-ink">Kill switch på Windows</th>
+              <th class="p-3 font-bold text-ink">Split tunneling</th>
+              <th class="p-3 font-bold text-ink">Gratisversjon</th>
+              <th class="p-3 font-bold text-ink">Enheter</th>
+              <th class="p-3 font-bold text-ink">Fra / mnd</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 font-semibold text-ink">NordVPN</td>
+              <td class="p-3">Ja – to: internett + app</td>
+              <td class="p-3">Per program</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">10</td>
+              <td class="p-3">ca. 29 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Surfshark</td>
+              <td class="p-3">Ja – myk + streng</td>
+              <td class="p-3">Bypasser (program + nettsted)</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">Ubegrenset</td>
+              <td class="p-3">ca. 20 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Proton VPN</td>
+              <td class="p-3">Standard + avansert</td>
+              <td class="p-3">Per program + IP (betalt)</td>
+              <td class="p-3">Ja – uten datagrense</td>
+              <td class="p-3">10 (1 gratis)</td>
+              <td class="p-3">ca. 34 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">ExpressVPN</td>
+              <td class="p-3">Ja – i appen</td>
+              <td class="p-3">Per program</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">10–14</td>
+              <td class="p-3">ca. 29 kr</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ink">Mullvad</td>
+              <td class="p-3">Ja – i appen</td>
+              <td class="p-3">Per program</td>
+              <td class="p-3">Nei</td>
+              <td class="p-3">5</td>
+              <td class="p-3">Fast ca. 58 kr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-500">Funksjonene er hentet fra leverandørenes egen dokumentasjon, sjekket i desember 2026. Mullvads pris er fast 5 euro i måneden (ca. 58 kr), ikke en kampanjepris. Vurderingene våre er redaksjonelle («vår vurdering»), ikke målte testresultater fra oss.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Innebygd VPN i Windows: hvorfor den ikke holder</h2>
+      <p>Windows 11 har en VPN-klient innebygd under Innstillinger &gt; Nettverk og internett &gt; VPN. Mange tror den gjør en VPN-tjeneste overflødig. Det gjør den ikke – av tre grunner:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Den gir deg ingen servere.</strong> Den innebygde klienten er bare en «telefon» – du må fortsatt ha noen å ringe til. Den er laget for å koble til arbeidsgiverens nettverk med opplysninger IT-avdelingen gir deg, ikke for å gi deg en ny IP-adresse i et annet land.</li>
+        <li><strong>Den støtter ikke WireGuard.</strong> De innebygde protokollene er IKEv2, L2TP/IPsec, SSTP og PPTP. IKEv2 er grei, men <a class="text-brand-600 hover:underline" href="/no/wireguard-vs-openvpn/">WireGuard</a> – protokollen alle de store leverandørene bruker som standard i dag – finnes ikke i Windows-klienten. Og PPTP regnes som usikker og bør aldri brukes.</li>
+        <li><strong>Den har ingen beskyttelse hvis forbindelsen faller ut.</strong> Ingen kill switch, ingen split tunneling per program, ingen automatisk tilkobling på kafé-WiFi. Faller tunnelen, går trafikken videre ubeskyttet uten at du merker det.</li>
+      </ul>
+      <p>Konklusjonen er enkel: bruk leverandørens egen Windows-app. Den innebygde klienten er for jobb-VPN og avanserte oppsett med egne servere. Les den fulle forklaringen i <a class="text-brand-600 hover:underline" href="/no/hva-er-vpn/">hva er VPN?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">To kill switcher og split tunneling: Windows-fordelene</h2>
+      <p>Windows-appene er der leverandørene viser frem det beste de har. To funksjoner skiller seg ut:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Kill switch:</strong> Faller VPN-forbindelsen ut, kutter kill switchen nettet i stedet for å la trafikken gå ubeskyttet. NordVPN går lengst på Windows med to varianter: Internet Kill Switch kutter hele forbindelsen, mens App Kill Switch bare lukker programmene du velger – for eksempel torrentklienten – slik at resten av PC-en fortsetter å virke. Proton VPNs avanserte kill switch blokkerer all trafikk med mindre VPN-en er på, også rett etter omstart, og på Windows fungerer den samtidig med split tunneling. Les mer i <a class="text-brand-600 hover:underline" href="/no/hva-er-kill-switch/">hva er kill switch?</a></li>
+        <li><strong><a class="text-brand-600 hover:underline" href="/no/hva-er-split-tunneling/">Split tunneling</a> per program:</strong> Velg hvilke programmer som går gjennom VPN-en og hvilke som går utenom. I Norge er dette mer enn bekvemmelighet: nettbanken kan reagere på innlogginger fra delte VPN-IP-adresser, og spill og videomøter fungerer ofte best uten omveien. La nettleser og strømming gå gjennom tunnelen, og bank og spill utenom – se også <a class="text-brand-600 hover:underline" href="/no/vpn-og-nettbank/">VPN og nettbank</a>. Surfsharks Bypasser er den mest fleksible varianten: den kan unta både programmer og nettsteder, eller motsatt – bare sende valgte programmer gjennom VPN-en.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">NordVPN – best totalt på Windows</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN</a> er vår høyest vurderte VPN (4,9 / 5), og Windows-appen er den mest komplette av de fem: to kill switcher (internett og app), split tunneling per program, NordLynx-protokoll bygget på WireGuard, og Threat Protection som blokkerer kjente skadelige domener og sporere. Automatisk tilkobling på ukjente WiFi-nett gjør at du slipper å huske å skru den på på kafé, flyplass og hotell – les <a class="text-brand-600 hover:underline" href="/no/er-offentlig-wifi-trygt/">er offentlig WiFi trygt?</a> Appen finnes for Windows 10 og 11, også i egen ARM64-versjon for Snapdragon-PC-er. Desemberpris: Basic fra ca. 29 kr per måned i kampanje (pris sjekket 15. desember 2026). Les <a class="text-brand-600 hover:underline" href="/no/nordvpn-pris/">NordVPN-pris i kroner</a>.</p>
+      <div class="my-4"><CtaButton brand="nordvpn" label="Sjekk NordVPN for Windows" sub="Best totalt · to kill switcher · fra ca. 29 kr/mnd" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Surfshark – best for hele huset</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark</a> er valget hvis huset har flere PC-er, telefoner og en smart-TV: ett abonnement dekker ubegrenset antall enheter. På Windows får du Bypasser split tunneling for både programmer og nettsteder, kill switch i to styrker (myk kutter ved uventet frafall, streng blokkerer nettet hver gang VPN-en er av), CleanWeb mot annonser og sporere, og WireGuard som standard. Appen finnes i Microsoft Store og som egen installasjonsfil for Windows 10/11, også ARM64. Vår vurdering 4,7 / 5. Desemberpris: Starter fra ca. 20 kr per måned – billigst per PC i denne sammenligningen. Les <a class="text-brand-600 hover:underline" href="/no/surfshark-pris/">Surfshark-pris i kroner</a>.</p>
+      <div class="my-4"><CtaButton brand="surfshark" label="Sjekk Surfshark for Windows" sub="Ubegrenset enheter · Bypasser · fra ca. 20 kr/mnd" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Proton VPN – best gratis, best på personvern</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/proton/">Proton VPN</a> er den eneste av de fem med en gratisversjon verdt å installere: ingen datagrense, ingen annonser, åpen kildekode og en no-logs-policy som er uavhengig revidert for femte år på rad (Securitum, 2026) – og Norge er blant gratislandene. Windows-appen er den mest fleksible på sikkerhet: standard og avansert kill switch som – unikt på Windows – fungerer samtidig med split tunneling per program og IP-adresse (betalte planer). Selskapet bygger nå infrastruktur i Norge – les <a class="text-brand-600 hover:underline" href="/no/proton-flytter-til-norge/">Proton flytter til Norge</a>. Vår vurdering 4,5 / 5. Desemberpris: Plus fra ca. 34 kr per måned, gratisversjonen koster ingenting.</p>
+      <div class="my-4"><CtaButton brand="protonvpn" label="Sjekk Proton VPN for Windows" sub="Gratis uten datagrense · åpen kildekode · fra ca. 34 kr/mnd" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">ExpressVPN og Mullvad – enklest, og mest anonym</h2>
+      <p><a class="text-brand-600 hover:underline" href="/no/anmeldelser/expressvpn/">ExpressVPN</a> (vår vurdering 4,6 / 5) har den enkleste Windows-appen: én stor koble-til-knapp, Lightway-protokoll, kill switch og split tunneling per program. Velg den hvis du vil ha minst mulig å stille inn. Desemberpris: Basic fra ca. 29 kr per måned i kampanje. <a class="text-brand-600 hover:underline" href="/no/anmeldelser/mullvad/">Mullvad</a> (vår vurdering 4,4 / 5) er for den som vil ha minst mulig spor: ingen e-postadresse ved registrering – du får et kontonummer – fast pris på 5 euro i måneden (ca. 58 kr) uten kampanje og fornyelsesfelle, WireGuard som standard og kill switch i appen.</p>
+      <div class="my-4"><CtaButton brand="expressvpn" label="Sjekk ExpressVPN for Windows" sub="Enkleste app · fra ca. 29 kr/mnd" variant="secondary" /></div>
+      <div class="my-4"><CtaButton brand="mullvad" label="Besøk Mullvad" sub="Fast 5 €/mnd · ingen e-post nødvendig" variant="secondary" /></div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik setter du opp VPN på Windows – riktig, på fem minutter</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Last ned fra leverandørens offisielle nettside</strong> – aldri fra tilfeldige nedlastingssider. Falske installasjonsfiler med skadelig programvare er en kjent svindelmetode. Unngå også ukjente «gratis VPN»-programmer – se <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-er-du-bor-unnga/">gratis VPN-er du bør unngå</a>.</li>
+        <li><strong>Installer og logg inn</strong> – godkjenn administrator-tillatelsen Windows ber om (VPN-appen trenger den for å sette opp nettverksdriveren), og koble til én gang manuelt for å bekrefte at alt virker.</li>
+        <li><strong>Skru på kill switchen</strong> – finnes i appens innstillinger. Velg den strenge varianten hvis du vil at nettet aldri skal virke uten VPN, eller App Kill Switch (NordVPN) for å lukke valgte programmer i stedet.</li>
+        <li><strong>Skru på automatisk tilkobling</strong> – la appen starte med Windows og koble til automatisk på ukjente WiFi-nett. Da er du beskyttet på kafé og hotell uten å tenke på det.</li>
+        <li><strong>Sett opp split tunneling</strong> – la nettbanken og spill gå utenom VPN-en, og la nettleser, strømming og alt annet gå gjennom. Du finner det i appens innstillinger.</li>
+        <li><strong>Velg protokoll og nærmeste server</strong> – WireGuard, NordLynx eller Lightway gir best fart. En server i Oslo eller nærmeste land er raskest; skal du se norsk TV fra utlandet, velg norsk server – se <a class="text-brand-600 hover:underline" href="/no/norsk-ip-adresse-med-vpn/">slik får du norsk IP-adresse med VPN</a>.</li>
+        <li><strong>Sjekk at det virker</strong> – åpne en IP-sjekkside i nettleseren og bekreft at IP-adressen og landet er endret, og test gjerne for <a class="text-brand-600 hover:underline" href="/no/slik-tester-du-vpn-lekkasje/">VPN-lekkasje</a> (DNS og WebRTC) før du stoler på oppsettet.</li>
+      </ol>
+      <p>Bruker du PC-en til hjemmekontor, les <a class="text-brand-600 hover:underline" href="/no/vpn-for-hjemmekontor/">VPN for hjemmekontor</a> – og husk at arbeidsgiverens egen VPN og en personvern-VPN er to forskjellige ting. Skal hele huset dekkes, kan <a class="text-brand-600 hover:underline" href="/no/vpn-pa-ruter/">VPN på ruteren</a> være et alternativ til apper på hver PC.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Windows 10 eller 11 – spiller det noen rolle?</h2>
+      <p>For VPN-appen: lite. Alle de fem leverandørene støtter fortsatt Windows 10 og 11, og NordVPN, Surfshark og Proton VPN har egne ARM64-versjoner for Snapdragon-PC-er. For sikkerheten din: ja. Microsoft avsluttet ordinær støtte for Windows 10 i oktober 2025, så operativsystemet får ikke lenger de vanlige sikkerhetsoppdateringene. En VPN krypterer nettverkstrafikken din, men den tetter ikke hull i selve Windows. Kjører du fortsatt Windows 10, er det viktigste sikkerhetstiltaket å oppgradere til Windows 11 (eller vurdere Microsofts utvidede sikkerhetsoppdateringer) – VPN-en kommer i tillegg, ikke i stedet. Les også <a class="text-brand-600 hover:underline" href="/no/trenger-jeg-vpn/">trenger jeg VPN?</a> for hele bildet av hva en VPN gjør og ikke gjør.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvilken Windows-VPN bør du velge?</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Vil du ha den beste totalpakken?</strong> NordVPN – to kill switcher, split tunneling per program, rask NordLynx. Vår vurdering: best totalt.</li>
+        <li><strong>Har hele huset PC-er og telefoner?</strong> Surfshark – ubegrenset enheter, mest fleksible Bypasser. Vår vurdering: best for familien.</li>
+        <li><strong>Vil du starte gratis?</strong> Proton VPN Free – ingen datagrense, Norge som gratisland. Vår vurdering: best gratis.</li>
+        <li><strong>Vil du ha det enklest mulig?</strong> ExpressVPN – én knapp, lite å stille inn. Vår vurdering: enklest å bruke.</li>
+        <li><strong>Vil du registrere deg uten e-post?</strong> Mullvad – kontonummer i stedet for e-post, fast pris. Vår vurdering: best for anonymitet.</li>
+      </ul>
+      <p>Usikker uavhengig av plattform? Bruk sjekklisten i <a class="text-brand-600 hover:underline" href="/no/slik-velger-du-vpn/">slik velger du VPN i 2026</a>. Full sammenligning av alle leverandørene finner du på <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a>.</p>
+
+      <ProsCons
+        pros={[
+          'Windows-appene er de mest funksjonsrike – kill switch, split tunneling per program og automatisk tilkobling på ukjente nett',
+          'NordVPN er mest komplett på Windows: to kill switcher (internett + app) og split tunneling per program',
+          'Proton VPN Free er gratis uten datagrense, med Norge blant gratislandene og åpen kildekode',
+          'Surfshark dekker ubegrenset enheter – billigst per PC for hele huset',
+          'Alle de fem støtter Windows 10 og 11, og de tre største har egne ARM64-versjoner for Snapdragon-PC-er',
+        ]}
+        cons={[
+          'Den innebygde VPN-klienten i Windows holder ikke alene – ingen WireGuard, ingen kill switch, ingen servere',
+          'Standardinnstillingene beskytter deg ikke fullt ut – kill switch og automatisk tilkobling må skrus på manuelt',
+          'Falske installasjonsfiler er en kjent svindelmetode – last bare ned fra leverandørens offisielle nettside',
+          'Windows 10 mistet ordinær støtte i oktober 2025 – en VPN erstatter ikke sikkerhetsoppdateringer',
+          'En VPN skjuler IP-adressen, men gjør deg ikke anonym i tjenester du er innlogget i',
+        ]}
+      />
+
+      <Methodology tested={false} />
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering: NordVPN først – men innstillingene avgjør</h2>
+      <p>Dette er redaksjonelle vurderinger basert på leverandørenes egen dokumentasjon og uavhengige personvernrevisjoner – ikke målte laboratorietester fra oss. Skal du ha én VPN på Windows-PC-en, er NordVPN svaret: den bruker Windows-mulighetene best, med to kill switcher, split tunneling per program og en protokoll som holder farten oppe. Er dere mange i huset, er Surfshark det ærligere valget på pris per enhet. Og vil du prøve før du betaler, er Proton VPN Free den eneste gratisversjonen vi kan anbefale med god samvittighet. Men det viktigste poenget i denne guiden er ikke merket – det er oppsettet: skru på kill switchen, la appen koble til automatisk på ukjente nett, og bruk split tunneling til å la nettbanken gå utenom. Da er PC-en beskyttet hver dag, ikke bare når du husker det.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>NordVPN</strong> – mest komplett på Windows, to kill switcher og split tunneling. Vår vurdering: best totalt. Veiledende fra ca. 29 kr/mnd i desember.</li>
+        <li><strong>Surfshark</strong> – ubegrenset enheter og mest fleksible Bypasser. Vår vurdering: best for familien. Veiledende fra ca. 20 kr/mnd i desember.</li>
+        <li><strong>Proton VPN</strong> – best gratis, uten datagrense. Vår vurdering: best for den personvernbevisste. Gratis, eller Plus fra ca. 34 kr/mnd i desember.</li>
+      </ul>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Få den beste VPN-en for Windows til desemberpris – og husk å skru av automatisk fornyelse.</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – vår høyest vurderte VPN, nå fra ca. 29 kr per måned i kampanje (pris sjekket 15. desember 2026). Fornyes til en høyere årspris – skru av automatisk fornyelse med en gang, og kjøp på nytt når kampanjen går ut.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN på Windows" sub="30 dager risikofritt" />
+        <p class="text-xs text-slate-500 mt-3">Prisene er veiledende fra-priser – sjekk leverandørens nettside for oppdaterte tilbud og fornyelsespris. Vil du starte gratis? Proton VPN Free har ingen datagrense. Se også <a class="text-brand-600 hover:underline" href="/no/">beste VPN for Norge</a> for full sammenligning.</p>
+      </div>
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
