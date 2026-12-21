@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/hoer-nrk-radio-i-utlandet/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Hør NRK radio i utlandet', url }];
+const title = 'Hør NRK radio i utlandet: slik gjør du det (2026)';
+const description = 'Mye NRK radio virker i utlandet uten VPN, men musikk og sport kan være blokkert. Slik hører du NRK P1, P3 og podkaster fra utlandet – med og uten VPN.';
+const faqs = [
+  {
+    question: 'Kan jeg høre NRK radio i utlandet uten VPN?',
+    answer: 'Ofte ja. Mange NRK-radiokanaler og de fleste NRK-podkaster kan spilles av fra utlandet via radio.nrk.no eller NRK Radio-appen, fordi NRK selv produserer mye av innholdet. Det som oftest stopper utenfor Norge, er innhold med rettigheter som bare gjelder Norge – typisk musikkintensive sendinger, enkelte sportsendinger og innkjøpte programmer. Prøv derfor alltid uten VPN først: virker kanalen, trenger du ingenting ekstra.',
+  },
+  {
+    question: 'Hvorfor er noen NRK-radiosendinger blokkert i utlandet?',
+    answer: 'Fordi NRK kjøper rettigheter land for land. Musikk, sport og innkjøpte programmer lisensieres ofte bare for Norge, og da må NRK skru av avspillingen for utenlandske IP-adresser. Det er den samme geoblokkeringen som gjelder NRK TV – forskjellen er at radio inneholder mer egenprodusert stoff, så en større del slipper gjennom i utlandet.',
+  },
+  {
+    question: 'Hjelper VPN hvis NRK radio er blokkert der jeg er?',
+    answer: 'Ja, teknisk sett: kobler du VPN-en til en server i Norge, får du en norsk IP-adresse, og NRK oppfatter deg som om du er hjemme. Ingen leverandør kan likevel garantere at det alltid virker, fordi NRK aktivt blokkerer kjente VPN-adresser. Velg en tjeneste med servere i Norge og 30 dagers pengene-tilbake-garanti, og test selv på reisen.',
+  },
+  {
+    question: 'Er det lovlig å høre NRK radio med VPN i utlandet?',
+    answer: 'Selve VPN-bruken er lovlig i Norge, og det finnes ingen norsk straffebestemmelse mot å høre geoblokkert radio med VPN. Det kan derimot stride mot NRKs bruksvilkår, og den praktiske konsekvensen er at avspillingen blokkeres teknisk. Dette er generell informasjon, ikke juridisk rådgivning – hele gjennomgangen finner du i guiden vår om geoblokkering og lovlighet.',
+  },
+  {
+    question: 'Bruker NRK radio mye mobildata i utlandet?',
+    answer: 'Nei, radio er blant det billigste du kan strømme. En radiostrøm bruker typisk noen titalls megabyte i timen, mot flere gigabyte for TV i HD. På hotell-WiFi er det uproblematisk, og selv med roaming holder en vanlig datapott lenge til radio. Podkaster kan du laste ned på forhånd over WiFi og høre helt uten dataforbruk.',
+  },
+  {
+    question: 'Fungerer NRK Radio-appen i utlandet?',
+    answer: 'Ja, appen fungerer i utlandet, men tilbudet kan være mindre enn hjemme fordi rettighetsblokkert innhold skjules eller stoppes basert på IP-adressen din. Podkaster du har lastet ned i appen før avreise, virker overalt. Skal du være lenge borte og savner hele tilbudet, er en VPN med norsk server den vanlige løsningen – test den før du reiser.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-21', dateModified: '2026-12-21', image: `${site.url}/og-streaming.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-streaming.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-streaming.webp" alt="Person strømmer innhold på TV med VPN-app på smarttelefonen – slik hører du NRK radio i utlandet i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+    <figcaption class="text-xs text-slate-500 mt-2">Foto: Pexels (foto-ID 5117989).</figcaption>
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Hør NRK radio i utlandet</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: Mye NRK radio virker i utlandet helt uten VPN – prøv radio.nrk.no eller NRK Radio-appen først.</strong></p>
+      <p class="mt-2">Det som stopper utenfor Norge, er sendinger med rettigheter som bare gjelder her hjemme – særlig musikk og sport. Er kanalen du vil høre blokkert, gir en VPN koblet til en server i Norge deg en norsk IP-adresse, slik at NRK oppfatter deg som om du er hjemme. Ingen leverandør kan garantere at det alltid virker, så test med pengene-tilbake-garanti.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <p>NRK TV i utlandet er et kjent problem – det har vi dekket i <a class="text-brand-600 hover:underline" href="/no/se-nrk-i-utlandet/">se NRK i utlandet</a>. Radio er enklere: NRK produserer selv en stor del av radiotilbudet, og egenprodusert innhold er sjelden rettighetsblokkert. Likevel opplever mange nordmenn på ferie, jobb eller studieopphold at favorittkanalen plutselig er stille. Her er hvorfor – og hva du gjør med det.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva virker i utlandet uten VPN?</h2>
+      <p>Start alltid her, for det er gratis og tar ett minutt:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>NRK Radio-appen og radio.nrk.no:</strong> mange kanaler og programmer spilles av fra utlandet. Nyheter, aktualitet og egenproduserte programmer er det som oftest slipper gjennom.</li>
+        <li><strong>Podkaster:</strong> de fleste NRK-podkaster er tilgjengelige i utlandet, både i NRK Radio-appen og i vanlige podkastapper. Laster du ned episoder over WiFi før avreise eller på hotellet, virker de overalt uten dataforbruk.</li>
+        <li><strong>Nedlastet innhold:</strong> alt du har lastet ned i appen hjemme, følger deg uansett hvor du er.</li>
+      </ul>
+      <p>Dette er den store forskjellen fra TV: der er nesten alt rettighetsbelagt, mens radio har langt mer stoff NRK eier selv. For mange er dette hele svaret – de trenger ingen VPN for å høre P1-morgennyhetene fra Spania.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva blir blokkert – og hvorfor?</h2>
+      <p>NRK kjøper rettigheter land for land, akkurat som Netflix og Viaplay. Når en avtale bare gjelder Norge, må NRK skru av avspillingen for utenlandske IP-adresser – det kalles <strong>geoblokkering</strong>, forklart i <a class="text-brand-600 hover:underline" href="/no/hva-er-vpn/">hva er VPN?</a> For radio rammer det typisk:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Musikkintensive kanaler og sendinger</strong> – musikkrettigheter er ofte nasjonale.</li>
+        <li><strong>Enkelte sportsendinger</strong> – sportsrettigheter selges per land.</li>
+        <li><strong>Innkjøpte programmer</strong> der NRK bare har kjøpt norske rettigheter.</li>
+      </ul>
+      <p>Resultatet er at tilbudet i appen kan se mindre ut i utlandet, eller at avspillingen stopper med en feilmelding. Det er ikke en feil på telefonen din – det er IP-adressen din som forteller NRK hvilket land du er i. Hvordan reglene rundt dette fungerer, har vi gått gjennom i <a class="text-brand-600 hover:underline" href="/no/er-det-lovlig-a-omga-geoblokkering-med-vpn/">er det lovlig å omgå geoblokkering med VPN?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik hører du blokkert NRK radio med VPN</h2>
+      <p>Er kanalen du vil høre blokkert, er løsningen den samme som for NRK TV:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Steg 1 – Skaff en VPN med servere i Norge.</strong> <a class="text-brand-600 hover:underline" href="/no/anmeldelser/nordvpn/">NordVPN</a>, <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark</a> og <a class="text-brand-600 hover:underline" href="/no/anmeldelser/expressvpn/">ExpressVPN</a> har alle norske servere ifølge leverandørene selv. Hvordan du får norsk IP generelt, står i <a class="text-brand-600 hover:underline" href="/no/norsk-ip-adresse-med-vpn/">norsk IP-adresse med VPN</a>.</li>
+        <li><strong>Steg 2 – Installer før du reiser.</strong> Last ned appen hjemme og test at den virker – i enkelte land er VPN-nettsider blokkert. Er du allerede ute, se <a class="text-brand-600 hover:underline" href="/no/vpn-for-reise/">VPN for reise</a>.</li>
+        <li><strong>Steg 3 – Koble til en norsk server</strong>, gjerne i Oslo. Du får nå en norsk IP-adresse.</li>
+        <li><strong>Steg 4 – Start NRK Radio på nytt.</strong> Lukk appen helt og åpne den igjen, eller last radio.nrk.no på nytt, slik at NRK ser den norske adressen.</li>
+        <li><strong>Steg 5 – Bytt server hvis det fortsatt er blokkert.</strong> NRK blokkerer kjente VPN-adresser fortløpende; en annen norsk server i appen løser det som regel. Virker ingenting, er <a class="text-brand-600 hover:underline" href="/no/vpn-fungerer-ikke/">VPN fungerer ikke?</a> neste stopp.</li>
+      </ul>
+      <p>Vær ærlig med deg selv om forventningene: <strong>ingen VPN kan garantere tilgang til NRK</strong>, fordi NRK aktivt stenger kjente VPN-adresser. Derfor er 30 dagers pengene-tilbake-garanti viktig – du tester på din egen reise, og virker det ikke, får du pengene tilbake.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Radio bruker nesten ingen data</h2>
+      <p>En radiostrøm bruker typisk noen titalls megabyte i timen – en brøkdel av TV-strømming i HD, som kan bruke flere gigabyte. Det gjør NRK radio ideell på reise: den virker på svak hotell-WiFi, tåler roaming uten å tømme datapotten, og podkaster kan lastes ned på forhånd. Bruker du VPN samtidig, beskytter den deg også på åpne nettverk – se <a class="text-brand-600 hover:underline" href="/no/er-hotell-wifi-trygt/">er hotell-WiFi trygt?</a> Batteriforbruket er også beskjedent, som vi går gjennom i <a class="text-brand-600 hover:underline" href="/no/bruker-vpn-mye-batteri-pa-mobilen/">bruker VPN mye batteri på mobilen?</a></p>
+
+      <ProsCons
+        pros={[
+          'Mange NRK-kanaler og de fleste podkaster virker i utlandet uten VPN',
+          'Radio bruker lite data – fint på hotell-WiFi og med roaming',
+          'VPN med norsk server gir norsk IP når sendingen er rettighetsblokkert',
+          'Nedlastede podkaster virker overalt, helt uten nett',
+        ]}
+        cons={[
+          'Musikk- og sportsendinger kan være blokkert utenfor Norge',
+          'NRK blokkerer kjente VPN-adresser – ingen garanti for tilgang',
+          'Å omgå geoblokkering kan stride mot NRKs bruksvilkår',
+          'Gratis VPN-er har sjelden norske servere som virker over tid',
+        ]}
+      />
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår ærlige konklusjon</h2>
+      <p>For de fleste nordmenn i utlandet er NRK radio allerede tilgjengelig: åpne appen og hør. Først når kanalen du savner er rettighetsblokkert, er en VPN med norske servere verdt det – og da får du samtidig NRK TV, tryggere hotell-WiFi og norsk IP til andre tjenester, som i <a class="text-brand-600 hover:underline" href="/no/se-norsk-jule-tv-i-utlandet/">se norsk jule-TV i utlandet</a>. Sammenlign alternativene i <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-stromming/">beste VPN for strømming</a> før du velger.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Trenger du norsk IP på reisen?</p>
+        <p class="text-sm text-slate-600 mb-4">For servere i Norge og mange andre land er <a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> vårt førstevalg totalt (vår vurdering), veiledende fra ca. 29 kr/mnd i kampanje (pris sjekket 21. desember 2026) – fornyelsesprisen er høyere, og ingen leverandør kan garantere tilgang til geoblokkert innhold. 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="nordvpn" label="Sjekk NordVPN" sub="Servere i Norge og verden · fra ca. 29 kr/mnd" />
+      </div>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
