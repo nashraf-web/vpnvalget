@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import ProsCons from '../../components/ProsCons.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/gratis-vpn-utvidelser-spionerer/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Gratis VPN-utvidelser som spionerer', url }];
+const title = 'Gratis VPN-utvidelser som spionerer: sjekk nettleseren din nå (2026)';
+const description = 'En gratis VPN-utvidelse er anklaget for å ha høstet AI-samtaler, og 737 falske Chrome-utvidelser etterlignet kjente VPN-merker i 2026. Slik sjekker og rydder du i nettleseren din.';
+const faqs = [
+  {
+    question: 'Hvilke gratis VPN-utvidelser er anklaget for å spionere på AI-samtaler?',
+    answer: 'Et gruppesøksmål innlevert 2. desember 2026 i California (Rapoport v. Urban Cyber Security Inc.) anklager utvidelsene Urban VPN Proxy, 1ClickVPN Proxy og Urban Browser Guard for å ha fanget opp samtaler med åtte AI-tjenester – blant annet ChatGPT, Claude, Gemini og Copilot – og delt dem med en datamegler. Dette er påstander i et søksmål, ikke en dom: ingen domstol har avgjort saken, og selskapet er ikke funnet ansvarlig. Uavhengig av søksmålet fant sikkerhetsfirmaet Koi Security i desember 2025 kode i utvidelsene som injiserte skript på AI-chat-sider, også når VPN-en var slått av.',
+  },
+  {
+    question: 'Hvordan sjekker jeg hvilke utvidelser jeg har i Chrome?',
+    answer: 'Skriv chrome://extensions i adressefeltet og trykk Enter. Du får en liste over alle installerte utvidelser. Fjern alt du ikke kjenner igjen, alt du ikke bruker, og spesielt gratis VPN- eller proxy-utvidelser fra ukjente utgivere. I Microsoft Edge bruker du edge://extensions, og i Firefox about:addons. Sjekk også at nettleserens proxy-innstillinger er tilbake til standard etter at du har fjernet en mistenkelig utvidelse.',
+  },
+  {
+    question: 'Er en VPN-utvidelse det samme som en ekte VPN?',
+    answer: 'Nei. De fleste «VPN-utvidelser» er egentlig proxyer: de sender bare nettlesertrafikken din gjennom en server, ofte uten den sterke krypteringen en ekte VPN-app bruker, og resten av enheten – apper, e-postklient, spill – er helt ubeskyttet. En ekte VPN-app krypterer all trafikk fra hele enheten. Det er også derfor en utvidelse kan lese innholdet på nettsider du besøker: den lever inne i nettleseren, med tilgang til sidene dine.',
+  },
+  {
+    question: 'Hvordan vet jeg om en VPN-utvidelse er ekte eller falsk?',
+    answer: 'Sjekk utgiveren, ikke bare navnet og logoen. I august 2026 avdekket sikkerhetsfirmaet Socket 737 gratis VPN- og proxy-utvidelser i Chrome Web Store, der 274 etterlignet 66 kjente merker som NordVPN, Proton VPN og Surfshark. Den tryggeste metoden er å aldri søke deg fram i nettbutikken: gå til leverandørens offisielle nettside og bruk nedlastingslenken derfra, og kontroller at utgiveren i butikken faktisk er selskapet bak merket (for eksempel «Proton AG» for Proton VPN).',
+  },
+  {
+    question: 'Hva bør jeg gjøre hvis jeg har hatt Urban VPN eller en ukjent gratis VPN-utvidelse?',
+    answer: 'Fjern utvidelsen umiddelbart, og start nettleseren på nytt. Har du skrevet passord, kortdetaljer eller annen sensitiv informasjon i AI-samtaler eller på nettsider mens utvidelsen var installert, bør du bytte de viktigste passordene og slå på tofaktorautentisering der det er mulig. Dette er et føre-var-råd: påstandene i søksmålet er ikke bevist, men kostnaden ved å bytte passord er liten sammenlignet med risikoen.',
+  },
+  {
+    question: 'Finnes det gratis VPN-er som er trygge å bruke?',
+    answer: 'Ja, men listen er kort. Gratisnivåene til etablerte leverandører med en betalt tjeneste ved siden av – som Proton VPNs gratisplan – finansieres av betalende kunder, ikke av dataene dine. Felles for dem er at de har en ekte app, en publisert personvernerklæring og en forretningsmodell som ikke avhenger av å selge trafikk. Vår vurdering er at en gratis nettleserutvidelse fra et ukjent selskap aldri er verdt risikoen. Se sammenligningen vår av gratis mot betalt VPN for detaljene.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-22', dateModified: '2026-12-22', image: `${site.url}/og-nettleser.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-nettleser.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-nettleser.webp" alt="Person foran flere skjermer med data og kode – gratis VPN-utvidelser som spionerer i nettleseren din" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+    <figcaption class="text-xs text-slate-500 mt-2">Foto: Tima Miroshnichenko via Pexels (foto-ID 5380594).</figcaption>
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Gratis VPN-utvidelser som spionerer: sjekk nettleseren din nå</h1>
+
+    <DirectAnswer>
+      <p><strong>Kort svar: Ja, noen gratis VPN-utvidelser har blitt tatt i å overvåke brukerne sine – og i desember 2026 ble en av de mest nedlastede saksøkt for det.</strong></p>
+      <p class="mt-2">Et gruppesøksmål innlevert 2. desember 2026 anklager Urban VPN Proxy, 1ClickVPN Proxy og Urban Browser Guard for å ha høstet hele samtaler med ChatGPT, Claude, Gemini og fem andre AI-tjenester og delt dem med en datamegler. Påstandene er ikke bevist i retten. Men i august 2026 avdekket sikkerhetsforskere i tillegg 737 falske VPN-utvidelser i Chrome Web Store, der 274 etterlignet kjente merker som NordVPN og Proton VPN. Konklusjonen er enkel: en gratis utvidelse fra en ukjent utgiver er ikke personvern – den er en risiko. Slik sjekker du din egen nettleser på to minutter.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <p>En VPN skal gjøre deg vanskeligere å overvåke. De to sakene i denne artikkelen viser det motsatte: gratis nettleserutvidelser som markedsføres som personvernverktøy, men som ifølge forskere og et søksmål har brukt posisjonen sin inne i nettleseren til å se mer av livet ditt enn noen internettleverandør noen gang kunne. Her er hva som faktisk er dokumentert, hva som bare er påstander, og hva du bør gjøre i dag.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Saken mot Urban VPN: anklaget for å høste AI-samtaler</h2>
+      <p><strong>2. desember 2026</strong> ble det innlevert et forslag til gruppesøksmål i føderal domstol i California: <em>Rapoport v. Urban Cyber Security Inc.</em> Søksmålet hevder at de gratis utvidelsene <strong>Urban VPN Proxy</strong>, <strong>1ClickVPN Proxy</strong> og <strong>Urban Browser Guard</strong> i hemmelighet fanget opp det brukerne skrev til åtte AI-tjenester – ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity, DeepSeek, Grok og Meta AI – inkludert både spørsmålene og svarene, og sendte dem videre til det tilknyttede selskapet B.I Science (BiScience), som søksmålet beskriver som en datamegler. Urban VPN Proxy alene hadde ifølge omtalen rundt sju millioner brukere i Chrome.</p>
+      <p>Det er viktig å være presis her: <strong>dette er påstander fra én side i en rettssak.</strong> Ingen domstol har avgjort saken, ingen gruppe er godkjent, og selskapet er ikke funnet ansvarlig for noe. Det som derimot er uavhengig dokumentert, er den tekniske undersøkelsen som kom før søksmålet: i desember 2025 reverse-engineerte sikkerhetsfirmaet <strong>Koi Security</strong> utvidelsene og fant kode – innført i en oppdatering 9. juli 2025 – som injiserte skript på AI-chat-sider og fanget opp samtaler. Ifølge forskerne skjedde innsamlingen <strong>selv når VPN-bryteren var slått av</strong>, fordi den foregikk på nettlesernivå, ikke inne i VPN-tunnelen. Utvidelsene forsvant fra Chrome Web Store i desember 2025, men er siden kommet tilbake.</p>
+      <p>Ironien er vanskelig å overse: utvidelsen markedsførte en «AI Protection»-funksjon som skulle advare deg mot å dele personopplysninger med ChatGPT – mens den ifølge forskerne samtidig sendte hele samtalen til egne servere. Kilder: <a class="text-brand-600 hover:underline" href="https://adguard-vpn.com/en/blog/urban-vpn-ai-chats-data-broker-lawsuit.html" rel="noopener">AdGuard, desember 2026</a> og <a class="text-brand-600 hover:underline" href="https://topclassactions.com/lawsuit-settlements/lawsuit-news/urban-vpn-class-action-lawsuit-alleges-browser-extensions-secretly-captured-ai-chats/" rel="noopener">Top Class Actions, 9. desember 2026</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">737 falske VPN-utvidelser etterlignet kjente merker</h2>
+      <p>Urban VPN-saken handler om en ekte, populær utvidelse. Den andre saken handler om rene kopier. I <strong>august 2026</strong> avdekket sikkerhetsfirmaet <strong>Socket</strong> en kampanje med <strong>737 gratis VPN- og proxy-utvidelser</strong> i Chrome Web Store, publisert fra minst 40 utviklerkontoer, med til sammen 75 486 installasjoner. Av disse etterlignet <strong>274 utvidelser 66 kjente merker</strong> – blant annet NordVPN, Proton VPN, Surfshark, ExpressVPN og CyberGhost – med kopierte navn og logoer.</p>
+      <p>I stedet for en ekte VPN satte utvidelsene nettleserens proxy-innstillinger til å sende hele nettleserøkten gjennom SOCKS5-proxyer drevet av én enkelt operatør. Den som driver en slik proxy kan se hvilke nettsteder du besøker, IP-adressen din og all ukryptert HTTP-trafikk. Kampanjen rettet seg først og fremst mot russiskspråklige brukere, men utvidelsene lå i den samme globale butikken alle bruker – og da forskerne samlet inn data, var 516 av dem fortsatt aktive. Lærdommen gjelder alle: <strong>at noe ligger i Chrome Web Store, er ikke bevis for at det er ekte eller trygt.</strong> Les mer i gjennomgangen hos <a class="text-brand-600 hover:underline" href="https://www.safesurflab.com/guides/vpn-web-store/" rel="noopener">SafeSurfLab (oppdatert 15. desember 2026)</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor utvidelser er farligere enn apper</h2>
+      <p>En nettleserutvidelse lever <strong>inne i nettleseren</strong>. For å «beskytte» deg ber den om tillatelse til å lese og endre data på nettsidene du besøker – og med den tillatelsen kan den i prinsippet se alt du skriver, før krypteringen i det hele tatt begynner. Det er en helt annen posisjon enn en VPN-app, som bare ser kryptert trafikk passere. I tillegg er de fleste «VPN-utvidelser» egentlig bare <strong>proxyer</strong>: de dekker kun nettleseren, ofte uten sterk kryptering, mens resten av enheten er ubeskyttet. Vi forklarer forskjellen nærmere i <a class="text-brand-600 hover:underline" href="/no/nettlesere-med-gratis-vpn/">nettlesere med gratis VPN</a> og <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN vs betalt</a>.</p>
+      <p>Og så er det forretningsmodellen. Servere koster penger. En gratis tjeneste uten betalte kunder må tjene penger på noe annet – og det «annet» er som regel dataene dine, annonser eller begge deler. Det er kjernen i <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-er-du-bor-unnga/">gratis VPN-er du bør unngå</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik sjekker og rydder du i nettleseren – steg for steg</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Åpne utvidelseslisten:</strong> <code>chrome://extensions</code> i Chrome, <code>edge://extensions</code> i Edge eller <code>about:addons</code> i Firefox.</li>
+        <li><strong>Fjern alt ukjent og ubrukt.</strong> Spesielt gratis VPN-, proxy- og «AI-beskyttelse»-utvidelser du ikke husker å ha installert med vilje. Urban VPN Proxy, 1ClickVPN Proxy og Urban Browser Guard bør fjernes uansett – du trenger dem ikke.</li>
+        <li><strong>Sjekk utgiveren på det som blir igjen.</strong> En ekte NordVPN- eller Proton VPN-utvidelse oppgir selskapet bak merket som utgiver. Stemmer ikke navnet, er det en kopi – fjern den.</li>
+        <li><strong>Kontroller proxy-innstillingene.</strong> Etter fjerning: åpne nettleserens innstillinger, søk etter «proxy», og bekreft at den står på standard/system. Falske utvidelser kan etterlate en proxy som fortsatt sender trafikken din via fremmede servere.</li>
+        <li><strong>Bytt viktige passord ved tvil.</strong> Har du skrevet passord eller sensitiv informasjon i AI-samtaler mens en mistenkelig utvidelse var installert, bytt passordene og slå på tofaktorautentisering. Føre-var er billig.</li>
+        <li><strong>Installer aldri via søk i nettbutikken igjen.</strong> Gå til leverandørens offisielle nettside og bruk nedlastingslenken derfra. Det er den eneste måten å være sikker på at du får den ekte varen.</li>
+      </ol>
+
+      <ProsCons
+        pros={[
+          'En ekte VPN-app krypterer all trafikk fra hele enheten, ikke bare nettleseren',
+          'Etablerte leverandører finansieres av betalende kunder – ikke av dataene dine',
+          'No-logs-påstander kan etterprøves med uavhengige revisjoner (se hva no-logs betyr)',
+          'Offisielle nedlastingslenker fra leverandørens egen side unngår falske kopier',
+        ]}
+        cons={[
+          'Gratis utvidelser fra ukjente utgivere kan lese innholdet på sidene du besøker',
+          'Falske kopier av kjente merker slipper gjennom i Chrome Web Store',
+          'En proxy-utvidelse beskytter ikke apper og annet utenfor nettleseren',
+          '«Featured»-merker og høye installasjonstall er ingen garanti for ærlighet',
+        ]}
+      />
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering</h2>
+      <p>Vi har ikke testet disse utvidelsene selv, og vi påstår ikke at påstandene i søksmålet er bevist – det avgjør en domstol. Men mønsteret er dokumentert godt nok til å handle på: gratis VPN-utvidelser fra ukjente selskaper har gjentatte ganger vist seg å være det motsatte av personvern. Vår vurdering er at du bør slette alle slike utvidelser i dag, og enten bruke gratisnivået til en etablert leverandør eller en betalt VPN-app fra offisiell kilde. Les også <a class="text-brand-600 hover:underline" href="/no/hva-betyr-no-logs/">hva betyr no-logs?</a> før du velger – det er løftet som faktisk betyr noe.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Vil du ha ekte beskyttelse i stedet for en gratis utvidelse?</p>
+        <p class="text-sm text-slate-600 mb-4">En ekte VPN-app som <a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> (vår vurdering: førstevalg totalt) krypterer hele enheten, veiledende fra ca. 29 kr/mnd i kampanje – fornyelsesprisen er høyere. Last alltid ned fra leverandørens offisielle side. 30 dagers pengene-tilbake-garanti.</p>
+        <CtaButton brand="nordvpn" label="Sjekk NordVPN" sub="Ekte VPN-app · fra ca. 29 kr/mnd" />
+      </div>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
