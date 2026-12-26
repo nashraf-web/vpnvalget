@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/bankid-nekter-med-vpn/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'BankID nekter med VPN? Slik setter du opp split tunneling', url }];
+const title = 'BankID nekter med VPN? Slik setter du opp split tunneling (2026)';
+const description = 'BankID eller nettbanken nekter innlogging med VPN på? Løsningen er split tunneling: la BankID, Vipps og bankappen gå utenom tunnelen. Steg for steg for NordVPN og Surfshark – pluss iPhone-omveien.';
+const faqs = [
+  {
+    question: 'Hvorfor nekter BankID eller nettbanken når VPN-en er på?',
+    answer: 'Bankens sikkerhetsfilter ser ikke deg – det ser IP-adressen til VPN-serveren. Er serveren i utlandet, eller IP-adressen delt med mange andre brukere fra et datasenter, kan innloggingen se ut som et svindelforsøk og bli avvist eller møtt med ekstra kontroller. Det er som regel ingenting galt med kontoen eller BankID-en din; det er tilkoblingen banken reagerer på. Les bakgrunnen i artikkelen vår om VPN og BankID.',
+  },
+  {
+    question: 'Hva er split tunneling, og hvorfor løser det BankID-problemet?',
+    answer: 'Split tunneling (delt tunnelering) lar deg velge hvilke apper eller nettsteder som går gjennom VPN-en, og hvilke som bruker den vanlige internettforbindelsen din. Legger du BankID-appen, Vipps og bankappen på unntakslisten, ser banken den vanlige norske IP-adressen din og slipper deg inn – mens resten av trafikken fortsatt går kryptert gjennom VPN-en. Det er en permanent løsning: du slipper å skru VPN-en av og på hver gang du skal i nettbanken.',
+  },
+  {
+    question: 'Slik setter du opp split tunneling i NordVPN',
+    answer: 'På Android: Åpne NordVPN, gå til Profil og deretter Innstillinger, velg «Split tunneling» under VPN-tilkobling, skru funksjonen på og velg appene som skal unntas – BankID, Vipps og bankappen din. På Windows: Åpne Innstillinger i NordVPN-appen, velg «Split tunneling», skru den på, trykk «Legg til apper» og velg nettleseren eller programmene du bruker til nettbank. Koble fra og til VPN-en igjen etter endringen, og test innloggingen. NordVPN tilbyr ikke app-basert split tunneling på iPhone eller Mac – der må du bruke omveiene lenger ned i artikkelen.',
+  },
+  {
+    question: 'Slik setter du opp Bypasser i Surfshark',
+    answer: 'Hos Surfshark heter funksjonen Bypasser. Gå til Innstillinger, deretter VPN-innstillinger og Bypasser. Velg «Bypass VPN» (unntak-modus, ikke «Route via VPN»), og legg til BankID, Vipps og bankappen under apper – eller bankens nettadresse under nettsteder/IP-adresser på PC. Bypasser finnes på Windows, Android og macOS, og på iPhone kan du unta nettsteder (ikke apper). Koble til VPN-en på nytt etter at du har lagret listen, og test.',
+  },
+  {
+    question: 'Jeg har iPhone – hvorfor finner jeg ikke split tunneling?',
+    answer: 'iOS tillater ikke at en VPN-app styrer nettverkstrafikken til andre apper, så app-basert split tunneling finnes ikke på iPhone uansett leverandør. Tre omveier fungerer: 1) Koble til en norsk VPN-server før du logger inn – det er ofte nok. 2) Sett VPN-en på pause mens du bruker nettbanken, og skru den på igjen etterpå. 3) Bruker du Surfshark, kan du unta bankens nettsted i Bypasser og bruke nettbanken i nettleseren. BankID-appen selv kan ikke unntas på iPhone.',
+  },
+  {
+    question: 'Er det trygt å la bankappen gå utenom VPN-en?',
+    answer: 'Ja, for de fleste er dette et fornuftig kompromiss. Trafikken mellom bankappen og banken er allerede kryptert med bankens egen kryptering (TLS), så VPN-en legger lite ekstra sikkerhet oppå selve bankøkten. Det du gir fra deg, er at internettleverandøren din kan se at du er tilkoblet banken (ikke hva du gjør der), og at banken ser din ekte IP-adresse – noe den uansett gjør når du logger inn uten VPN. Hold unntakslisten kort: bare BankID, Vipps og banken, ikke hele nettleseren på offentlig WiFi.',
+  },
+  {
+    question: 'Split tunneling er satt opp, men BankID nekter fortsatt – hva nå?',
+    answer: 'Sjekk fire ting: 1) Koble VPN-en fra og til igjen – nye regler gjelder først etter ny tilkobling. 2) Lukk BankID- og bankappen helt og åpne dem på nytt; apper kan holde på den gamle tilkoblingen. 3) Se etter kill switch-konflikter: Android-innstillingen «Blokker tilkoblinger uten VPN» og enkelte kill switch-moduser kan stoppe unntatte apper. 4) Prøv en norsk server i tillegg, eller skru VPN-en helt av én gang for å bekrefte at det faktisk er VPN-en som er problemet – og ikke for eksempel utløpt BankID eller feil passord.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-26', dateModified: '2026-12-26' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Hender som bruker en VPN-app på smarttelefonen – BankID nekter med VPN? Slik setter du opp split tunneling i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">BankID nekter med VPN? Slik setter du opp split tunneling</h1>
+
+    <DirectAnswer>
+      <p><strong>Løsningen er split tunneling: la BankID, Vipps og bankappen gå utenom VPN-tunnelen, mens resten av trafikken forblir kryptert.</strong></p>
+      <p class="mt-2">Banker avviser ofte innlogginger fra <strong>utenlandske eller delte VPN-IP-adresser</strong>, fordi de ligner på svindelforsøk. Med <strong>split tunneling</strong> (hos Surfshark kalt <strong>Bypasser</strong>) ser banken din vanlige norske IP-adresse og slipper deg inn – permanent, uten at du må skru VPN-en av og på. Det fungerer på Android og Windows hos både NordVPN og Surfshark. På iPhone finnes ikke app-basert split tunneling; der er norsk server eller en kort VPN-pause omveien. Steg for steg under.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor banken sier nei</h2>
+      <p>Scenarioet er velkjent for mange nordmenn: VPN-en står på, du åpner nettbanken eller skal bekrefte med BankID – og innloggingen feiler, fryser eller ber om ekstra kontroller igjen og igjen. Kontoen er det ingenting galt med. Det er tilkoblingen bankens sikkerhetsfilter reagerer på.</p>
+      <p>Filteret ser nemlig ikke deg, det ser IP-adressen til VPN-serveren. Tre ting utløser avvisning: serveren står i <strong>utlandet</strong> mens du normalt logger inn fra Norge, IP-adressen er <strong>delt med mange andre brukere</strong> og tilhører et datasenter i stedet for en vanlig internettleverandør, eller signalene spriker – for eksempel norsk tidssone og språk kombinert med en IP-adresse fra et annet land. For banken ligner det mønsteret på kontokapring, og da er det tryggere å nekte. Bakgrunnen forklarer vi nærmere i <a class="text-brand-600 hover:underline" href="/no/vpn-og-bankid/">VPN og BankID</a> og <a class="text-brand-600 hover:underline" href="/no/vpn-og-vipps/">VPN og Vipps</a>.</p>
+      <p>Den enkleste testen først: Koble til en <strong>norsk VPN-server</strong> og prøv igjen. For mange er det nok. Nekter banken fortsatt – noen banker blokkerer kjente VPN-adresser uansett land – er split tunneling den varige løsningen.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva split tunneling gjør</h2>
+      <p><strong>Split tunneling</strong> (delt tunnelering) deler trafikken din i to: Appene og nettstedene du velger, går gjennom VPN-en som vanlig, mens unntakene bruker den vanlige internettforbindelsen din direkte. Legger du BankID, Vipps og bankappen på unntakslisten, ser banken den ekte norske IP-adressen din og behandler innloggingen som helt normal – samtidig som nettleseren, strømmingen og resten fortsatt er kryptert. Hele forklaringen finner du i <a class="text-brand-600 hover:underline" href="/no/hva-er-split-tunneling/">Hva er split tunneling?</a> – her går vi rett på oppsettet.</p>
+      <p>Én viktig detalj før du begynner: Velg riktig modus. Du vil ha <strong>unntak-modus</strong> – «alt gjennom VPN, unntatt disse appene». Den motsatte modusen («bare disse appene gjennom VPN», hos Surfshark kalt «Route via VPN») lar alt annet gå ukryptert, og det er sjelden det du ønsker.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik gjør du det i NordVPN</h2>
+      <p><strong>Android:</strong></p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Åpne NordVPN og gå til <strong>Profil → Innstillinger</strong>.</li>
+        <li>Velg <strong>«Split tunneling»</strong> under VPN-tilkobling og skru funksjonen på.</li>
+        <li>Velg appene som skal unntas: <strong>BankID, Vipps og bankappen din</strong>.</li>
+        <li>Koble fra og til VPN-en igjen, og test innloggingen i nettbanken.</li>
+      </ul>
+      <p><strong>Windows:</strong></p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Åpne <strong>Innstillinger</strong> i NordVPN-appen og velg <strong>«Split tunneling»</strong>.</li>
+        <li>Skru funksjonen på, trykk <strong>«Legg til apper»</strong> og velg nettleseren du bruker til nettbank (eller bankprogrammet, hvis du har et).</li>
+        <li>Koble til på nytt og test.</li>
+      </ul>
+      <p>Merk deg begrensningen: NordVPN tilbyr ikke app-basert split tunneling på <strong>iPhone eller Mac</strong>. På Mac kan nettleserutvidelsen unta enkeltnettsteder, og på iPhone gjelder omveiene lenger ned.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">NordVPN – split tunneling på Android og Windows</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> – uavhengig revidert no-logs-policy og servere i Norge, så du kan kombinere norsk server med unntak for bankappene. Veiledende fra 29 kr/mnd, 30 dagers pengene-tilbake-garanti. Priser er veiledende «fra»-priser og kan endre seg – sjekk alltid leverandørens side.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik gjør du det i Surfshark (Bypasser)</h2>
+      <p>Hos Surfshark heter funksjonen <strong>Bypasser</strong>, og den finnes på Windows, Android og macOS – på iPhone kan du unta nettsteder, men ikke apper:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Gå til <strong>Innstillinger → VPN-innstillinger → Bypasser</strong>.</li>
+        <li>Velg <strong>«Bypass VPN»</strong> – unntak-modusen, ikke «Route via VPN».</li>
+        <li>Legg til <strong>BankID, Vipps og bankappen</strong> under apper. På PC kan du i stedet (eller i tillegg) legge til bankens nettadresse under nettsteder/IP-adresser, så slipper du å unta hele nettleseren.</li>
+        <li>Koble til VPN-en på nytt etter at listen er lagret, og test innloggingen.</li>
+      </ul>
+      <p>Den nettstedsbaserte varianten er faktisk den ryddigste på PC: Bare bankens domene går utenom, mens alt annet i samme nettleser fortsatt er kryptert. Samme prinsipp gjelder for andre norske tjenester som misliker VPN – for eksempel enkelte offentlige tjenester du logger inn på med BankID.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">iPhone: tre omveier som fungerer</h2>
+      <p>iOS lar ikke en VPN-app styre trafikken til andre apper, så app-basert split tunneling finnes ikke på iPhone – uansett leverandør. Det er en Apple-begrensning, ikke en mangel hos VPN-selskapet. Omveiene, i rekkefølge:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Norsk server først.</strong> Koble til en server i Norge før du logger inn. For de fleste banker er det nok.</li>
+        <li><strong>Kort pause.</strong> Sett VPN-en på pause mens du er i nettbanken, og skru den på igjen etterpå. Bankøkten er uansett kryptert av banken selv.</li>
+        <li><strong>Nettsted-unntak.</strong> Med Surfshark kan du unta bankens nettsted i Bypasser og bruke nettbanken i nettleseren i stedet for appen.</li>
+      </ul>
+      <p>Flere iPhone-spesifikke råd finner du i <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-iphone/">Beste VPN for iPhone</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Er det trygt å unta bankappen?</h2>
+      <p>Ja – dette er et av de få unntakene som er lette å forsvare. Trafikken mellom bankappen og banken er allerede kryptert med bankens egen kryptering, så VPN-en tilfører lite ekstra sikkerhet til selve bankøkten. Det du gir fra deg, er at internettleverandøren kan se <em>at</em> du er tilkoblet banken (ikke hva du gjør der), og at banken ser din ekte IP-adresse – akkurat som ved innlogging uten VPN.</p>
+      <p>To forbehold: Hold unntakslisten <strong>kort</strong> – BankID, Vipps og banken, ikke hele nettleseren når du sitter på <a class="text-brand-600 hover:underline" href="/no/er-offentlig-wifi-trygt/">offentlig WiFi</a>. Og husk at unntatte apper ikke er beskyttet av kill switch-en: Faller VPN-en ut, fortsetter de som før. Det er hele poenget her, men det er verdt å vite. Alternativet for den som vil ha alt gjennom tunnelen, er en <a class="text-brand-600 hover:underline" href="/no/er-dedikert-ip-verdt-det/">dedikert IP-adresse</a> – den koster ekstra og er sjelden nødvendig bare for nettbank.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Fortsatt nekt? Sjekk dette</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Koble til på nytt.</strong> Nye split tunneling-regler gjelder først etter ny VPN-tilkobling.</li>
+        <li><strong>Start appene på nytt.</strong> Lukk BankID og bankappen helt; de kan holde på den gamle tilkoblingen.</li>
+        <li><strong>Kill switch-konflikt.</strong> Android-innstillingen «Blokker tilkoblinger uten VPN» og enkelte kill switch-moduser kan stoppe unntatte apper fra å nå nett i det hele tatt.</li>
+        <li><strong>Bekreft årsaken.</strong> Skru VPN-en helt av én gang. Feiler innloggingen fortsatt, er problemet et annet – utløpt BankID, feil passord eller driftsproblemer hos banken. Se også <a class="text-brand-600 hover:underline" href="/no/vpn-fungerer-ikke/">VPN fungerer ikke?</a> for generell feilsøking.</li>
+      </ul>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Surfshark – Bypasser også på Mac og iPhone-nettsteder</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/surfshark/">Surfshark</a> – ubegrenset antall enheter på ett abonnement og revidert no-logs. Veiledende fra 20 kr/mnd, 30 dagers pengene-tilbake-garanti. Priser er veiledende «fra»-priser.</p>
+        <CtaButton brand="surfshark" label="Prøv Surfshark" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Konklusjon</h2>
+      <p><strong>Vår vurdering:</strong> At BankID nekter med VPN på, er ikke et tegn på at noe er galt med kontoen din – det er bankens svindelfilter som reagerer på en delt eller utenlandsk IP-adresse. Split tunneling er den riktige, varige løsningen: BankID, Vipps og bankappen går direkte, alt annet forblir kryptert, og du slipper den daglige av/på-dansen. På Android og Windows tar oppsettet to minutter hos både NordVPN og Surfshark; på iPhone er norsk server eller en kort pause svaret. Sett det opp én gang, test én innlogging, og glem hele problemet.</p>
+      <p>Kilder: NordVPNs og Surfsharks egne veiledninger for split tunneling/Bypasser (kontrollert desember 2026). Menyplasseringer kan endre seg med appoppdateringer. Vi har ikke selv testet oppsettet mot enkeltbanker, og banker kan endre filtrene sine uten varsel.</p>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
