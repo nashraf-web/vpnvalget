@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/er-surfshark-trygt/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Er Surfshark trygt etter sikkerhetshendelsen i 2026?', url }];
+const title = 'Er Surfshark trygt etter sikkerhetshendelsen i 2026?';
+const description = 'Er Surfshark trygt etter innbruddet i september 2026? Vi går gjennom hendelsesrapporten, KPMG-revisjonen i november og hva no-logs-revisjoner faktisk beviser – og ikke beviser.';
+const faqs = [
+  {
+    question: 'Er Surfshark trygt å bruke etter hendelsen i september 2026?',
+    answer: 'Vår vurdering er ja, for vanlig personvernbruk – med ett forbehold. Innbruddet rammet en intern testserver, ikke VPN-serverne, og Surfshark opplyser at ingen brukerdata eller VPN-trafikk ble berørt. To måneder senere bekreftet KPMG no-logs-kontrollene. Forbeholdet er at den bredere infrastrukturrevisjonen Surfshark lovet etter hendelsen, ennå ikke er publisert, så den delen av bildet bygger fortsatt på selskapets egen rapport.',
+  },
+  {
+    question: 'Hva skjedde egentlig i september 2026?',
+    answer: 'En intern testserver hos Surfshark var feilkonfigurert og tilgjengelig fra internett. En ukjent tredjepart fikk tilgang til internt ingeniørmateriale og enkelte byggrelaterte legitimasjoner i kodehistorikken, samt en isolert proxy-server. Surfshark oppdaget mistenkelig aktivitet 31. august 2026, bekreftet og stengte hendelsen 2. september, og publiserte rapporten 9. september. Ifølge selskapet inneholdt testserveren aldri personopplysninger, og proxyen hadde ingen tilgang til brukeridentiteter, IP-adresser, krypteringsnøkler eller nettlesertrafikk.',
+  },
+  {
+    question: 'Ble brukerdata eller nettleserhistorikk lekket?',
+    answer: 'Nei, ifølge Surfsharks egen hendelsesrapport: Ingen brukerdata og ingen VPN-tjenester ble berørt, og appene og nettleserutvidelsene på enhetene dine ble ikke endret. Det er viktig å være presis her – dette er selskapets egen konklusjon etter intern etterforskning, ikke en uavhengig bekreftelse. Den lovede uavhengige infrastrukturrevisjonen er den som kan bekrefte det utenfra.',
+  },
+  {
+    question: 'Hva beviste KPMG-revisjonen i november 2026?',
+    answer: 'KPMG undersøkte kontrollene bak Surfsharks no-logs-policy slik de sto 30. oktober 2026, og avga en revisjonsrapport (ISAE 3000) 9. november 2026. Den bekrefter at VPN-serverne ikke lagrer logger over nettlesing, trafikkdestinasjoner eller tilkoblinger etter innlogging, og at midlertidige innloggingsdata slettes innen en fastsatt frist. Det var Surfsharks tredje no-logs-revisjon, etter Deloitte i 2023 og 2025. En slik revisjon er et øyeblikksbilde av kontrollene på undersøkelsestidspunktet – ikke kontinuerlig overvåking.',
+  },
+  {
+    question: 'Betyr no-logs at Surfshark lagrer absolutt ingenting?',
+    answer: 'Nei. Som alle VPN-leverandører lagrer Surfshark kontodata og betalingsinformasjon. Personvernerklæringen sier at serverne midlertidig holder på bruker-ID og/eller IP-adresse med tilkoblingstidspunkter, og at dette slettes automatisk innen 15 minutter etter at økten er avsluttet. Det no-logs betyr, er at selve nettleseraktiviteten din – hvilke sider du besøker og hva du gjør – ikke logges. Les mer i Hva betyr no-logs?',
+  },
+  {
+    question: 'Bør jeg bytte VPN på grunn av hendelsen?',
+    answer: 'Ikke nødvendigvis. Hendelsen var en reell feil – en testserver skal ikke være nåbar fra internett, og den første alarmen ble nedprioritert fordi den kom fra et testmiljø. Samtidig var reaksjonen rask, rapporten kom ni dager etter første tegn, og no-logs-kontrollene ble revidert på nytt to måneder senere. Vil du ha maksimal åpenhet, er det verdt å vite at revisjonsrapportene i hovedsak er tilgjengelige for kunder, ikke fritt publisert. Er det avgjørende for deg, finnes alternativer med åpnere rapporter – se sammenligningen vår.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-27', dateModified: '2026-12-27' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-nettleser.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-nettleser.webp" alt="Person foran flere skjermer med data og kode – er Surfshark trygt etter sikkerhetshendelsen i 2026?" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Er Surfshark trygt etter sikkerhetshendelsen i 2026?</h1>
+
+    <DirectAnswer>
+      <p><strong>Vår vurdering: Ja, Surfshark er fortsatt trygt for vanlig personvernbruk – men hendelsen i september 2026 er en reell ripe i lakken, og én lovet revisjon mangler fortsatt.</strong></p>
+      <p class="mt-2">Innbruddet rammet en <strong>intern testserver</strong> som var feilkonfigurert og nåbar fra internett – ikke VPN-serverne som håndterer trafikken din. Surfshark opplyser at <strong>ingen brukerdata ble berørt</strong>. I november 2026 bekreftet <strong>KPMG</strong> no-logs-kontrollene for tredje gang. Det som gjenstår, er den bredere <strong>uavhengige infrastrukturrevisjonen</strong> selskapet lovet etter hendelsen. Under går vi gjennom tidslinjen, hva revisjonene faktisk beviser, og hvor ærlighetsgrensen går.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva som skjedde i september 2026</h2>
+      <p>Den 9. september 2026 publiserte Surfshark en hendelsesrapport som mange VPN-selskaper aldri ville skrevet: En ukjent tredjepart hadde fått tilgang til en av selskapets interne testservere. Årsaken var menneskelig feil – serveren, som ingeniørteamet brukte til testing, var konfigurert slik at den kunne nås fra internett.</p>
+      <p>Tidslinjen fra rapporten er verdt å merke seg, fordi den sier noe om både svakheten og reaksjonen:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>31. august 2026:</strong> Overvåkingen flagget mistenkelig aktivitet. Alarmen kom fra et isolert testmiljø uten brukerdata, og ble først behandlet som lavere risiko.</li>
+        <li><strong>2. september 2026:</strong> Surfshark bekreftet innbruddet, tok sikkerhetskopi og koblet serveren fra nettet samme dag.</li>
+        <li><strong>5. september 2026:</strong> Videre utbedring fullført. Alle hemmeligheter som ble identifisert, ble rotert eller pensjonert som føre-var-tiltak.</li>
+        <li><strong>9. september 2026:</strong> Offentlig hendelsesrapport publisert – ni dager etter første tegn.</li>
+      </ul>
+      <p>Hva fikk inntrengeren se? Internt ingeniørmateriale lagret i ett av miljøene, og enkelte byggrelaterte legitimasjoner som tidvis hadde blitt lagret i kodehistorikken. I tillegg ble det gitt tilgang til en isolert proxy-server brukt til innholdsoptimalisering. Ifølge Surfshark hadde verken testserveren eller proxyen tilgang til brukeridentiteter, IP-adresser, krypteringsnøkler eller nettlesertrafikk, og legitimasjonene ga ikke tilgang til produksjonssystemene som betjener brukerne. Nøklene til systemer med sensitive data oppbevares separat i hvelv og ble ikke berørt.</p>
+      <p>Dette skillet er hele poenget: En <strong>testserver</strong> er et utviklingsmiljø, holdt atskilt fra produksjonen. Det er ikke det samme som at en VPN-server ble hacket, og det motbeviser ikke i seg selv no-logs-påstanden – det fantes ingen brukerlogger å stjele der, fordi testmiljøet etter design ikke lagrer eller behandler brukerdata.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Det som faktisk er kritikkverdig</h2>
+      <p>Ærlighet krever at vi også sier det ubehagelige. Tre ting fortjener kritikk:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Feilkonfigurasjonen i seg selv.</strong> En intern server skal ikke være nåbar fra internett. At det skjedde hos et selskap som selger sikkerhet, er en prosessfeil – ikke en katastrofe, men en feil.</li>
+        <li><strong>Den første alarmen ble nedprioritert.</strong> Fordi varselet kom fra et testmiljø, ble det først vurdert som lavere risiko. Det er forståelig, men det er også nøyaktig slik angrep får tid.</li>
+        <li><strong>Legitimasjoner i kodehistorikken.</strong> Byggrelaterte hemmeligheter skal ikke ligge i kodehistorikk, selv om de ikke ga tilgang til brukerdata. Surfshark roterte alt som ble funnet, men praksisen burde ikke ha eksistert.</li>
+      </ul>
+      <p>Mot dette står at selskapet oppdaget det selv, stengte det på to dager, og publiserte en detaljert rapport i stedet for å tie. I VPN-bransjen, der <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-er-du-bor-unnga/">gratis VPN-er</a> og <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-utvidelser-spionerer/">falske nettleserutvidelser</a> opererer i det skjulte, er åpen rapportering et reelt tillitssignal – ikke et bevis, men et signal.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">KPMG-revisjonen i november: hva den beviser</h2>
+      <p>To måneder etter hendelsen kom den tredje uavhengige kontrollen av Surfsharks no-logs-policy. KPMG undersøkte kontrollene slik de sto <strong>30. oktober 2026</strong> og avga rapporten <strong>9. november 2026</strong> etter ISAE 3000-standarden. Konklusjonen, i selskapets sammendrag: VPN-serverne lagrer ingen logger over nettlesing, trafikkdestinasjoner eller tilkoblinger etter innlogging, og midlertidige innloggingsdata slettes innen en fastsatt frist.</p>
+      <p>Rekkefølgen er interessant: Hendelsen var i september, KPMG-kontrollen i oktober–november. Revisjonen undersøkte altså loggingkontroller i VPN-tjenesten <em>etter</em> innbruddet – men den undersøkte logging, ikke innbruddet. Det er to forskjellige spørsmål:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>No-logs-revisjon</strong> (Deloitte 2023 og 2025, KPMG 2026): Lagrer tjenesten det den lover å ikke lagre?</li>
+        <li><strong>Sikkerhetstest / infrastrukturrevisjon</strong> (blant annet Cure53 tidligere): Kan en angriper komme seg inn?</li>
+      </ul>
+      <p>Surfshark lovet etter hendelsen en ny, uavhengig revisjon av den bredere infrastrukturen. Den er så langt ikke publisert. Inntil den foreligger, bygger «ingen brukerdata berørt» på selskapets egen etterforskning. Det er det viktigste forbeholdet i denne artikkelen, og vi oppdaterer den når revisjonen kommer. Hele revisjonslandskapet for 2026 har vi samlet i <a class="text-brand-600 hover:underline" href="/no/no-logs-revisjoner-2026/">No-logs-revisjoner 2026</a>, og begrepet forklarer vi i <a class="text-brand-600 hover:underline" href="/no/hva-betyr-no-logs/">Hva betyr no-logs?</a></p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Surfshark – revidert no-logs, ubegrenset antall enheter</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/surfshark/">Surfshark</a> – no-logs kontrollert av Deloitte (2023, 2025) og KPMG (2026), servere kun i minnet (RAM-only) og ubegrenset antall enheter på ett abonnement. Veiledende fra 20 kr/mnd, 30 dagers pengene-tilbake-garanti. Priser er veiledende «fra»-priser og kan endre seg – sjekk alltid leverandørens side.</p>
+        <CtaButton brand="surfshark" label="Prøv Surfshark" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva no-logs ikke betyr</h2>
+      <p>Mange leser «no-logs» som «lagrer absolutt ingenting», og blir skuffet. Slik er det ikke hos noen leverandør. Surfsharks personvernerklæring er faktisk uvanlig konkret: Serverne holder midlertidig på bruker-ID og/eller IP-adresse med tilkoblingstidspunkter, og sletter det automatisk <strong>innen 15 minutter</strong> etter at økten avsluttes. Konto- og betalingsdata lagres selvsagt så lenge du er kunde.</p>
+      <p>Det no-logs lover, er at <em>aktiviteten</em> din – hvilke nettsteder du besøker, hva du laster ned, hvor trafikken går – ikke logges. Det er den delen som betyr noe for personvern, og det er den delen KPMG kontrollerte. Vil du forstå forskjellen mellom hva VPN-en skjuler og ikke skjuler, les <a class="text-brand-600 hover:underline" href="/no/gjor-vpn-deg-anonym/">Gjør VPN deg anonym?</a> og <a class="text-brand-600 hover:underline" href="/no/kan-internettleverandoren-se-vpn/">Kan internettleverandøren se VPN?</a></p>
+      <p>En annen ærlighetsdetalj: Revisjonsrapportene er i hovedsak tilgjengelige for innloggede kunder, ikke fritt publisert for alle som vurderer å kjøpe. Du må med andre ord stole på selskapets sammendrag før du er kunde. Det er vanlig i bransjen, men det er en reell forskjell fra leverandører som publiserer rapportene åpent.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bør du bli eller bytte?</h2>
+      <p><strong>Vår vurdering:</strong> For de fleste norske brukere er det ingen grunn til å bytte VPN på grunn av september-hendelsen alene. Begrunnelsen i tre punkter: Innbruddet traff et testmiljø uten brukerdata, ikke tjenesten du bruker. Reaksjonen var rask og rapporten offentlig. Og no-logs-kontrollene ble revidert på nytt to måneder senere av KPMG – den tredje uavhengige kontrollen på fire år.</p>
+      <p>Bytt likevel hvis ett av disse punktene veier tyngst for deg: Du krever fritt publiserte revisjonsrapporter før kjøp. Du vil vente til den lovede infrastrukturrevisjonen er publisert før du stoler på konklusjonen. Eller du rett og slett har mistet tilliten – tillit er hele produktet en VPN selger, og den er din å gi. Alternativene med revidert no-logs finner du i <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-personvern/">Beste VPN for personvern</a> og i den fulle <a class="text-brand-600 hover:underline" href="/no/anmeldelser/surfshark/">Surfshark-anmeldelsen vår</a>.</p>
+      <p>Uansett leverandør: En VPN beskytter forbindelsen din, ikke hele livet ditt på nett. Den hjelper ikke mot <a class="text-brand-600 hover:underline" href="/no/sim-svindel-og-falske-vipps-sms/">SIM-svindel og falske Vipps-SMS</a>, og den gjør deg ikke anonym alene. Trygghet er summen av flere lag – VPN er ett av dem.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Konklusjon</h2>
+      <p><strong>Vår vurdering:</strong> Surfshark er fortsatt et trygt valg for vanlig personvernbruk i Norge. September-hendelsen var en prosessfeil i et testmiljø, håndtert raskt og rapportert åpent, og KPMG bekreftet no-logs-kontrollene i november 2026. Det ærlige forbeholdet er at den lovede uavhengige infrastrukturrevisjonen ennå ikke er publisert – så den siste bekreftelsen mangler. Vi følger den og oppdaterer artikkelen når den kommer.</p>
+      <p>Kilder: Surfsharks hendelsesrapport «Security update: September 2026 incident report» (surfshark.com, publisert 9. september 2026) og selskapets oppsummering av KPMG-revisjonen (rapport 9. november 2026, kontroller per 30. oktober 2026), kontrollert desember 2026. Vi har ikke selv testet Surfsharks infrastruktur; vurderingen bygger på publiserte rapporter og revisjonssammendrag.</p>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
