@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/netflix-husstand-og-vpn/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Netflix-husstand og VPN', url }];
+const title = 'Netflix-husstand og VPN: hytte, studentbolig og delt konto';
+const description = 'Kan VPN gjøre to hjem til én Netflix-husstand? Nei – Netflix bruker enhets-ID og aktivitet, ikke bare IP. Slik fungerer hytte, reise og ekstra medlem.';
+const faqs = [
+  {
+    question: 'Kan en VPN omgå Netflix-husstanden?',
+    answer: 'Nei, ikke på noen pålitelig eller tillatt måte. Netflix avgjør husstanden med flere signaler enn IP-adressen alene – blant annet enhets-ID-er og kontoaktivitet. En VPN endrer bare IP-adressen enheten ser ut til å ha, og en delt VPN-serveradresse ligner ikke på hjemmenettverket ditt. I tillegg sier Netflix sine vilkår at kontoen ikke skal deles med personer utenfor husstanden uten et betalt ekstra medlem. En VPN er et personvern- og reiseverktøy, ikke en måte å gjøre to hjem til ett.',
+  },
+  {
+    question: 'Hvordan vet Netflix hvem som er i husstanden min?',
+    answer: 'Netflix definerer husstanden som enhetene som er koblet til internett på hovedadressen der du ser Netflix. Selskapet oppgir at det bruker IP-adresser, enhets-ID-er og kontoaktivitet for å knytte enheter til husstanden, og at det ikke samler inn GPS-data for å fastslå nøyaktig posisjon. TV-en på hjemmenettverket fungerer som et anker: Telefoner og PC-er som også kobler seg til hjemme, behandles mer fleksibelt enn en TV som står permanent på en annen adresse.',
+  },
+  {
+    question: 'Hva gjør jeg på hytta eller på ferie?',
+    answer: 'Du kan se Netflix som vanlig på telefon, nettbrett og PC når du er borte, og du kan logge inn på en TV på hotell eller hytte. Får du en husstandsmelding på TV-en, velger du alternativet for reise («Jeg er på reise» / «Se midlertidig») og bekrefter med en engangskode som sendes til kontoeieren – koden utløper etter 15 minutter. Har du et andre hjem du bruker jevnlig, anbefaler Netflix at du åpner Netflix på hjemmenettverket minst én gang i måneden og spiller av noe i noen sekunder, og gjør det samme når du kommer til det andre stedet. Husk å logge ut av hotell- og utleie-TV-er etterpå.',
+  },
+  {
+    question: 'Barnet mitt har flyttet i studentbolig. Hva er reglene?',
+    answer: 'En student som bor på en annen adresse regnes som utenfor husstanden, selv om dere er familie. De tillatte alternativene er et betalt ekstra medlem på din konto – i Norge oppgitt til 49 kroner i måneden, kun på Standard og Premium – eller et eget abonnement. Det ekstra medlemmet får egen innlogging og én profil, og må befinne seg i samme land som kontoeieren registrerte seg i. En midlertidig reisekode er ment for korte opphold, ikke for en permanent TV i studentboligen.',
+  },
+  {
+    question: 'Hva koster Netflix i Norge nå?',
+    answer: 'Etter prisøkningen i mai 2026 er de norske planene oppgitt til Basis 119 kroner, Standard 149 kroner og Premium 219 kroner i måneden, med henholdsvis én, to og fire samtidige skjermer. Ekstra medlem koster 49 kroner i måneden og er bare tilgjengelig på Standard og Premium – ikke på Basis. Priser er veiledende og kan endre seg; sjekk alltid netflix.com for gjeldende pris før du kjøper eller endrer plan.',
+  },
+  {
+    question: 'Hva kan en VPN faktisk hjelpe med på Netflix?',
+    answer: 'En VPN kan beskytte tilkoblingen din på offentlig wifi på hotell, flyplass og kafé, og den kan endre hvilken regions katalog du ser når du reiser – noe mange bruker for å få tilgang til innhold de allerede betaler for hjemmefra. Merk at Netflix sine vilkår begrenser bruk til landet der kontoen er registrert og land der tjenesten tilbys, og at katalogen, undertekster og nedlastinger kan variere i utlandet. Det en VPN ikke gjør, er å oppheve husstandsreglene eller gjøre deling mellom to hjem tillatt.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-28', dateModified: '2026-12-28' }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-streaming.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-streaming.webp" alt="Person strømmer innhold på TV med VPN-app på smarttelefonen – Netflix-husstand og VPN: hytte, studentbolig og delt konto" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Netflix-husstand og VPN: hytte, studentbolig og delt konto</h1>
+
+    <DirectAnswer>
+      <p><strong>Nei – en VPN kan ikke gjøre to hjem til én Netflix-husstand.</strong> Netflix bruker ikke bare IP-adressen din; selskapet oppgir at det også bruker enhets-ID-er og kontoaktivitet, og vilkårene forbyr deling utenfor husstanden uten et betalt ekstra medlem.</p>
+      <p class="mt-2">Det som faktisk fungerer: <strong>reise</strong> med engangskode på hytte og hotell, <strong>ekstra medlem for 49 kr/mnd</strong> (kun Standard og Premium) til studentboligen eller foreldrene, eller et eget abonnement. En VPN er fortsatt nyttig på offentlig wifi og for regionkatalog på reise – bare ikke som husstands-triks.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva «Netflix-husstand» egentlig betyr</h2>
+      <p>En Netflix-husstand er samlingen av enheter som er koblet til internett på hovedadressen der du ser Netflix. Alle som bor der, kan bruke kontoen innenfor planens antall samtidige skjermer – i Norge én på Basis (119 kr/mnd), to på Standard (149 kr/mnd) og fire på Premium (219 kr/mnd), etter prisøkningen i mai 2026. Profiler er for personer i samme hjem, ikke for adresser.</p>
+      <p>Det avgjørende er hvordan Netflix gjenkjenner husstanden. Selskapet oppgir at det bruker <strong>IP-adresser, enhets-ID-er og kontoaktivitet</strong>, og at det <strong>ikke samler inn GPS-data</strong> for å fastslå nøyaktig posisjon. TV-en på hjemmenettverket er ankeret: Enheter som logger inn på samme internettforbindelse som TV-en, knyttes til husstanden. Derfor oppfører en telefon som jevnlig er hjemme seg annerledes enn en TV som står fast montert i et annet hjem – den siste er akkurat det regelen er laget for å fange opp.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor VPN ikke løser husstanden</h2>
+      <p>Tanken er forståelig: Hvis husstanden bare var en IP-adresse, kunne en VPN fått studentboligen til å «se ut» som hjemme. Men det er tre problemer med den logikken.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Flere signaler enn IP.</strong> Enhets-ID og bruksmønster følger enheten uansett hvilken VPN-server den går gjennom. Å endre IP-adressen endrer bare ett av signalene Netflix oppgir å bruke.</li>
+        <li><strong>Delte serveradresser.</strong> En offentlig VPN-server deles av mange kunder og ligner ikke på hjemmenettverket ditt. I stedet for å se «hjemme» ut, ser trafikken ut som den kommer fra et datasenter – noe strømmingstjenester generelt er gode til å kjenne igjen, og som kan gi innloggings- eller avspillingsproblemer.</li>
+        <li><strong>Vilkårene.</strong> Netflix sine bruksvilkår sier at tjenesten er til personlig bruk og ikke skal deles med noen utenfor husstanden med mindre du har kjøpt et ekstra medlem, og at tilgangen kan begrenses ved brudd. Selv et triks som virket en uke, ville vært et vilkårsbrudd – ikke en løsning vi kan anbefale.</li>
+      </ul>
+      <p>Dette er den ærlige versjonen, og den gjelder også «smarte» ruteroppsett og gjentatt bytte av adresse: Det finnes ingen permanent, støttet måte å dele én konto gratis mellom to hjem på. Spørsmålet er derfor ikke hvilket triks som virker, men hvilken av de tillatte veiene som passer situasjonen din. Vil du forstå den juridiske siden bredere, har vi skrevet om det i <a class="text-brand-600 hover:underline" href="/no/er-det-lovlig-a-omga-geoblokkering-med-vpn/">Er det lovlig å omgå geoblokkering med VPN?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hytte, ferie og andre hjem: slik gjør du det riktig</h2>
+      <p>God nyhet først: Husstandsregelen er ikke laget for å hindre deg i å se Netflix borte fra hjemmet. Du kan bruke kontoen som vanlig på telefon, nettbrett og PC på reise, og logge inn på en TV på hotell, hytte eller leid bolig.</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Får du husstandsmelding på TV-en,</strong> velg reisealternativet («Jeg er på reise» eller «Se midlertidig») i stedet for å oppdatere husstanden. Netflix sender en engangskode til kontoeieren på e-post eller SMS; koden utløper etter 15 minutter.</li>
+        <li><strong>Bruker du et andre hjem jevnlig</strong> – hytta hver helg, for eksempel – anbefaler Netflix at du minst én gang i måneden kobler deg til hjemmenettverket, åpner Netflix på telefon eller PC og spiller av noe i noen sekunder. Gjør det samme når du ankommer det andre stedet.</li>
+        <li><strong>Logg alltid ut av hotell- og utleie-TV-er.</strong> En glemt innlogging på en TV på den andre siden av landet er en av de vanligste årsakene til husstandsfeil hjemme senere.</li>
+        <li><strong>Ikke oppdater husstanden på hytta.</strong> Å oppdatere husstanden flytter kontoens anerkjente hovedadresse. Gjør du det på feil nettverk, kan TV-en hjemme bli den som blir avvist neste gang.</li>
+      </ol>
+      <p>Reiser du utenlands, kan utvalg, lyd, undertekster og nedlastinger variere etter land, og innenfor EØS får du hjemlandets katalog i en begrenset periode. Det er en egen problemstilling fra husstanden – den forklarer vi i <a class="text-brand-600 hover:underline" href="/no/bytt-netflix-region/">Slik bytter du Netflix-region</a> og <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-netflix-norge/">Beste VPN for Netflix i Norge</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Studentbolig og foreldre: ekstra medlem eller egen konto</h2>
+      <p>Den vanligste norske situasjonen er ikke piratdeling – det er familien. Barnet flytter i studentbolig i en annen by, eller foreldrene har brukt kontoen din i årevis. Etter husstandsregelen er begge deler «utenfor husstanden», uansett hvor nær familie dere er. Da har du to tillatte valg:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Ekstra medlem:</strong> 49 kroner i måneden i Norge, kun på Standard (1 ekstra medlem) og Premium (opptil 2) – ikke på Basis. Det ekstra medlemmet får egen innlogging og én profil, kan se på én enhet om gangen, og må være i samme land som kontoeieren registrerte seg i. Du som kontoeier betaler for plassen, og en eksisterende profil kan overføres så historikk og «Min liste» følger med.</li>
+        <li><strong>Eget abonnement:</strong> Basis til 119 kroner i måneden er det billigste alternativet for én person som ser på én skjerm. For en student som uansett skal ha konto i flere år, er det ofte ryddigere enn å være avhengig av foreldrenes plan.</li>
+      </ul>
+      <p>Regnestykket er verdt å gjøre ærlig: Standard (149 kr) pluss ett ekstra medlem (49 kr) er 198 kroner i måneden for to hjem. Premium (219 kr) pluss to ekstra medlemmer er 317 kroner for tre hjem. Sammenlign det med to Basis-abonnement på til sammen 238 kroner før du bestemmer deg – riktig valg avhenger av hvor mange skjermer og hvilken bildekvalitet hvert hjem faktisk trenger. Alle priser er veiledende per desember 2026; bekreft alltid på netflix.com.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">VPN til reisen – ikke til husstanden</p>
+        <p class="text-sm text-slate-600 mb-4">En VPN beskytter tilkoblingen på hotell- og flyplass-wifi og kan endre regionkatalogen når du reiser. <a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> koster veiledende fra ca. 30 kr/mnd første periode, med 30 dagers pengene-tilbake-garanti. Priser er veiledende og kan endre seg – sjekk alltid leverandørens side, og husk at fornyelsesprisen er høyere.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager risikofritt" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva en VPN faktisk er god for her</h2>
+      <p>At VPN ikke omgår husstanden, betyr ikke at den er ubrukelig for strømming. Den har tre legitime bruksområder i denne sammenhengen: Den krypterer trafikken på offentlig wifi på hotell, flyplass og kafé, der du ellers er mest utsatt. Den kan endre hvilken lands katalog du ser når du reiser, innenfor de begrensningene Netflix sine vilkår setter. Og den skjuler strømmeaktiviteten din for internettleverandøren og lokale nettverksoperatører – noe vi forklarer nærmere i <a class="text-brand-600 hover:underline" href="/no/er-offentlig-wifi-trygt/">Er offentlig wifi trygt?</a> og <a class="text-brand-600 hover:underline" href="/no/vpn-for-reise/">VPN for reise</a>.</p>
+      <p>Det den ikke er, er en erstatning for et ekstra medlem. Selger noen deg en VPN med løfte om å «fikse Netflix-delingen», er det et løfte de ikke kan holde – og et tegn på at du bør lese resten av påstandene deres med samme skepsis.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Konklusjon</h2>
+      <p><strong>Vår vurdering:</strong> Netflix-husstanden er bygget på enhets-ID og aktivitet, ikke bare IP-adresse, så en VPN kan verken pålitelig eller lovlig gjøre to hjem til ett. Bruk reisekoden på hytte og hotell, ekstra medlem til 49 kr/mnd for studentboligen eller foreldrene, og VPN-en til det den faktisk er god for: trygg tilkobling og regionkatalog på reise. Det er billigere enn å miste kontoen – og det virker hver gang, ikke bare til neste kontroll.</p>
+      <p>Kilder: Netflix sine egne hjelpesider om husstand, ekstra medlemmer og reise, norske prisopplysninger oppdatert desember 2026 (Basis 119 kr, Standard 149 kr, Premium 219 kr, ekstra medlem 49 kr), og uavhengige gjennomganger av husstandsreglene datert desember 2026. Netflix endrer regler og priser jevnlig – sjekk alltid netflix.com for gjeldende vilkår.</p>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
