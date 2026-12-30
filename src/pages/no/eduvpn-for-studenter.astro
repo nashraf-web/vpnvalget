@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/eduvpn-for-studenter/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'eduVPN for studenter', url }];
+const title = 'eduVPN for studenter (2026): slik logger du inn med Feide';
+const description = 'eduVPN gir studenter gratis kryptert tilgang til universitetets nettverk. Slik setter du opp eduVPN med Feide – og når du trenger en vanlig VPN i tillegg.';
+const faqs = [
+  {
+    question: 'Hva er eduVPN?',
+    answer: 'eduVPN er en gratis VPN-tjeneste for studenter, forskere og ansatte i kunnskapssektoren, levert i Norge av Sikt. Den gir en kryptert tunnel til institusjonens nettverk (institusjonstilgang) eller sikker internettilgang fra usikre nettverk som hotell- og kafé-WiFi (sikkert internett). Tjenesten er del av en felles europeisk infrastruktur for forskning og utdanning, brukt av over 100 institusjoner i mer enn 19 land ifølge Sikt.',
+  },
+  {
+    question: 'Koster eduVPN noe for studenter?',
+    answer: 'Nei. For deg som student er eduVPN gratis å bruke så lenge institusjonen din tilbyr tjenesten og du har en aktiv Feide-bruker. Institusjonen betaler Sikt for tjenesten. Du trenger ikke noe abonnement, og det finnes ingen betalingsversjon du må oppgradere til.',
+  },
+  {
+    question: 'Hvordan logger jeg inn på eduVPN?',
+    answer: 'Installer eduVPN-appen på mobil eller PC, søk opp og velg institusjonen din første gang du starter appen, og autentiser deg med Feide-brukeren din. Deretter etableres den krypterte tunnelen, og et ikon på skjermen viser at tilkoblingen er aktiv. Feide-innlogging kreves ved førstegangsoppsett og når sertifikatet skal fornyes.',
+  },
+  {
+    question: 'Hvorfor fungerer ikke vpn.uio.no lenger?',
+    answer: 'Universitetet i Oslo la ned tjenesten vpn.uio.no 1. desember 2026. For enheter som ikke er driftet av UiO, er erstatningen eduVPN – en moderne WireGuard-basert tjeneste som leveres av sektoren via Sikt, med Feide-innlogging. Har du en UiO-driftet Windows-PC, er VPN innebygd i systemet og du trenger ikke installere noe. Brukte du den gamle tjenesten til biblioteksressurser, anbefaler UiO å sjekke bibliotekets egne sider for tilgang hjemmefra, fordi det ofte finnes bedre alternativer enn VPN.',
+  },
+  {
+    question: 'Kan jeg bruke eduVPN til Netflix og strømming i utlandet?',
+    answer: 'eduVPN er laget for studie- og forskningsformål, ikke for strømming. Tjenesten gir deg tilgang til institusjonens ressurser og en sikker forbindelse – og på UiO nevnes norsk IP-adresse til tjenester som krever det, for eksempel NRK, som en del av tilbudet. Men du kan ikke velge land fritt slik du kan med en kommersiell VPN, og institusjonens IT-regler gjelder for bruken. Skal du se utenlandsk Netflix-katalog eller strømme på ferie, trenger du en vanlig VPN i tillegg.',
+  },
+  {
+    question: 'Er eduVPN like privat som en kommersiell VPN?',
+    answer: 'Nei, og det er viktig å forstå forskjellen. eduVPN krypterer trafikken din mot det lokale nettverket du er på, men trafikken går gjennom institusjonens eller forskningsnettets infrastruktur, og du er innlogget med Feide – altså identifisert. Institusjonens regler og logging for sikkerhetsformål gjelder. En kommersiell VPN med revidert no-logs-policy er laget for personvern mot internettleverandøren og sporing, mens eduVPN er laget for sikker tilgang til studie-ressurser. De løser forskjellige problemer.',
+  },
+  {
+    question: 'Hva gjør jeg når jeg er ferdig å studere?',
+    answer: 'Tilgangen til eduVPN henger sammen med Feide-brukeren din. Når studieforholdet avsluttes og kontoen stenges, mister du også eduVPN. Trenger du fortsatt VPN – for eksempel til reise, offentlig WiFi eller strømming – må du skaffe en vanlig VPN selv. En gratisversjon kan holde til enkel bruk, men les guiden vår om gratis VPN vs betalt før du velger.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-30', dateModified: '2026-12-30', image: `${site.url}/og-default.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-default.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-default.webp" alt="Hender som bruker en VPN-app på smarttelefonen – slik setter studenter opp eduVPN med Feide-innlogging i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">eduVPN for studenter: slik logger du inn med Feide</h1>
+
+    <DirectAnswer>
+      <p><strong>eduVPN er den gratis VPN-tjenesten for studenter, forskere og ansatte ved norske universiteter og høgskoler.</strong> Den leveres av Sikt, logges inn med Feide, og gir deg kryptert tilgang til institusjonens nettverk og ressurser – hjemmefra, fra studentboligen eller på reise.</p>
+      <p class="mt-2">Fra 1. desember 2026 er eduVPN også den offisielle erstatningen for den gamle <strong>vpn.uio.no</strong> ved Universitetet i Oslo. Men eduVPN er et studieverktøy, ikke en personvern- eller strømmings-VPN: du er identifisert med Feide, og institusjonens regler gjelder. Her forklarer vi oppsettet steg for steg – og når du trenger en vanlig VPN i tillegg.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva er eduVPN?</h2>
+      <p><strong>eduVPN</strong> er en VPN-tjeneste (virtuelt privat nettverk) bygget for kunnskapssektoren. I Norge leveres den av <strong>Sikt</strong> – Kunnskapssektorens tjenesteleverandør – og den er del av en felles europeisk infrastruktur for forskning og utdanning som ifølge Sikt brukes av over 100 institusjoner i mer enn 19 land. Tjenesten er basert på åpne standarder og designet for autentisert tilgang: du logger inn som deg selv, i stedet for å være en anonym kunde.</p>
+      <p>Sikt beskriver eduVPN som todelt, og det er verdt å kjenne forskjellen før du setter den opp:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Institusjonstilgang:</strong> en kryptert tunnel inn til institusjonens lokalnett, slik at du når interne ressurser – for eksempel bibliotekdatabaser, lisensiert programvare og interne sider – som om du satt på campus. Tilgangen kan differensieres på brukergrupper som student, forsker eller ansatt.</li>
+        <li><strong>Sikkert internett:</strong> beskyttet tilgang fra usikre nettverk, for eksempel WiFi på hotell, kafé eller flyplass, via nasjonale VPN-noder i deltakerlandene. På reise kan du knytte deg til en geografisk nær node for bedre trafikkflyt.</li>
+      </ul>
+      <p>Hvilken av de to du får, avhenger av hva institusjonen din har satt opp. Feide-katalogen viser blant annet egne eduVPN-tjenester for institusjoner som UiA, UiS, AHO og NLA – så start alltid med å sjekke hva ditt universitet eller din høgskole tilbyr. Er du usikker på hva en VPN i det hele tatt gjør, les først <a class="text-brand-600 hover:underline" href="/no/hva-er-vpn/">hva er VPN?</a></p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">vpn.uio.no er lagt ned – eduVPN er erstatningen</h2>
+      <p>Den ferskeste grunnen til at mange studenter søker etter eduVPN akkurat nå, er endringen ved Universitetet i Oslo. UiO la ned den gamle tjenesten <strong>vpn.uio.no 1. desember 2026</strong> og tilbyr i stedet eduVPN for enheter som ikke er driftet av UiO. UiO beskriver den nye tjenesten som en moderne, WireGuard-basert VPN levert av sektoren, og innlogging forutsetter Feide-bruker. WireGuard er den nyeste av de store VPN-protokollene – les <a class="text-brand-600 hover:underline" href="/no/wireguard-vs-openvpn/">WireGuard vs OpenVPN</a> for hvorfor det er et godt valg.</p>
+      <p>Tre praktiske detaljer fra UiO er verdt å merke seg, fordi de gjelder tilsvarende ved mange institusjoner:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Driftet Windows-PC:</strong> Har du en UiO-driftet Windows-PC, er VPN innebygd i systemet – du skal ikke installere eduVPN i tillegg.</li>
+        <li><strong>Egen Mac, iPad eller PC:</strong> Da er eduVPN veien å gå, med veiledningen på UiOs VPN-sider.</li>
+        <li><strong>Biblioteksressurser:</strong> Brukte du den gamle VPN-en for å nå biblioteket hjemmefra, anbefaler UiO å sjekke universitetsbibliotekets egne sider for tilgang hjemmefra først – det finnes ofte bedre alternativer enn VPN, for eksempel innlogging via Oria.</li>
+      </ul>
+      <p>UiOs eduVPN-veiledning nevner også at tjenesten gir en sikker, kryptert tunnel til et punkt i Forskningsnettet i Norge, med norsk IP-adresse til tjenester som krever det – for eksempel NRK. Det er nyttig på utveksling eller ferie, men husk at det er en studie-tjeneste: les <a class="text-brand-600 hover:underline" href="/no/se-nrk-i-utlandet/">se NRK i utlandet</a> for de vanlige reglene og alternativene.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik setter du opp eduVPN – steg for steg</h2>
+      <p>Oppsettet er bevisst enkelt – Sikt skriver at klientinstallasjon ikke krever tekniske ferdigheter. Slik gjør du det:</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Sjekk at institusjonen din tilbyr eduVPN.</strong> Søk etter «eduVPN» på institusjonens IT-sider, eller se i Feide-katalogen over tjenester med Feide-innlogging. Finner du ingenting, er det IT-hjelpen ved institusjonen som kan svare – ikke alle tilbyr begge de to variantene.</li>
+        <li><strong>Installer eduVPN-appen</strong> på mobilen eller PC-en din. Appen finnes i Google Play og App Store, og mange institusjoner ruller den også ut via sin egen programvareportal.</li>
+        <li><strong>Velg institusjonen din</strong> første gang du starter appen: søk den opp i listen og velg den.</li>
+        <li><strong>Logg inn med Feide.</strong> Autentiseringen skjer med den vanlige Feide-brukeren din. Innlogging kreves ved førstegangsoppsett og når sertifikatet fornyes – ikke hver gang du kobler til.</li>
+        <li><strong>Koble til og bekreft ikonet.</strong> Når tunnelen er etablert, viser et ikon på skjermen at den krypterte forbindelsen er aktiv. Test deretter ressursen du trengte – for eksempel en bibliotekdatabase – før du er avhengig av den.</li>
+      </ol>
+      <p>Fungerer det ikke, er de vanligste årsakene at institusjonen ikke har aktivert tjenesten for din brukergruppe, at Feide-kontoen ikke lenger er aktiv, eller at du sitter på en driftet maskin der VPN allerede er innebygd. Generell feilsøking finner du i <a class="text-brand-600 hover:underline" href="/no/vpn-fungerer-ikke/">VPN fungerer ikke?</a> – men for eduVPN-spesifikke problemer er institusjonens IT-hjelp riktig adresse.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hva eduVPN er god til – og hva den ikke er</h2>
+      <p><strong>Vår vurdering:</strong> eduVPN er et utmerket verktøy til det den er laget for, og feil verktøy til nesten alt annet. Det er ikke en svakhet – det er designet. Slik fordeler det seg i praksis:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>God til:</strong> bibliotekdatabaser og lisensierte ressurser hjemmefra, interne institusjonssider, trygg forbindelse på hotell- og kafé-WiFi under studiereiser, og norsk IP til tjenester som krever det. Les også <a class="text-brand-600 hover:underline" href="/no/er-offentlig-wifi-trygt/">er offentlig WiFi trygt?</a></li>
+        <li><strong>Ikke laget for:</strong> anonymitet, å skjule aktivitet for institusjonen, utenlandsk strømmekatalog, torrenting eller å omgå blokkeringer på skolenettet for underholdning. Du er innlogget med Feide, institusjonens IT-regler gjelder, og brudd kan få konsekvenser for studieforholdet – ikke bare for VPN-tilgangen. Se <a class="text-brand-600 hover:underline" href="/no/vpn-pa-skolen/">VPN på skolen</a> for reglene rundt blokkeringer.</li>
+        <li><strong>Personvern-forskjellen:</strong> eduVPN krypterer mot det lokale nettverket, men trafikken går via institusjonens infrastruktur med deg identifisert. En kommersiell VPN med revidert no-logs-policy er bygget for det motsatte formålet. Les <a class="text-brand-600 hover:underline" href="/no/hva-betyr-no-logs/">hva betyr «no-logs»?</a> og <a class="text-brand-600 hover:underline" href="/no/gjor-vpn-deg-anonym/">gjør VPN deg anonym?</a> før du blander de to.</li>
+      </ul>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Trenger du VPN til ferie og strømming i tillegg?</p>
+        <p class="text-sm text-slate-600 mb-4">eduVPN dekker studiene gratis. Til utenlandsk Netflix, trygg ferie-WiFi etter studietiden og personvern hjemme trenger du en vanlig VPN – <a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> koster veiledende fra ca. 30 kr/mnd første periode, med 30 dagers pengene-tilbake-garanti. Priser er veiledende og kan endre seg – sjekk alltid leverandørens side, og husk at fornyelsesprisen er høyere.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager pengene-tilbake-garanti" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Når trenger du en vanlig VPN i tillegg?</h2>
+      <p>For de fleste studenter holder eduVPN til studiehverdagen. En kommersiell VPN blir aktuell i fire situasjoner: når du vil se strømmetjenester fra andre land eller norsk TV på ferie uten å bruke institusjonens nettverk til det; når du vil ha personvern mot internettleverandøren og sporing hjemme; når du reiser til land med blokkert internett og trenger kamuflasjemodus; og når studietiden er over og Feide-kontoen stenges. Sammenlign alternativene i <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN vs betalt</a> og <a class="text-brand-600 hover:underline" href="/no/billigste-vpn-i-norge/">billigste VPN i Norge</a> før du betaler for noe.</p>
+      <p>Og ett råd til slutt: ikke installer tilfeldige gratis VPN-utvidelser i nettleseren som erstatning. Vi har tidligere skrevet om <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-utvidelser-spionerer/">gratis VPN-utvidelser som spionerer</a> – eduVPN fra institusjonen din er i en helt annen tillitsklasse enn en ukjent gratis-app.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering – oppsummert</h2>
+      <p><strong>Vår vurdering:</strong> eduVPN er den riktige første VPN-en for enhver student i Norge: gratis, Feide-innlogget, WireGuard-basert der UiO har rullet den ut, og laget for akkurat de ressursene du trenger i studiene. At vpn.uio.no ble lagt ned 1. desember 2026, gjør oppsettet aktuelt for tusenvis av UiO-studenter og ansatte nå – og andre institusjoner følger samme sektorløsning fra Sikt. Bruk den til studier og trygg forbindelse på reise, respekter institusjonens regler, og skaff en vanlig VPN bare til det eduVPN bevisst ikke gjør: strømming, anonymitet og livet etter studiene. Sist oppdatert 30. desember 2026.</p>
+      <p>Kilder: Sikt, «Kryptert nettilgang – eduVPN» (sikt.no); Universitetet i Oslo, «vpn.uio.no legges ned» (publisert 19. oktober 2026) og «VPN på UiO» / eduVPN-veiledningen (uio.no); Feide-katalogen over tjenester med Feide-innlogging (feide.no). Tilbud og oppsett varierer mellom institusjoner – sjekk alltid IT-sidene til ditt universitet eller din høgskole for gjeldende veiledning.</p>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
