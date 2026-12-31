@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DirectAnswer from '../../components/DirectAnswer.astro';
+import Faq from '../../components/Faq.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import Methodology from '../../components/Methodology.astro';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema, articleSchema } from '../../data/schema';
+
+const url = `${site.url}/no/selger-vpn-logger-dine/`;
+const crumbs = [{ name: 'Hjem', url: `${site.url}/no/` }, { name: 'Selger VPN-en logger dine?', url }];
+const title = 'Selger VPN-en logger dine? Slik sjekker du det (2026)';
+const description = 'Hvordan vet du at en betalt VPN ikke selger aktivitetsloggene dine? Slik leser du no-logs-revisjoner, RAM-only-servere, eierskap og forretningsmodell – med konkrete eksempler.';
+const faqs = [
+  {
+    question: 'Selger betalte VPN-er loggerne til brukerne sine?',
+    answer: 'De seriøse betalte leverandørene har en forretningsmodell som bygger på abonnement, ikke datasalg – og de beste lar uavhengige revisorer kontrollere at serverne ikke er satt opp til å logge aktivitet. Men «betalt» alene er ingen garanti: det finnes dokumenterte tilfeller der personvernprodukter har solgt nettleserdata, som Avast-saken i USA der FTC i 2024 forbød selskapet å selge eller lisensiere nettleserdata til reklameformål og påla det å betale 16,5 millioner dollar. Derfor bør du se etter bevis, ikke bare løfter.',
+  },
+  {
+    question: 'Hva er den beste garantien for at en VPN ikke logger?',
+    answer: 'Det finnes ingen absolutt garanti, fordi du teknisk sett må stole på leverandørens servere. Den sterkeste kombinasjonen er: gjentatte uavhengige no-logs-revisjoner med offentlig eller tilgjengelig rapport, RAM-only-servere som ikke skriver til disk, åpen kildekode i appene, en tydelig personvernerklæring, transparensrapporter om myndighetsforespørsler, og en forretningsmodell der abonnementet er inntekten. Jo flere av disse som er på plass samtidig, desto mindre må du stole blindt.',
+  },
+  {
+    question: 'Hva beviser en no-logs-revisjon – og hva beviser den ikke?',
+    answer: 'En no-logs-revisjon er en kontroll av et uavhengig firma av hvordan leverandørens systemer er konfigurert i revisjonsperioden: intervjuer, inspeksjon av serveroppsett og rutiner. Den beviser at oppsettet samsvarte med no-logs-løftet da revisorene så på det. Den beviser ikke at ingenting kan endres etterpå – derfor er gjentatte, årlige revisjoner verdt mer enn én enkelt, og derfor betyr arkitektur som RAM-only-servere noe i tillegg.',
+  },
+  {
+    question: 'Hvorfor er gratis VPN-er mer utsatt for datasalg?',
+    answer: 'Fordi servere, båndbredde og utvikling koster penger. En gratis tjeneste uten betalt versjon må tjene penger et annet sted – reklame, datadeling eller salg av anonymiserte brukerdata er de vanligste modellene. Unntakene er gratisversjoner som markedsføring for et betalt abonnement, der leverandøren tjener på oppgraderinger. Les alltid personvernerklæringen før du installerer en gratis VPN, og unngå ukjente gratisutvidelser i nettleseren.',
+  },
+  {
+    question: 'Har en VPN noen gang blitt testet av politiet?',
+    answer: 'Ja. 18. april 2023 møtte minst seks politifolk fra svensk politi opp på Mullvads kontor i Göteborg med ransakingsordre for å beslaglegge datamaskiner med kundedata, i forbindelse med en tysk etterforskning. Ifølge Mullvad demonstrerte selskapet at slike data ikke eksisterte, og etter at påtalemyndigheten ble konsultert, forlot politiet stedet uten å ta med seg noe og uten kundeinformasjon. Det er et av de få tilfellene der et no-logs-løfte er testet i praksis under juridisk press.',
+  },
+  {
+    question: 'Hva bør jeg sjekke før jeg betaler for en VPN?',
+    answer: 'Sjekk fem ting: (1) Er no-logs-løftet revidert av et navngitt uavhengig firma, og hvor nylig? (2) Kjører serverne RAM-only? (3) Hvem eier selskapet, og i hvilket land er det registrert? (4) Er appene åpen kildekode? (5) Hva sier personvernerklæringen faktisk om deling med tredjeparter – let etter ord som «dele», «partnere» og «markedsføring». Finner du vage svar på flere av disse, velg en annen leverandør.',
+  },
+  {
+    question: 'Kan VPN-leverandøren se hva jeg gjør, selv med no-logs?',
+    answer: 'Teknisk sett passerer trafikken din gjennom leverandørens servere, så en leverandør som ville, kunne i teorien se tilkoblinger i sanntid. No-logs betyr at dette ikke lagres. Kryptering (HTTPS) beskytter innholdet i det du sender og mottar, men ikke hvilke tjenester du kobler til. Derfor er tillit fortsatt en del av valget – revisjoner, åpen kildekode og RAM-only-arkitektur reduserer hvor mye tillit som kreves, men fjerner den ikke helt. For maksimal anonymitet kombinerer noen VPN med Tor.',
+  },
+];
+const schema = [
+  articleSchema({ headline: title, description, url, datePublished: '2026-12-31', dateModified: '2026-12-31', image: `${site.url}/og-nettleser.webp` }),
+  faqSchema(faqs),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<Base ogImage="/og-nettleser.webp" title={title} description={description} canonical={url} locale="no" alternates={{ no: url, 'x-default': url }} schema={schema}>
+  <Breadcrumbs crumbs={crumbs} />
+  <figure class="my-6">
+    <img src="/og-nettleser.webp" alt="Person foran flere skjermer med data og kode – selger VPN-en logger dine, og slik sjekker du det i 2026" width="1920" height="1080" class="rounded-2xl w-full" loading="eager" fetchpriority="high" />
+  </figure>
+  <article class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mb-6">Selger VPN-en logger dine? Slik sjekker du det</h1>
+
+    <DirectAnswer>
+      <p><strong>Det ærlige svaret: det finnes ingen absolutt garanti – men det finnes bevis du kan kreve.</strong> En seriøs betalt VPN tjener penger på abonnementet ditt, ikke på dataene dine, og de beste leverandørene lar uavhengige revisorer kontrollere at serverne ikke logger aktivitet.</p>
+      <p class="mt-2">Sjekk fem ting før du betaler: <strong>gjentatte no-logs-revisjoner</strong> fra et navngitt firma, <strong>RAM-only-servere</strong>, <strong>åpen kildekode</strong> i appene, <strong>tydelig eierskap og jurisdiksjon</strong>, og en personvernerklæring uten vage formuleringer om deling med «partnere». Her viser vi hvordan – med dokumenterte eksempler på både tillit som holdt, og tillit som ble brutt.</p>
+    </DirectAnswer>
+
+    <div class="text-slate-700 leading-relaxed space-y-5">
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Hvorfor spørsmålet er helt rimelig</h2>
+      <p>En <strong>VPN</strong> (virtuelt privat nettverk) flytter tilliten din: i stedet for at internettleverandøren ser hvilke tjenester du kobler til, er det VPN-leverandøren som teknisk sett kan se det. Hele poenget med tjenesten forsvinner hvis leverandøren lagrer denne informasjonen – <strong>logger</strong> – og selger eller deler den videre. Spørsmålet «hva er garantien for at den jeg betaler for, ikke selger aktivitetsloggene mine?» er derfor det viktigste du kan stille før du kjøper.</p>
+      <p>Og skepsisen er ikke ubegrunnet. I USA forbød <strong>FTC</strong> (Federal Trade Commission) i 2024 sikkerhetsselskapet Avast å selge eller lisensiere nettleserdata til reklameformål, etter anklager om at nettleserhistorikk fra millioner av brukere – samlet inn via produkter markedsført som personvernbeskyttelse – ble solgt videre gjennom datterselskapet Jumpshot til over hundre kunder. Avast måtte betale 16,5 millioner dollar. Lærdommen er ikke at alle lyver, men at markedsføring alene ikke er bevis. Les også <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-utvidelser-spionerer/">gratis VPN-utvidelser som spionerer</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bevis 1: Uavhengige no-logs-revisjoner – gjentatt, ikke én gang</h2>
+      <p>En <strong>no-logs-revisjon</strong> er en kontroll der et uavhengig firma inspiserer leverandørens serverkonfigurasjon, rutiner og ansatteintervjuer for å bekrefte at systemene faktisk er satt opp i tråd med no-logs-løftet. Hva <a class="text-brand-600 hover:underline" href="/no/hva-betyr-no-logs/">«no-logs» betyr</a> i praksis, har vi forklart i en egen guide.</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>NordVPN</strong> kunngjorde i februar 2026 at selskapet for sjette gang hadde gjennomgått en uavhengig no-logs-vurdering – den siste utført av Deloitte Lithuania fra 10. november til 12. desember 2025, etter ISAE 3000-standarden, med inspeksjon av serverinfrastruktur og tekniske logger. Tidligere vurderinger ble gjort i 2018, 2020, 2022, 2023 og 2024. Den fulle rapporten er tilgjengelig for kunder via Nord-kontoen.</li>
+        <li><strong>Proton VPN</strong> lar sikkerhetsfirmaet Securitum verifisere no-logs-policyen; i rapporten fra juli 2024 konkluderte Securitum etter besøk i Genève med at Proton VPN overholdt policyen, og at ingen spor av brukerlogger ble funnet på serverne som ble undersøkt.</li>
+      </ul>
+      <p><strong>Viktig begrensning:</strong> en revisjon er et øyeblikksbilde av perioden revisorene hadde tilgang. Den kan ikke bevise at ingenting endres etterpå. Derfor teller <em>gjentakelse</em> – årlige revisjoner år etter år gjør det langt vanskeligere å jukse i det stille. Sammenlign leverandørene i <a class="text-brand-600 hover:underline" href="/no/no-logs-revisjoner-2026/">no-logs-revisjoner 2026</a>.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bevis 2: RAM-only-servere – ingenting å selge eller beslaglegge</h2>
+      <p><strong>RAM-only</strong> betyr at VPN-serverne kjører kun fra minnet (RAM) og ikke skriver til harddisk. Alt som finnes på serveren, forsvinner ved omstart. Det er arkitektur, ikke bare policy: selv om noen ville lagre logger, finnes det ingen disk å lagre dem på over tid, og et beslag av en avslått server gir ingenting. Flere av de store leverandørene, deriblant NordVPN og Mullvad, oppgir at hele serverparken kjører RAM-only.</p>
+      <p>Den sterkeste praktiske testen kom hos <strong>Mullvad</strong>: 18. april 2023 møtte minst seks politifolk fra svensk politi opp på kontoret i Göteborg med ransakingsordre, i forbindelse med en tysk etterforskning, for å beslaglegge datamaskiner med kundedata. Ifølge Mullvad demonstrerte selskapet at slike data ikke eksisterte, og etter konsultasjon med påtalemyndigheten forlot politiet stedet uten å ta med seg noe. Det beviser ikke alt for alltid – men det er et no-logs-løfte som holdt under reelt juridisk press.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bevis 3: Åpen kildekode, eierskap og jurisdiksjon</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Åpen kildekode:</strong> Når appene er åpne, kan hvem som helst – inkludert sikkerhetsforskere – inspisere koden for skjult logging eller sporing. Proton VPN har åpnet kildekoden til alle VPN-appene sine. Det dekker klienten på enheten din, ikke serverne, men det fjerner en hel klasse av skjulte overraskelser.</li>
+        <li><strong>Eierskap:</strong> Vet du hvem som eier leverandøren? Anonyme eiere og ukjente holdingselskaper er et rødt flagg, særlig hos gratis tjenester. Navngitte selskaper med offentlig adresse og historikk er lettere å holde ansvarlige.</li>
+        <li><strong>Jurisdiksjon:</strong> Landet selskapet er registrert i, avgjør hvilke lover om datalagring og utlevering som gjelder. Men jurisdiksjon alene er svak beskyttelse hvis dataene faktisk lagres – den virker best sammen med RAM-only og revisjoner, der det rett og slett finnes lite å utlevere.</li>
+        <li><strong>Transparensrapporter:</strong> Leverandører som jevnlig publiserer hvor mange myndighetsforespørsler de har mottatt og hva de kunne levere, gir deg et løpende signal. Stillhet over mange år er også et signal – bare motsatt.</li>
+      </ul>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Bevis 4: Forretningsmodellen – hvem er kunden?</h2>
+      <p>Den enkleste testen er økonomisk: <strong>hvis du ikke betaler, er du sannsynligvis produktet.</strong> Servere og båndbredde koster penger hver eneste dag. En betalt VPN har en inntekt som forklarer driften – abonnementet. En gratis VPN uten betalt versjon må tjene penger på reklame, datadeling eller salg av «anonymiserte» data, og anonymisering har gjentatte ganger vist seg å kunne reverseres. Unntaket er gratisversjoner som er markedsføring for et betalt abonnement. Se <a class="text-brand-600 hover:underline" href="/no/gratis-vpn-vs-betalt/">gratis VPN vs betalt</a> før du velger.</p>
+      <p>Les også selve personvernerklæringen med søkefunksjonen: let etter «dele», «partnere», «markedsføring» og «anonymisert». Vage formuleringer om deling med tredjeparter er der datasalg gjemmer seg juridisk – også hos tjenester som kaller seg «no-logs» på forsiden.</p>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 my-8">
+        <p class="font-bold text-ink mb-1">Et eksempel med papirsporet i orden</p>
+        <p class="text-sm text-slate-600 mb-4"><a class="text-brand-600 hover:underline font-medium" href="/no/anmeldelser/nordvpn/">NordVPN</a> kombinerer gjentatte Deloitte-revisjoner av no-logs-løftet med RAM-only-servere, og koster veiledende fra ca. 30 kr/mnd første periode, med 30 dagers pengene-tilbake-garanti. Priser er veiledende og kan endre seg – sjekk alltid leverandørens side, og husk at fornyelsesprisen er høyere.</p>
+        <CtaButton brand="nordvpn" label="Prøv NordVPN" sub="30 dager pengene-tilbake-garanti" />
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Slik sjekker du en VPN på ti minutter</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li><strong>Finn revisjonen:</strong> Søk «[leverandør] no-logs audit». Er firmaet navngitt, datoen fersk (siste år), og rapporten offentlig eller tilgjengelig for kunder? Én gammel revisjon er svakt; årlige er sterkt.</li>
+        <li><strong>Sjekk arkitekturen:</strong> Oppgir leverandøren RAM-only-servere for hele parken, eller bare «noen»? Hele parken er standarden hos de seriøse.</li>
+        <li><strong>Sjekk appene:</strong> Er kildekoden åpen, eller i det minste uavhengig sikkerhetsrevidert?</li>
+        <li><strong>Sjekk eieren:</strong> Hvem eier selskapet, hvor er det registrert, og finnes det en transparensrapport?</li>
+        <li><strong>Les personvernerklæringen:</strong> Søk etter «dele» og «partnere». Skal data deles til markedsføring, er svaret på spørsmålet ditt allerede gitt.</li>
+      </ol>
+      <p>Og husk grensene: selv den beste VPN-en gjør deg ikke usynlig på nettet. Les <a class="text-brand-600 hover:underline" href="/no/gjor-vpn-deg-anonym/">gjør VPN deg anonym?</a> og <a class="text-brand-600 hover:underline" href="/no/beste-vpn-for-personvern/">beste VPN for personvern</a> for helheten.</p>
+
+      <h2 class="text-2xl font-extrabold text-ink pt-4">Vår vurdering – oppsummert</h2>
+      <p><strong>Vår vurdering:</strong> Ingen kan gi deg en matematisk garanti for at en VPN aldri selger logger – trafikken din går tross alt gjennom deres servere. Men du trenger ikke stole blindt. Kombinasjonen av gjentatte uavhengige revisjoner, RAM-only-arkitektur, åpen kildekode, kjent eierskap og en abonnementsmodell gjør datasalg både teknisk vanskelig og forretningsmessig selvmorderisk for leverandøren. Avast-saken viser hva som skjer med dem som likevel gjør det, og Mullvad-besøket i 2023 viser hvordan et ekte no-logs-oppsett ser ut under press. Krev bevisene før du betaler – de seriøse leverandørene har dem klare. Sist oppdatert 31. desember 2026.</p>
+      <p>Kilder: NordVPN, «NordVPN has confirmed its no-log policy for the sixth time» (nordvpn.com, februar 2026); Securitum, sikkerhetsrapport for Proton VPNs no-logs-policy, 3.–12. juli 2024; Mullvad, «Mullvad VPN was subject to a search warrant» og oppdatering om svensk påtalemyndighet (mullvad.net, 2023); FTC, Avast-saken 2023033 og pressemelding 22. februar 2024 (ftc.gov).</p>
+
+      <Methodology tested={false} />
+    </div>
+  </article>
+  <Faq faqs={faqs} />
+</Base>
